@@ -454,10 +454,11 @@
     <button class="scn" data-a="scanK"><span class="si"></span>Scan</button>
   </div>
 
-  <!-- Akses Cepat Kasir -->
-  <div class="g2" style="background:var(--gr);padding:8px 10px calc(10px + env(safe-area-inset-bottom, 0px));margin-top:8px;flex:none">
-    <button class="adm" style="height:44px;width:100%" data-a="go" data-v="keluar">Pengeluaran Kas</button>
-    <button class="adm" style="height:44px;width:100%" data-a="go" data-v="masuk">Barang Masuk</button>
+  <!-- Akses Cepat Kasir (Warna Hijau Serasi dengan Header) -->
+  <div class="g3" style="background:var(--gr);padding:8px 10px calc(10px + env(safe-area-inset-bottom, 0px));margin-top:8px;flex:none">
+    <button class="adm" style="height:44px;width:100%;font-size:13px;padding:0 4px" data-a="go" data-v="keluar">Pengeluaran</button>
+    <button class="adm" style="height:44px;width:100%;font-size:13px;padding:0 4px" data-a="go" data-v="masuk">Barang Masuk</button>
+    <button class="adm" style="height:44px;width:100%;font-size:13px;padding:0 4px;background:#991B1B" data-a="go" data-v="tutup">Tutup Kasir</button>
   </div>
 </section>
 
@@ -514,6 +515,8 @@
   <div class="hd"><button class="bk" data-a="go" data-v="main" aria-label="Kembali"></button><div>Barang Masuk (Sales)</div></div>
   <div class="pad">
     <div class="cd">
+      <label class="lb" for="mTgl">Tanggal Barang Masuk</label>
+      <input type="date" id="mTgl" class="inp" style="margin-bottom:8px">
       <label class="lb" for="mSales">Nama Sales / Supplier</label>
       <div class="ln">
         <select id="mSales" class="inp" aria-label="Pilih sales"></select>
@@ -542,11 +545,12 @@
 <section class="view" id="v-keluar" hidden>
   <div class="hd"><button class="bk" data-a="go" data-v="main" aria-label="Kembali"></button><div>Pengeluaran Kas Laci</div></div>
   <div class="pad fl" id="kKat"></div>
+  <div class="pad"><div class="cd"><label class="lb" for="kTgl">Tanggal Pengeluaran</label><input type="date" id="kTgl" class="inp"></div></div>
   <div class="pad"><div class="cd"><label class="lb" for="kTo" id="kToL">Dibayarkan ke</label><select id="kTo" class="inp"></select></div></div>
   <div class="pad">
     <div class="cd">
       <label class="sm" for="kNom">Nominal Pengeluaran (Rp)</label>
-      <input id="kNom" class="inp" style="height:54px;font-size:24px;font-weight:800;margin-top:4px" inputmode="numeric" placeholder="0">
+      <input id="kNom" class="inp nom-inp" style="height:54px;font-size:24px;font-weight:800;margin-top:4px" inputmode="numeric" placeholder="0">
       <div class="sm" id="kInfo" style="margin-top:8px"></div>
     </div>
   </div>
@@ -589,15 +593,72 @@
         <div class="lb">Catat Pengeluaran Besar (Admin)</div>
         <div class="g2" style="margin-top:6px">
           <input id="admKTo" class="inp" placeholder="Tujuan / Keperluan">
-          <input id="admKNom" class="inp" inputmode="numeric" placeholder="Nominal (Rp)">
+          <input id="admKNom" class="inp nom-inp" inputmode="numeric" placeholder="Nominal (Rp)">
         </div>
         <button class="out" style="width:100%;margin-top:8px" data-a="admKSave">Simpan Pengeluaran Admin</button>
       </div>
     </div>
     <div class="pad"><div class="lb">Riwayat Pengeluaran Kas</div></div>
     <div class="box" id="admKeluarList" style="margin-bottom:10px"></div>
+    <div class="pad"><div class="lb">Riwayat Tutup Shift Kasir</div></div>
+    <div class="box" id="admShiftList" style="margin-bottom:10px"></div>
   </div>
 </section>
+
+<!-- ==================== VIEW 8: TUTUP KASIR ==================== -->
+<section class="view" id="v-tutup" hidden>
+  <div class="hd"><button class="bk" data-a="go" data-v="main" aria-label="Kembali"></button><div>Tutup Kasir & Hitung Saldo</div></div>
+  <div class="pad"><div class="cd" id="tutupRingkas"></div></div>
+  <div class="pad">
+    <div class="cd">
+      <div class="ln">
+        <label class="lb" for="tFisik" style="margin:0">Total Uang Fisik di Laci (Rp)</label>
+        <button class="out" style="min-height:30px;padding:0 8px;font-size:12px" data-a="tHitungTog">Hitung Pecahan</button>
+      </div>
+      <input id="tFisik" class="inp nom-inp" style="height:52px;font-size:24px;font-weight:800;margin-top:6px" inputmode="numeric" placeholder="0">
+      <div id="tPecahan" hidden style="margin-top:10px;padding-top:8px;border-top:1px dashed var(--ln)"></div>
+      <div id="tSelisih" style="margin-top:8px;font-weight:700;font-size:14px"></div>
+    </div>
+  </div>
+  <div class="pad"><input id="tCat" class="inp" placeholder="Catatan tutup kasir (opsional)"></div>
+  <div class="pad sm">Setelah ditutup, pemindai barcode & transaksi kasir akan terkunci hingga hitung saldo awal berikutnya.</div>
+  <div class="pad last" style="margin-top:auto"><button class="pri" style="background:#B91C1C" data-a="tSimpan">TUTUP KASIR SEKARANG</button></div>
+</section>
+
+<!-- ==================== OVERLAY: BUKA KASIR (HITUNG SALDO AWAL) ==================== -->
+<div class="ov" id="bukaKasir" style="z-index:8;background:var(--bg)" hidden>
+  <div class="hd" style="justify-content:center">
+    <div class="lg" style="margin-right:6px">Sahabat<br>Kasir</div>
+    <div>Buka Kasir · Hitung Saldo Awal</div>
+  </div>
+  <div class="pad">
+    <div class="cd" style="border-color:var(--gr)">
+      <div style="font-weight:800;font-size:16px;color:var(--gt)">Kasir Belum Dibuka</div>
+      <div class="sm" style="margin-top:4px">Silakan hitung uang modal awal di laci kasir terlebih dahulu untuk mengaktifkan <b>Scan Barcode</b> dan transaksi penjualan.</div>
+    </div>
+  </div>
+  <div class="pad">
+    <div class="cd">
+      <div class="ln">
+        <label class="lb" for="awalNom" style="margin:0">Nominal Saldo Awal Laci (Rp)</label>
+        <button class="out" style="min-height:30px;padding:0 8px;font-size:12px" data-a="bHitungTog">Hitung Pecahan</button>
+      </div>
+      <input id="awalNom" class="inp nom-inp" style="height:54px;font-size:26px;font-weight:800;margin-top:6px" inputmode="numeric" placeholder="0">
+      <div class="g3" style="margin-top:8px">
+        <button class="chp" data-a="awalQuick" data-v="200000">200.000</button>
+        <button class="chp" data-a="awalQuick" data-v="300000">300.000</button>
+        <button class="chp" data-a="awalQuick" data-v="500000">500.000</button>
+      </div>
+      <div id="bPecahan" hidden style="margin-top:10px;padding-top:8px;border-top:1px dashed var(--ln)"></div>
+    </div>
+  </div>
+  <div class="pad">
+    <div class="cd" id="lastShiftInfo" hidden></div>
+  </div>
+  <div class="pad last" style="margin-top:auto">
+    <button class="pri" data-a="bukaSimpan">SIMPAN SALDO AWAL & BUKA KASIR</button>
+  </div>
+</div>
 
 <!-- ==================== OVERLAY: SCANNER KAMERA ==================== -->
 <div class="ov" id="scan" hidden>
@@ -623,7 +684,7 @@
     <div class="g2" style="margin-top:10px">
       <div>
         <label class="lb" for="dHarga">Harga Jual (Rp)</label>
-        <input id="dHarga" class="inp" inputmode="numeric" placeholder="0">
+        <input id="dHarga" class="inp nom-inp" inputmode="numeric" placeholder="0">
       </div>
       <div>
         <label class="lb" for="dStok">Stok Awal</label>
@@ -652,7 +713,9 @@
 
 <script>
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
-const nf = n => Math.round(n).toLocaleString('id-ID'), rp = n => 'Rp ' + nf(n), pad = n => String(n).padStart(4, '0');
+const nf = n => Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.'), rp = n => 'Rp ' + nf(n), pad = n => String(n).padStart(4, '0');
+const numVal = v => +(String(v || '').replace(/\D/g, '')) || 0;
+const fmtInput = el => { const raw = String(el.value).replace(/\D/g, ''); el.value = raw ? nf(+raw) : ''; };
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const tod = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
 const hm = () => new Date().toTimeString().slice(0, 5);
@@ -661,15 +724,17 @@ const K = 'kasirWarungPOS_v2';
 const seed = () => ({
   seq: 25,
   id: 10,
-  kas0: 500000,
-  theme: '',
+  kasOpen: false,
+  shiftStart: '',
+  kas0: 0,
+  shifts: [],
   prods: [
     { id: 1, n: 'Beras 5 kg', b: '8990000000011', p: 68000, s: 12 },
-    { id: 2, n: 'Minyak Goreng 1 L', b: '8990000000028', p: 17000, s: 20 },
+    { id: 2, n: 'Minyak 1 L', b: '8990000000028', p: 17000, s: 20 },
     { id: 3, n: 'Gula Pasir 1 kg', b: '8990000000035', p: 16000, s: 30 },
-    { id: 4, n: 'Mie Instan Goreng', b: '8990000000042', p: 3500, s: 50 },
+    { id: 4, n: 'Mie Instan', b: '8990000000042', p: 3500, s: 50 },
     { id: 5, n: 'Kopi Sachet', b: '8990000000059', p: 2000, s: 40, t: 1 },
-    { id: 6, n: 'Telur Ayam 1/2 kg', b: '8990000000066', p: 14000, s: 4 }
+    { id: 6, n: 'Telur 1/2 kg', b: '8990000000066', p: 14000, s: 4 }
   ],
   sales: [
     { n: 'PT Sumber Makmur', st: 'LANGGANAN' },
@@ -685,32 +750,81 @@ const seed = () => ({
 let S;
 try { S = JSON.parse(localStorage.getItem(K)); } catch (e) {}
 S = S || seed();
+if (typeof S.kasOpen === 'undefined') S.kasOpen = false;
+if (!Array.isArray(S.shifts)) S.shifts = [];
 const save = () => { try { localStorage.setItem(K, JSON.stringify(S)); } catch (e) {} };
 
-let sel = -1, lapOn = false, P = { recv: '', m: 'Tunai', rd: false }, M = { s: 0, j: 'Hutang', items: [] }, KT = 'Bayar sales';
-let H5 = null, scanCtx = 'kasir', last = { c: '', t: 0 }, dlgCtx = 'kasir', dlgOpen = false, editProdId = null, lastNota = null, rs = 0, admTab = 'prod';
+let sel = -1,
+    lapOn = false,
+    P = { recv: '', m: 'Tunai', rd: false },
+    M = { s: 0, j: 'Hutang', items: [] },
+    KT = 'Bayar sales',
+    H5 = null,
+    scanCtx = 'kasir',
+    last = { c: '', t: 0 },
+    dlgCtx = 'kasir',
+    dlgOpen = false,
+    editProdId = null,
+    lastNota = null,
+    rs = 0,
+    admTab = 'prod';
 
 // Ikon SVG
 const BACK = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>';
 const SC = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M3 5v14M7 5v14M11 5v14M15 5v14M19 5v14M21 5v14"/></svg>';
 const SUN = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>';
 const MOON = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
-const CART_IC = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--gr)" stroke-width="2.2" aria-hidden="true"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.4 11.2a2 2 0 0 0 2 1.6h7.8a2 2 0 0 0 1.9-1.4L21 7H6"/></svg>';
-const BOX_IC = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--gr)" stroke-width="2.2" aria-hidden="true"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="M3.27 6.96L12 12.01l8.73-5.05M12 22.08V12"/></svg>';
+const CART_ICO = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>';
+const BOX_ICO = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>';
 
 $$('.bk').forEach(b => b.innerHTML = BACK);
 $$('.si').forEach(b => b.innerHTML = SC);
 $('#np').innerHTML = [...'123456789', '000', '0', '<'].map(x => `<button class="k" data-a="num" data-v="${x}" ${x === '<' ? 'aria-label="Hapus angka"' : ''}>${x === '<' ? '⌫' : x}</button>`).join('');
 
-// Manajemen Tema
-function applyTheme() {
-  if (S.theme) document.documentElement.setAttribute('data-theme', S.theme);
-  else document.documentElement.removeAttribute('data-theme');
-  const isDark = S.theme === 'dark' || (!S.theme && window.matchMedia('(prefers-color-scheme: dark)').matches);
-  $('#themeBtn').innerHTML = isDark ? SUN : MOON;
-  $('#themeBtn').setAttribute('aria-label', isDark ? 'Aktifkan Mode Terang' : 'Aktifkan Mode Malam');
+// Manajemen Tema (Light / Dark)
+const THEME_KEY = 'kasirWarungTheme';
+function applyTheme(t) {
+  document.documentElement.setAttribute('data-theme', t);
+  try { localStorage.setItem(THEME_KEY, t); } catch (e) {}
+  $('#themeBtn').innerHTML = t === 'dark' ? SUN : MOON;
 }
-applyTheme();
+const savedTheme = (() => { try { return localStorage.getItem(THEME_KEY); } catch (e) { return null; } })();
+const sysDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+applyTheme(savedTheme || (sysDark ? 'dark' : 'light'));
+
+// Suara Notifikasi Web Audio API
+let audioCtx = null;
+function playBeep(type = 'kasir') {
+  try {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+    const now = audioCtx.currentTime;
+
+    const tone = (freq, start, dur, wave = 'sine', vol = 0.25) => {
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = wave;
+      osc.frequency.setValueAtTime(freq, start);
+      gain.gain.setValueAtTime(vol, start);
+      gain.gain.exponentialRampToValueAtTime(0.001, start + dur);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(start);
+      osc.stop(start + dur);
+    };
+
+    if (type === 'new') {
+      tone(660, now, 0.08, 'triangle', 0.26);
+      tone(880, now + 0.08, 0.08, 'triangle', 0.26);
+      tone(1320, now + 0.16, 0.14, 'triangle', 0.28);
+    } else if (type === 'masuk') {
+      tone(880, now, 0.08, 'sine', 0.24);
+      tone(1175, now + 0.09, 0.12, 'sine', 0.26);
+    } else {
+      tone(1480, now, 0.11, 'sine', 0.28);
+    }
+  } catch (e) {}
+}
 
 function toast(m) {
   const t = $('#toast');
@@ -720,47 +834,6 @@ function toast(m) {
   toast.h = setTimeout(() => t.hidden = true, 2600);
 }
 const buzz = () => { try { navigator.vibrate && navigator.vibrate(40); } catch (e) {} };
-
-// Efek Suara Notifikasi (Web Audio API tanpa file eksternal)
-let audioCtx = null;
-function playBeep(type = 'kasir') {
-  try {
-    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-    if (audioCtx.state === 'suspended') audioCtx.resume();
-    const now = audioCtx.currentTime;
-    const osc = audioCtx.createOscillator();
-    const gain = audioCtx.createGain();
-    osc.connect(gain);
-    gain.connect(audioCtx.destination);
-
-    if (type === 'kasir' || type === 'scan') {
-      osc.type = 'sine';
-      osc.frequency.setValueAtTime(1480, now);
-      gain.gain.setValueAtTime(0.2, now);
-      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.12);
-      osc.start(now);
-      osc.stop(now + 0.12);
-    } else if (type === 'masuk') {
-      osc.type = 'sine';
-      osc.frequency.setValueAtTime(880, now);
-      osc.frequency.setValueAtTime(1175, now + 0.09);
-      gain.gain.setValueAtTime(0.18, now);
-      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
-      osc.start(now);
-      osc.stop(now + 0.22);
-    } else if (type === 'new') {
-      osc.type = 'triangle';
-      osc.frequency.setValueAtTime(660, now);
-      osc.frequency.setValueAtTime(880, now + 0.09);
-      osc.frequency.setValueAtTime(1320, now + 0.18);
-      gain.gain.setValueAtTime(0.22, now);
-      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.32);
-      osc.start(now);
-      osc.stop(now + 0.32);
-    }
-  } catch (e) {}
-}
-
 const cartTotal = () => S.cart.reduce((a, c) => a + c.p * c.q, 0);
 const cartQty = () => S.cart.reduce((a, c) => a + c.q, 0);
 const due = () => { const t = cartTotal(); return t - (P.rd ? t % 500 : 0); };
@@ -774,42 +847,110 @@ const findP = q => {
 };
 
 function updateAdminBadge() {
-  const pending = S.masuk.filter(m => m.st === 'MENUNGGU ADMIN').length;
-  $('#admDot').hidden = pending === 0;
-  if ($('#accCnt')) $('#accCnt').textContent = pending ? `(${pending})` : '';
+  const pendingCount = S.masuk.filter(m => m.st === 'MENUNGGU ADMIN').length;
+  $('#admDot').hidden = pendingCount === 0;
+  $('#accCnt').textContent = pendingCount ? `(${pendingCount})` : '';
 }
 
 function show(v) {
   $$('.view').forEach(e => e.hidden = e.id !== 'v-' + v);
-  updateAdminBadge();
-  ({ main: rMain, bayar: rBayar, sukses: rSukses, nota: rNota, masuk: rMasuk, keluar: rKeluar, admin: rAdmin })[v]();
+  ({ main: rMain, bayar: rBayar, sukses: rSukses, nota: rNota, masuk: rMasuk, keluar: rKeluar, admin: rAdmin, tutup: rTutup })[v]();
 }
 
+// ==================== BUKA & TUTUP KASIR (HITUNG SALDO) ====================
+const PECAHAN = [100000, 50000, 20000, 10000, 5000, 2000, 1000, 500];
+function renderPecahan(boxId, targetInputId, onUpdate) {
+  const box = $(boxId);
+  box.innerHTML = '<div class="sm" style="margin-bottom:6px">Masukkan jumlah lembar / keping uang:</div>' +
+    '<div class="g2">' + PECAHAN.map(u => `
+      <div class="ln" style="background:var(--bg);padding:4px 8px;border-radius:6px">
+        <span style="font-size:13px;font-weight:700">${nf(u)}</span>
+        <input type="number" min="0" inputmode="numeric" class="pec-inp" data-u="${u}" placeholder="0" style="width:62px;height:32px;border:1px solid var(--in);text-align:center;font-weight:700;background:var(--cd)">
+      </div>`).join('') + '</div>';
+  box.oninput = () => {
+    let tot = 0;
+    box.querySelectorAll('.pec-inp').forEach(inp => {
+      tot += (+inp.dataset.u) * (Math.max(0, +inp.value || 0));
+    });
+    $(targetInputId).value = tot > 0 ? nf(tot) : '';
+    if (onUpdate) onUpdate();
+  };
+}
+
+function checkKasLock() {
+  const locked = !S.kasOpen;
+  $('#bukaKasir').hidden = !locked;
+  if (locked) {
+    $('#awalNom').value = S.kas0 > 0 ? nf(S.kas0) : '';
+    const lastS = S.shifts[S.shifts.length - 1];
+    if (lastS) {
+      $('#lastShiftInfo').hidden = false;
+      $('#lastShiftInfo').innerHTML = `<div class="sm">Shift Terakhir Ditutup (${lastS.tutupAt})</div><div class="ln" style="margin-top:4px"><span>Saldo Akhir Fisik</span><b>${rp(lastS.fisik)}</b></div>`;
+    } else {
+      $('#lastShiftInfo').hidden = true;
+    }
+  }
+}
+
+function rTutup() {
+  const omzetTunai = S.notas.filter(n => n.m === 'Tunai').reduce((a, n) => a + n.total, 0);
+  const omzetTf = S.notas.filter(n => n.m !== 'Tunai').reduce((a, n) => a + n.total, 0);
+  const totKeluar = S.keluar.reduce((a, k) => a + k.n, 0);
+  const ekspektasi = kasNow();
+  $('#tutupRingkas').innerHTML = `
+    <div class="sm" style="margin-bottom:6px">Dibuka pada: <b>${S.shiftStart || (tod() + ' ' + hm())}</b></div>
+    <div class="ln"><span>Saldo Awal Laci</span><b>${rp(S.kas0)}</b></div>
+    <div class="ln" style="margin-top:5px"><span>Penjualan Tunai</span><b style="color:var(--gt)">+${rp(omzetTunai)}</b></div>
+    <div class="ln" style="margin-top:5px"><span>Penjualan Transfer / QRIS</span><b>${rp(omzetTf)}</b></div>
+    <div class="ln" style="margin-top:5px"><span>Pengeluaran Kas</span><b style="color:var(--et)">-${rp(totKeluar)}</b></div>
+    <hr style="border:0;border-top:1px solid var(--ln);margin:8px 0">
+    <div class="ln"><span style="font-weight:700">Saldo Sistem Seharusnya</span><b style="font-size:19px;color:var(--gt)">${rp(ekspektasi)}</b></div>
+  `;
+  $('#tFisik').value = '';
+  $('#tPecahan').hidden = true;
+  updateSelisihTutup();
+}
+
+function updateSelisihTutup() {
+  const fisik = numVal($('#tFisik').value);
+  const ekspektasi = kasNow();
+  const diff = fisik - ekspektasi;
+  const el = $('#tSelisih');
+  if (!$('#tFisik').value) {
+    el.innerHTML = '<span class="sm">Masukkan total uang fisik di laci untuk menghitung selisih.</span>';
+  } else if (diff === 0) {
+    el.innerHTML = '<span style="color:var(--gt)">✓ Saldo Pas (Tidak ada selisih)</span>';
+  } else if (diff > 0) {
+    el.innerHTML = `<span style="color:var(--wt)">⚠ Lebih +${rp(diff)} dari catatan sistem</span>`;
+  } else {
+    el.innerHTML = `<span style="color:var(--et)">⚠ Kurang -${rp(Math.abs(diff))} dari catatan sistem</span>`;
+  }
+}
+$('#tFisik').oninput = updateSelisihTutup;
+
 // ==================== RENDER KASIR UTAMA ====================
-const ENTRY = n => `<div class="r en"><span>${n}</span><span><input id="bNama" class="cell" placeholder="Barang bebas (opsional)" aria-label="Nama barang bebas" autocomplete="off"></span><span><input id="bQty" class="cell c" inputmode="numeric" value="1" aria-label="Jumlah"></span><span><input id="bHarga" class="cell c" inputmode="numeric" placeholder="Harga" aria-label="Harga barang bebas"></span><span><button class="addb" data-a="bebas" aria-label="Tambah barang bebas">+</button></span></div>`;
+const ENTRY = n => `<div class="r en"><span>${n}</span><span><input id="bNama" class="cell" placeholder="Barang bebas (opsional)" aria-label="Nama barang bebas" autocomplete="off"></span><span><input id="bQty" class="cell c" inputmode="numeric" value="1" aria-label="Jumlah"></span><span><input id="bHarga" class="cell c nom-inp" inputmode="numeric" placeholder="Harga" aria-label="Harga barang bebas"></span><span><button class="addb" data-a="bebas" aria-label="Tambah barang bebas">+</button></span></div>`;
 
 function rMain() {
+  updateAdminBadge();
   $('#nota').textContent = 'Nota No. ' + pad(S.seq);
   $('#tgl').textContent = new Date().toLocaleDateString('id-ID', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' });
-  let h = S.cart.map((c, i) => `
-    <div class="r${i === sel ? ' sel' : ''}" data-a="row" data-v="${i}">
+
+  let h = S.cart.map((c, i) =>
+    `<div class="r${i === sel ? ' sel' : ''}" data-a="row" data-v="${i}">
       <span>${i + 1}</span>
       <span class="nm">${esc(c.n)}${c.t ? '<i class="bdg a">TITIPAN</i>' : ''}${c.b ? '<i class="bdg a">BEBAS</i>' : ''}${c.nw ? '<i class="bdg a">BARU</i>' : ''}</span>
       <span class="q">${c.q}</span>
       <span class="p">${nf(c.p)}</span>
       <span class="j">${nf(c.p * c.q)}</span>
-    </div>` + (i === sel ? `
-    <div class="ed">
-      <button class="out" data-a="min" aria-label="Kurangi">−</button>
-      <b>${c.q}</b>
-      <button class="out" data-a="plus" aria-label="Tambah">+</button>
-      <button class="out" data-a="del">Hapus</button>
-      <button class="out" data-a="ok">Selesai</button>
-    </div>` : '')).join('');
+    </div>` +
+    (i === sel ? `<div class="ed"><button class="out" data-a="min" aria-label="Kurangi">−</button><b>${c.q}</b><button class="out" data-a="plus" aria-label="Tambah">+</button><button class="out" data-a="del">Hapus</button><button class="out" data-a="ok">Selesai</button></div>` : '')
+  ).join('');
 
   for (let i = S.cart.length; i < 9; i++) {
     h += i === S.cart.length ? ENTRY(i + 1) : `<div class="r"><span>${i + 1}</span><span></span><span></span><span></span><span></span></div>`;
   }
+
   $('#rows').innerHTML = h;
   $('#cnt').textContent = 'Total, ' + cartQty() + ' item';
   $('#tot').textContent = rp(cartTotal());
@@ -818,21 +959,22 @@ function rMain() {
   const tn = S.notas.filter(n => n.d === tod());
   $('#lap').hidden = !lapOn;
   $('#lapBtn').classList.toggle('on', lapOn);
-  $('#lap').innerHTML = `
-    <div class="ln"><b>Ringkasan Penjualan Hari Ini</b><button class="out" style="min-height:32px;padding:0 8px" data-a="lap">Tutup</button></div>
-    ${[['Jumlah Nota', tn.length + ' nota'], ['Item Terjual', tn.reduce((a, n) => a + n.items.reduce((s, it) => s + it.q, 0), 0) + ' pcs'], ['Total Omzet', rp(tn.reduce((a, n) => a + n.total, 0))]].map((x, i) => `<div class="lr"><span>${i + 1}</span><span>${x[0]}</span><b>${x[1]}</b></div>`).join('')}
-    <button class="out" style="width:100%;margin-top:8px" data-a="go" data-v="nota">Lihat Semua Nota Hari Ini</button>
-  `;
+  $('#lap').innerHTML =
+    '<div class="ln"><b>Ringkasan Penjualan Hari Ini</b><button class="out" style="min-height:32px;padding:0 10px" data-a="lap">Tutup</button></div>' +
+    [['Jumlah Nota', tn.length], ['Item Terjual', tn.reduce((a, n) => a + n.items.reduce((s, x) => s + x.q, 0), 0)], ['Omzet Hari Ini', rp(tn.reduce((a, n) => a + n.total, 0))]]
+      .map((x, i) => `<div class="lr"><span>${i + 1}</span><span>${x[0]}</span><b>${x[1]}</b></div>`).join('') +
+    '<button class="out" style="width:100%;margin-top:8px" data-a="go" data-v="nota">Lihat Semua Nota Hari Ini</button>';
 }
 
-function addP(p, q = 1) {
+function addP(p, q = 1, silent = false) {
+  if (!S.kasOpen) { toast('Buka kasir & hitung saldo awal terlebih dahulu!'); checkKasLock(); return; }
   const c = S.cart.find(x => x.id === p.id);
   if (c) c.q += q;
   else S.cart.push({ id: p.id, n: p.n, p: p.p, q, t: p.t, nw: p.nw });
   sel = -1;
   save();
   buzz();
-  playBeep('kasir');
+  if (!silent) playBeep('kasir');
   if (p.s <= 0) toast(p.n + ': stok tercatat 0, tetap dijual');
   rMain();
 }
@@ -841,14 +983,15 @@ function rRes() {
   const q = $('#q').value.trim().toLowerCase(), b = $('#res');
   if (!q) { b.hidden = true; return; }
   const L = S.prods.filter(p => p.n.toLowerCase().includes(q) || (p.b || '').includes(q)).slice(0, 6);
-  b.innerHTML = L.length ? L.map(p => `
-    <button class="li" data-a="pick" data-v="${p.id}">
-      <div style="flex:1;min-width:0">
-        <div style="font-weight:700">${esc(p.n)}${p.nw ? '<i class="bdg a">BARU</i>' : ''}</div>
-        <div class="sm">${p.s <= 0 ? '<span class="r-bdg bdg" style="margin:0">STOK HABIS (0)</span>' : p.s <= 5 ? `<span class="bdg a" style="margin:0">MENIPIS</span> Sisa ${p.s}` : 'Stok tersedia: ' + p.s}</div>
-      </div>
-      <b>${rp(p.p)}</b>
-    </button>`).join('') : `<div class="li sm">Barang tidak ditemukan. ${/^\d{6,}$/.test(q) ? 'Tekan Enter untuk mendaftarkan barcode ini.' : ''}</div>`;
+  b.innerHTML = L.length
+    ? L.map(p => `<button class="li" data-a="pick" data-v="${p.id}">
+        <div style="flex:1;min-width:0">
+          <div style="font-weight:700">${esc(p.n)}${p.nw ? '<i class="bdg a">BARU</i>' : ''}</div>
+          <div class="sm">${p.s <= 0 ? '<span class="bdg r-bdg" style="margin:0">STOK HABIS</span>' : p.s <= 5 ? '<span class="bdg a" style="margin:0">MENIPIS</span> Stok ' + p.s : 'Stok tersedia: ' + p.s}</div>
+        </div>
+        <b>${rp(p.p)}</b>
+      </button>`).join('')
+    : `<div class="li sm">Barang tidak ditemukan. ${/^\d{6,}$/.test(q) ? 'Tekan Enter untuk daftarkan barcode baru ini.' : ''}</div>`;
   b.hidden = false;
 }
 
@@ -865,7 +1008,7 @@ $('#q').onkeydown = e => {
   rRes();
 };
 
-// ==================== RENDER BAYAR & SUKSES ====================
+// ==================== RENDER BAYAR, SUKSES & NOTA ====================
 function rBayar() {
   const d = due(), r = +P.recv || 0;
   $('#bTitle').textContent = 'Pembayaran · Nota ' + pad(S.seq);
@@ -878,22 +1021,22 @@ function rBayar() {
 
   const q = [['Uang Pas', d], ...[1000, 50000, 100000].map(u => [nf(Math.ceil(d / u) * u), Math.ceil(d / u) * u])]
     .filter((x, i, a) => i === 0 || (x[1] > d && a.findIndex(y => y[1] === x[1]) === i));
-  $('#quick').style.gridTemplateColumns = `repeat(${q.length}, 1fr)`;
+  $('#quick').style.gridTemplateColumns = `repeat(${q.length},1fr)`;
   $('#quick').innerHTML = q.map(x => `<button class="out" style="padding:0 2px" data-a="quick" data-v="${x[1]}">${x[0]}</button>`).join('');
   $('#selesai').disabled = !(S.cart.length && r >= d);
 }
 
 function strukTxt(n) {
   return [
-    'SAHABAT KASIR · WARUNG SEMBAKO',
-    'Nota #' + n.id + ' · ' + n.d + ' ' + n.t,
+    'SAHABAT KASIR - WARUNG SEMBAKO',
+    'Nota ' + n.id + ' · ' + n.d + ' ' + n.t,
     '--------------------------------',
     ...n.items.map(i => i.n + '\n  ' + i.q + ' x ' + nf(i.p) + ' = ' + nf(i.p * i.q)),
     '--------------------------------',
-    'Total Belanja : ' + rp(n.total),
-    n.rd ? 'Pembulatan    : -' + rp(n.rd) : '',
-    'Bayar (' + n.m + ') : ' + rp(n.recv),
-    'Kembalian     : ' + rp(n.kemb),
+    'Total     ' + rp(n.total),
+    n.rd ? '(Dibulatkan -' + nf(n.rd) + ')' : '',
+    'Bayar ' + n.m + '  ' + rp(n.recv),
+    'Kembali   ' + rp(n.kemb),
     '--------------------------------',
     'Terima kasih telah berbelanja!'
   ].filter(x => x !== '').join('\n');
@@ -901,7 +1044,7 @@ function strukTxt(n) {
 
 function rSukses() {
   const n = lastNota;
-  $('#sTitle').textContent = 'Nota #' + n.id;
+  $('#sTitle').textContent = 'Nota ' + n.id;
   $('#sTot').textContent = rp(n.total);
   $('#sRecv').textContent = rp(n.recv);
   $('#sKem').textContent = rp(n.kemb);
@@ -913,22 +1056,23 @@ function rNota() {
   const tn = S.notas.filter(n => n.d === tod()).reverse();
   $('#nStat').innerHTML = `
     <div><div class="sm">Nota</div><b>${tn.length}</b></div>
-    <div><div class="sm">Item</div><b>${tn.reduce((a, n) => a + n.items.length, 0)}</b></div>
-    <div><div class="sm">Penjualan Hari Ini</div><b>${rp(tn.reduce((a, n) => a + n.total, 0))}</b></div>
-  `;
-  $('#nList').innerHTML = tn.length ? tn.map(n => `
-    <div class="li">
-      <div style="flex:1;min-width:0">
-        <div class="sm"><b>#${n.id}</b> · ${n.t} · ${n.m}</div>
-        <div class="ell">${esc(n.items.map(i => i.n + ' (' + i.q + 'x)').join(', '))}</div>
-        <b>${rp(n.total)}</b>
-      </div>
-      <button class="out" style="width:76px" data-a="struk" data-v="${n.id}">Struk</button>
-    </div>`).join('') : '<div class="li sm">Belum ada transaksi hari ini.</div>';
+    <div><div class="sm">Item</div><b>${tn.reduce((a, n) => a + n.items.reduce((s, x) => s + x.q, 0), 0)}</b></div>
+    <div><div class="sm">Penjualan Hari Ini</div><b>${rp(tn.reduce((a, n) => a + n.total, 0))}</b></div>`;
+  $('#nList').innerHTML = tn.length
+    ? tn.map(n => `<div class="li">
+        <div style="flex:1;min-width:0">
+          <div class="sm"><b>Nota ${n.id}</b> · ${n.t} · ${n.m}</div>
+          <div class="ell">${esc(n.items.map(i => i.n + ' (' + i.q + 'x)').join(', '))}</div>
+          <b>${rp(n.total)}</b>
+        </div>
+        <button class="out" style="width:76px" data-a="struk" data-v="${n.id}">Struk</button>
+      </div>`).join('')
+    : '<div class="li sm">Belum ada nota hari ini. Selesaikan satu transaksi untuk melihat daftar nota.</div>';
 }
 
 // ==================== RENDER BARANG MASUK ====================
 function rMasuk() {
+  if (!$('#mTgl').value) $('#mTgl').value = tod();
   $('#mSales').innerHTML = S.sales.map((s, i) => `<option value="${i}" ${i === M.s ? 'selected' : ''}>${esc(s.n)}</option>`).join('');
   const st = S.sales[M.s].st;
   $('#mSt').textContent = st;
@@ -951,7 +1095,7 @@ function rMasuk() {
   $('#mNote').textContent = !M.items.length ? '' : ok
     ? 'Sales langganan: barang terdaftar boleh langsung dipajang & menambah stok.'
     : 'Pajang otomatis nonaktif karena sales baru atau terdapat produk baru. Kirim ke Admin untuk verifikasi.';
-  $('#mLog').textContent = S.masuk.slice(-3).reverse().map(m => `• ${m.sales} (${m.items.length} item) — ${m.st}`).join('\n');
+  $('#mLog').textContent = S.masuk.slice(-3).reverse().map(m => `• [${m.tgl}] ${m.sales} (${m.items.length} item) — ${m.st}`).join('\n');
 }
 
 $('#mItems').onchange = e => {
@@ -962,24 +1106,24 @@ $('#mItems').onchange = e => {
 };
 $('#mSales').onchange = e => { M.s = +e.target.value; rMasuk(); };
 
-function addMasuk(p) {
+function addMasuk(p, silent = false) {
   let it = M.items.find(x => x.pid === p.id);
   if (!it) M.items.push(it = { pid: p.id, n: p.n, nota: 0, terima: 0, rusak: 0, nw: p.nw });
   it.terima++;
-  buzz();
-  playBeep('masuk');
+  if (!silent) playBeep('masuk');
   rMasuk();
 }
 
 function sendMasuk(st, pj) {
   const it = M.items.map(x => ({ ...x }));
+  const tglMasuk = $('#mTgl').value || tod();
   if (pj) {
     it.forEach(x => {
       const p = S.prods.find(y => y.id === x.pid);
       if (p) p.s += Math.max(0, x.terima - x.rusak);
     });
   }
-  S.masuk.push({ id: 'M' + Date.now(), tgl: tod(), t: hm(), sales: S.sales[M.s].n, jenis: M.j, items: it, st });
+  S.masuk.push({ id: 'M' + Date.now(), tgl: tglMasuk, t: hm(), sales: S.sales[M.s].n, jenis: M.j, items: it, st });
   M.items = [];
   save();
   updateAdminBadge();
@@ -990,10 +1134,11 @@ function sendMasuk(st, pj) {
 // ==================== RENDER PENGELUARAN KAS ====================
 const KAT = ['Bayar sales', 'Biaya warung', 'Ambil pribadi'];
 function infoK() {
-  const nom = +$('#kNom').value || 0;
+  const nom = numVal($('#kNom').value);
   $('#kInfo').textContent = 'Saldo kas laci saat ini ' + rp(kasNow()) + ' → Sisa setelah keluar: ' + rp(kasNow() - nom);
 }
 function rKeluar() {
+  if (!$('#kTgl').value) $('#kTgl').value = tod();
   $('#kKat').innerHTML = KAT.map(k => `<button class="chp ${k === KT ? 'on' : ''}" data-a="kat" data-v="${k}">${k}</button>`).join('');
   $('#kToL').textContent = KT === 'Bayar sales' ? 'Dibayarkan ke Sales' : 'Keperluan / Tujuan';
   $('#kTo').innerHTML = KT === 'Bayar sales'
@@ -1005,70 +1150,84 @@ $('#kNom').oninput = infoK;
 
 // ==================== RENDER PANEL ADMIN ====================
 function rAdmin() {
+  updateAdminBadge();
   ['prod', 'acc', 'kas'].forEach(t => {
     $('#tab-' + t).classList.toggle('on', admTab === t);
     $('#adm-' + t).hidden = admTab !== t;
   });
-  updateAdminBadge();
 
   if (admTab === 'prod') {
     const q = ($('#admSearch').value || '').trim().toLowerCase();
     const list = S.prods.filter(p => p.n.toLowerCase().includes(q) || (p.b || '').includes(q));
-    $('#admProdList').innerHTML = list.length ? list.map(p => `
-      <div class="li">
-        <div style="flex:1;min-width:0">
-          <div style="font-weight:700">${esc(p.n)}${p.nw ? '<i class="bdg a">BARU</i>' : ''}</div>
-          <div class="sm">Barcode: ${esc(p.b || '-')} · Harga: <b>${rp(p.p)}</b></div>
-          <div style="margin-top:4px">
-            <span class="bdg ${p.s <= 0 ? 'r-bdg' : p.s <= 5 ? 'a' : 'g'}" style="margin-left:0">Stok: ${p.s}</span>
+    $('#admProdList').innerHTML = list.length
+      ? list.map(p => `<div class="li">
+          <div style="flex:1;min-width:0">
+            <div style="font-weight:700">${esc(p.n)}${p.nw ? '<i class="bdg a">BARU</i>' : ''}</div>
+            <div class="sm">Barcode: ${p.b || '-'} · ${p.s <= 0 ? '<span class="bdg r-bdg" style="margin:0">STOK 0</span>' : 'Stok: <b>' + p.s + '</b>'}</div>
           </div>
-        </div>
-        <button class="out" style="min-height:36px;padding:0 10px" data-a="admEditProd" data-v="${p.id}">Edit</button>
-      </div>`).join('') : '<div class="li sm">Tidak ada produk yang cocok.</div>';
-  } else if (admTab === 'acc') {
-    const pending = S.masuk.map((m, idx) => ({ ...m, idx })).filter(m => m.st === 'MENUNGGU ADMIN');
-    $('#admAccList').innerHTML = pending.length ? pending.map(m => `
-      <div class="cd" style="margin-top:8px">
-        <div class="ln">
-          <b>${esc(m.sales)}</b>
-          <span class="bdg a">${esc(m.jenis)}</span>
-        </div>
-        <div class="sm" style="margin-bottom:6px">${m.tgl} ${m.t} · ${m.items.length} jenis barang</div>
-        <div style="border-top:1px solid var(--ln);padding-top:6px;font-size:13px">
-          ${m.items.map(it => `<div class="ln" style="margin-bottom:4px"><span>${esc(it.n)}</span><b>+${Math.max(0, it.terima - it.rusak)} pcs</b></div>`).join('')}
-        </div>
-        <div class="g2" style="margin-top:8px">
-          <button class="out" style="border-color:var(--et);color:var(--et)" data-a="admReject" data-v="${m.idx}">Tolak</button>
-          <button class="pri" style="height:42px;font-size:14px" data-a="admApprove" data-v="${m.idx}">Setujui & Tambah Stok</button>
-        </div>
-      </div>`).join('') : '<div class="cd sm" style="margin-top:10px;text-align:center">Tidak ada antrean barang masuk yang menunggu persetujuan.</div>';
-  } else if (admTab === 'kas') {
-    const tunaiIn = S.notas.filter(n => n.m === 'Tunai').reduce((a, n) => a + n.total, 0);
-    const tfIn = S.notas.filter(n => n.m !== 'Tunai').reduce((a, n) => a + n.total, 0);
-    const totOut = S.keluar.reduce((a, k) => a + k.n, 0);
+          <div style="text-align:right">
+            <div style="font-weight:800;color:var(--gt)">${rp(p.p)}</div>
+            <button class="out" style="min-height:30px;padding:0 10px;font-size:12px;margin-top:4px" data-a="admEditProd" data-v="${p.id}">Edit</button>
+          </div>
+        </div>`).join('')
+      : '<div class="li sm">Tidak ada produk yang cocok.</div>';
+  }
+
+  if (admTab === 'acc') {
+    const pending = S.masuk.filter(m => m.st === 'MENUNGGU ADMIN').reverse();
+    $('#admAccList').innerHTML = pending.length
+      ? pending.map(m => `<div class="cd" style="margin-top:8px">
+          <div class="ln"><b>${esc(m.sales)}</b><span class="bdg a">${m.jenis}</span></div>
+          <div class="sm" style="margin-top:2px">${m.tgl} · ${m.t}</div>
+          <div style="margin:8px 0;padding:6px 8px;background:var(--bg);border-radius:6px;font-size:13px">
+            ${m.items.map(i => `<div>• ${esc(i.n)}: <b>+${Math.max(0, i.terima - i.rusak)}</b> (Terima ${i.terima}${i.rusak ? ', Rusak ' + i.rusak : ''})</div>`).join('')}
+          </div>
+          <div class="g2">
+            <button class="out" style="border-color:var(--et);color:var(--et)" data-a="admRej" data-v="${m.id}">Tolak</button>
+            <button class="pri" style="height:40px;font-size:14px" data-a="admApp" data-v="${m.id}">Setujui & Tambah Stok</button>
+          </div>
+        </div>`).join('')
+      : '<div class="cd sm" style="margin-top:8px;text-align:center">Tidak ada antrean barang masuk yang menunggu persetujuan.</div>';
+  }
+
+  if (admTab === 'kas') {
+    const omzetTunai = S.notas.filter(n => n.m === 'Tunai').reduce((a, n) => a + n.total, 0);
+    const omzetTf = S.notas.filter(n => n.m !== 'Tunai').reduce((a, n) => a + n.total, 0);
+    const totKeluar = S.keluar.reduce((a, k) => a + k.n, 0);
     $('#admKasBox').innerHTML = `
-      <div class="lb">Laporan Arus Kas Warung</div>
-      <div class="ln" style="margin-top:6px"><span>Modal Awal Laci</span><b>${rp(S.kas0)}</b></div>
-      <div class="ln" style="margin-top:4px"><span>Penjualan Tunai (+)</span><b style="color:var(--gt)">+${rp(tunaiIn)}</b></div>
-      <div class="ln" style="margin-top:4px"><span>Penjualan Transfer / QRIS</span><b>${rp(tfIn)}</b></div>
-      <div class="ln" style="margin-top:4px"><span>Total Pengeluaran (−)</span><b style="color:var(--et)">-${rp(totOut)}</b></div>
-      <div class="ln" style="margin-top:8px;padding-top:8px;border-top:1px solid var(--ln);font-size:16px">
-        <b>Uang Tunai di Laci</b><b style="color:var(--gt)">${rp(kasNow())}</b>
-      </div>
+      <div class="ln"><span>Modal Awal Laci</span><b>${rp(S.kas0)}</b></div>
+      <div class="ln" style="margin-top:6px"><span>Penjualan Tunai</span><b style="color:var(--gt)">+${rp(omzetTunai)}</b></div>
+      <div class="ln" style="margin-top:6px"><span>Penjualan Transfer / QRIS</span><b>${rp(omzetTf)}</b></div>
+      <div class="ln" style="margin-top:6px"><span>Total Pengeluaran Kas</span><b style="color:var(--et)">-${rp(totKeluar)}</b></div>
+      <hr style="border:0;border-top:1px solid var(--ln);margin:8px 0">
+      <div class="ln"><span style="font-weight:700">Sisa Uang Tunai di Laci</span><b style="font-size:18px;color:var(--gt)">${rp(kasNow())}</b></div>
     `;
-    $('#admKeluarList').innerHTML = S.keluar.length ? S.keluar.slice().reverse().map(k => `
-      <div class="li">
-        <div style="flex:1;min-width:0">
-          <div style="font-weight:700">${esc(k.to)} <span class="bdg a">${esc(k.k)}</span></div>
-          <div class="sm">${k.d} ${k.t}${k.cat ? ' · ' + esc(k.cat) : ''}</div>
-        </div>
-        <b style="color:var(--et)">-${rp(k.n)}</b>
-      </div>`).join('') : '<div class="li sm">Belum ada catatan pengeluaran kas.</div>';
+    const kl = S.keluar.slice().reverse();
+    $('#admKeluarList').innerHTML = kl.length
+      ? kl.map(k => `<div class="li">
+          <div style="flex:1;min-width:0">
+            <div style="font-weight:700">${esc(k.to)} <span class="bdg a">${esc(k.k)}</span></div>
+            <div class="sm">${k.d} ${k.t}${k.cat ? ' · ' + esc(k.cat) : ''}</div>
+          </div>
+          <b style="color:var(--et)">-${rp(k.n)}</b>
+        </div>`).join('')
+      : '<div class="li sm">Belum ada catatan pengeluaran kas.</div>';
+
+    const sh = S.shifts.slice().reverse();
+    $('#admShiftList').innerHTML = sh.length
+      ? sh.map(s => `<div class="li">
+          <div style="flex:1;min-width:0">
+            <div style="font-weight:700">Tutup Kasir · ${s.tutupAt}</div>
+            <div class="sm">Awal: ${rp(s.awal)} · Sistem: ${rp(s.sistem)} · Fisik: ${rp(s.fisik)}</div>
+            <div class="sm" style="color:${s.selisih === 0 ? 'var(--gt)' : 'var(--et)'}">Selisih: ${s.selisih === 0 ? 'Pas' : (s.selisih > 0 ? '+' : '-') + rp(Math.abs(s.selisih))}</div>
+          </div>
+        </div>`).join('')
+      : '<div class="li sm">Belum ada riwayat tutup kasir.</div>';
   }
 }
-$('#admSearch').oninput = () => rAdmin();
+$('#admSearch').oninput = rAdmin;
 
-// ==================== SCANNER BARCODE & DIALOG PRODUK ====================
+// ==================== DIALOG PRODUK & SCANNER ====================
 function openProduk(code, ctx, prod = null) {
   dlgCtx = ctx;
   dlgOpen = true;
@@ -1077,63 +1236,66 @@ function openProduk(code, ctx, prod = null) {
   $('#dlgSub').textContent = prod ? 'Perbarui harga, barcode, atau jumlah stok.' : 'Barcode belum terdaftar. Lengkapi data barang.';
   $('#dCode').value = prod ? (prod.b || '') : (code || '');
   $('#dNama').value = prod ? prod.n : '';
-  $('#dHarga').value = prod ? prod.p : '';
+  $('#dHarga').value = prod ? nf(prod.p) : '';
   $('#dStok').value = prod ? prod.s : 0;
   $('#dlg').hidden = false;
   setTimeout(() => $('#dNama').focus(), 50);
 }
 
 function renderScanLast(p, ctx) {
-  const item = ctx === 'kasir'
-    ? S.cart.find(x => x.id === p.id)
-    : M.items.find(x => x.pid === p.id);
-  const totalQty = item ? (ctx === 'kasir' ? item.q : item.terima) : 1;
-  const subTxt = ctx === 'kasir' ? rp(p.p * totalQty) : 'Stok masuk';
-  const ic = ctx === 'kasir' ? CART_IC : BOX_IC;
-
+  const totalQty = ctx === 'kasir'
+    ? (S.cart.find(x => x.id === p.id)?.q || 1)
+    : (M.items.find(x => x.pid === p.id)?.terima || 1);
+  const ico = ctx === 'kasir' ? CART_ICO : BOX_ICO;
   $('#sLast').innerHTML = `
-    <div style="display:flex;align-items:center;gap:10px;min-width:0;flex:1">
-      <div style="width:36px;height:36px;border-radius:var(--rd);background:var(--tn);display:flex;align-items:center;justify-content:center;flex-shrink:0">${ic}</div>
-      <div style="min-width:0;flex:1">
-        <div style="font-weight:700;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(p.n)}</div>
-        <div class="sm">${subTxt}</div>
-      </div>
-    </div>
-    <div style="width:1px;height:32px;background:var(--ln);flex-shrink:0"></div>
-    <div style="text-align:center;min-width:64px;flex-shrink:0">
-      <div class="sm" style="font-size:11px">Total Qty</div>
-      <div style="font-size:20px;font-weight:800;color:var(--gt);line-height:1.1">${totalQty}</div>
-    </div>
-  `;
+    <div style="flex:1;min-width:0;font-weight:700;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(p.n)}</div>
+    <div style="display:flex;align-items:center;gap:10px;flex-shrink:0;color:var(--gt)">
+      ${ico}
+      <span style="width:1.5px;height:22px;background:var(--ln);display:inline-block"></span>
+      <span style="font-size:13px;font-weight:600;color:var(--sb)">Total Qty</span>
+      <b style="font-size:20px;font-weight:800">${totalQty}</b>
+    </div>`;
 }
 
 function onCode(c, ctx) {
   const p = S.prods.find(x => x.b === c);
   if (p) {
-    ctx === 'kasir' ? addP(p) : addMasuk(p);
+    if (ctx === 'kasir') {
+      addP(p, 1, true);
+      playBeep('kasir');
+    } else {
+      addMasuk(p, true);
+      playBeep('masuk');
+    }
     renderScanLast(p, ctx);
   } else {
     playBeep('new');
-    $('#sLast').innerHTML = `<span class="sm" style="color:var(--wt);font-weight:700">Barcode ${esc(c)} belum terdaftar</span>`;
+    $('#sLast').innerHTML = `<span style="color:var(--wt)">Barcode <b>${esc(c)}</b> belum terdaftar</span>`;
     openProduk(c, ctx);
   }
 }
 
 function gotCode(c) {
   const n = Date.now();
-  if (dlgOpen || (c === last.c && n - last.t < 1400)) return;
+  if (dlgOpen || (c === last.c && n - last.t < 1500)) return;
   last = { c, t: n };
   buzz();
   onCode(c.trim(), scanCtx);
 }
 
 async function openScan(ctx) {
+  if (!S.kasOpen) {
+    playBeep('new');
+    toast('Kasir terkunci! Hitung saldo awal terlebih dahulu.');
+    checkKasLock();
+    return;
+  }
   scanCtx = ctx;
   $('#scan').hidden = false;
   $('#sLast').innerHTML = '<span class="sm">Belum ada barang dipindai</span>';
-  $('#sMsg').textContent = 'Membuka kamera...';
+  $('#sMsg').textContent = 'Menyiapkan kamera...';
   if (typeof Html5Qrcode === 'undefined') {
-    $('#sMsg').textContent = 'Library scanner belum termuat. Ketik nomor barcode di bawah.';
+    $('#sMsg').textContent = 'Pustaka kamera offline. Gunakan input barcode manual di bawah.';
     return;
   }
   try {
@@ -1145,13 +1307,13 @@ async function openScan(ctx) {
     });
     await H5.start(
       { facingMode: 'environment' },
-      { fps: 12, aspectRatio: 1, qrbox: (w, h) => ({ width: Math.floor(w * 0.9), height: Math.floor(Math.min(h * 0.48, 170)) }) },
+      { fps: 12, aspectRatio: 1, qrbox: (w, h) => ({ width: Math.floor(w * 0.9), height: Math.floor(Math.min(h * 0.45, 170)) }) },
       gotCode,
       () => {}
     );
-    $('#sMsg').textContent = 'Arahkan barcode batang ke dalam kotak pemindai.';
+    $('#sMsg').textContent = 'Arahkan garis barcode kemasan ke dalam kotak. Kamera tetap aktif untuk scan beruntun.';
   } catch (e) {
-    $('#sMsg').textContent = 'Kamera tidak tersedia. Silakan ketik nomor barcode secara manual di bawah.';
+    $('#sMsg').textContent = 'Kamera tidak tersedia (' + ((e && e.message) || e) + '). Silakan ketik barcode manual di bawah.';
   }
 }
 
@@ -1161,23 +1323,22 @@ async function closeScan() {
   scanCtx === 'kasir' ? rMain() : rMasuk();
 }
 
-// ==================== ACTION HANDLERS ====================
+// ==================== EVENT HANDLERS (ACTION MAP) ====================
 const A = {
   go: v => { lapOn = false; show(v); },
   theme: () => {
-    const isDark = S.theme === 'dark' || (!S.theme && window.matchMedia('(prefers-color-scheme: dark)').matches);
-    S.theme = isDark ? 'light' : 'dark';
-    save();
-    applyTheme();
+    const cur = document.documentElement.getAttribute('data-theme');
+    applyTheme(cur === 'dark' ? 'light' : 'dark');
   },
   lap: () => { lapOn = !lapOn; rMain(); },
   row: v => { sel = sel === +v ? -1 : +v; rMain(); },
   min: () => { const c = S.cart[sel]; if (--c.q < 1) { S.cart.splice(sel, 1); sel = -1; } save(); rMain(); },
-  plus: () => { S.cart[sel].q++; playBeep('kasir'); save(); rMain(); },
+  plus: () => { S.cart[sel].q++; save(); playBeep('kasir'); rMain(); },
   del: () => { S.cart.splice(sel, 1); sel = -1; save(); rMain(); },
   ok: () => { sel = -1; rMain(); },
   bebas: () => {
-    const p = +$('#bHarga').value, q = Math.max(1, +$('#bQty').value || 1), n = $('#bNama').value.trim() || 'Barang bebas';
+    if (!S.kasOpen) { toast('Hitung saldo awal terlebih dahulu!'); checkKasLock(); return; }
+    const p = numVal($('#bHarga').value), q = Math.max(1, +$('#bQty').value || 1), n = $('#bNama').value.trim() || 'Barang bebas';
     if (!(p > 0)) { toast('Isi harga barang bebas terlebih dahulu'); $('#bHarga').focus(); return; }
     S.cart.push({ id: 'b' + Date.now(), n, p, q, b: 1 });
     sel = -1;
@@ -1199,7 +1360,17 @@ const A = {
   selesai: () => {
     const d = due(), r = +P.recv || 0;
     if (r < d) return;
-    const n = { id: pad(S.seq), d: tod(), t: hm(), items: S.cart.map(c => ({ n: c.n, p: c.p, q: c.q })), total: d, recv: r, kemb: r - d, m: P.m, rd: cartTotal() - d };
+    const n = {
+      id: pad(S.seq),
+      d: tod(),
+      t: hm(),
+      items: S.cart.map(c => ({ n: c.n, p: c.p, q: c.q })),
+      total: d,
+      recv: r,
+      kemb: r - d,
+      m: P.m,
+      rd: cartTotal() - d
+    };
     S.cart.forEach(c => { const p = S.prods.find(x => x.id === c.id); if (p) p.s -= c.q; });
     S.notas.push(n);
     S.seq++;
@@ -1214,17 +1385,71 @@ const A = {
   reset: (v, b) => {
     if (!rs) {
       rs = 1;
-      b.textContent = 'Ketuk sekali lagi untuk konfirmasi reset';
+      b.textContent = 'Ketuk sekali lagi untuk reset semua data';
       setTimeout(() => { rs = 0; b.textContent = 'Reset Semua Data Uji'; }, 3000);
     } else {
       rs = 0;
-      const curTheme = S.theme;
       S = seed();
-      S.theme = curTheme;
       save();
-      toast('Data berhasil direset ke awal');
+      toast('Data berhasil dikembalikan ke awal');
       show('main');
+      checkKasLock();
     }
+  },
+  bHitungTog: () => {
+    const p = $('#bPecahan');
+    p.hidden = !p.hidden;
+    if (!p.hidden && !p.innerHTML) renderPecahan('#bPecahan', '#awalNom');
+  },
+  awalQuick: v => { $('#awalNom').value = nf(+v); },
+  bukaSimpan: () => {
+    const raw = $('#awalNom').value.trim();
+    if (raw === '') { toast('Masukkan nominal saldo awal kasir (isi 0 jika laci kosong)'); $('#awalNom').focus(); return; }
+    const awal = numVal(raw);
+    S.kas0 = awal;
+    S.kasOpen = true;
+    S.shiftStart = tod() + ' ' + hm();
+    save();
+    playBeep('masuk');
+    checkKasLock();
+    rMain();
+    toast('Kasir dibuka dengan saldo awal ' + rp(awal));
+  },
+  tHitungTog: () => {
+    const p = $('#tPecahan');
+    p.hidden = !p.hidden;
+    if (!p.hidden && !p.innerHTML) renderPecahan('#tPecahan', '#tFisik', updateSelisihTutup);
+  },
+  tSimpan: () => {
+    const raw = $('#tFisik').value.trim();
+    if (raw === '') { toast('Hitung & masukkan total uang fisik di laci terlebih dahulu'); $('#tFisik').focus(); return; }
+    const fisik = numVal(raw);
+    const sistem = kasNow();
+    const selisih = fisik - sistem;
+    const omzetTunai = S.notas.filter(n => n.m === 'Tunai').reduce((a, n) => a + n.total, 0);
+    S.shifts.push({
+      id: 'SH' + Date.now(),
+      bukaAt: S.shiftStart || '-',
+      tutupAt: tod() + ' ' + hm(),
+      awal: S.kas0,
+      tunai: omzetTunai,
+      sistem,
+      fisik,
+      selisih,
+      cat: $('#tCat').value.trim()
+    });
+    // Reset sesi laci untuk shift berikutnya & kunci kembali kasir
+    S.kas0 = fisik;
+    S.notas = [];
+    S.keluar = [];
+    S.cart = [];
+    S.kasOpen = false;
+    $('#tCat').value = '';
+    save();
+    playBeep('new');
+    toast('Kasir ditutup. Saldo akhir fisik: ' + rp(fisik));
+    show('main');
+    checkKasLock();
   },
   jenis: v => { M.j = v; rMasuk(); },
   stTog: () => { const s = S.sales[M.s]; s.st = s.st === 'BARU' ? 'LANGGANAN' : 'BARU'; save(); rMasuk(); },
@@ -1244,16 +1469,17 @@ const A = {
     const p = findP(q);
     if (p) { addMasuk(p); $('#mCode').value = ''; }
     else if (/^\d{6,}$/.test(q)) { openProduk(q, 'masuk'); $('#mCode').value = ''; }
-    else toast('Barang tidak ditemukan. Ketik barcode untuk daftar produk baru.');
+    else toast('Barang tidak ditemukan. Ketik barcode untuk produk baru.');
   },
   pajang: () => sendMasuk('DIPAJANG LANGSUNG', true),
   kirim: () => sendMasuk('MENUNGGU ADMIN', false),
   kat: v => { KT = v; rKeluar(); },
   kSimpan: () => {
-    const n = +$('#kNom').value || 0;
+    const n = numVal($('#kNom').value);
+    const tglKeluar = $('#kTgl').value || tod();
     if (!(n > 0)) { toast('Isi nominal pengeluaran'); return; }
     if (n > 500000) { toast('Melebihi batas kasir Rp 500.000. Gunakan Panel Admin.'); return; }
-    S.keluar.push({ k: KT, to: $('#kTo').value, n, cat: $('#kCat').value, d: tod(), t: hm() });
+    S.keluar.push({ k: KT, to: $('#kTo').value, n, cat: $('#kCat').value, d: tglKeluar, t: hm() });
     $('#kNom').value = '';
     $('#kCat').value = '';
     save();
@@ -1263,31 +1489,28 @@ const A = {
   admTab: v => { admTab = v; rAdmin(); },
   admNewProd: () => openProduk('', 'admin', null),
   admEditProd: v => { const p = S.prods.find(x => x.id === +v); if (p) openProduk('', 'admin', p); },
-  admApprove: v => {
-    const m = S.masuk[+v];
+  admApp: v => {
+    const m = S.masuk.find(x => x.id === v);
     if (!m) return;
-    m.items.forEach(it => {
-      const p = S.prods.find(x => x.id === it.pid);
-      if (p) {
-        p.s += Math.max(0, it.terima - it.rusak);
-        delete p.nw;
-      }
+    m.items.forEach(x => {
+      const p = S.prods.find(y => y.id === x.pid);
+      if (p) { p.s += Math.max(0, x.terima - x.rusak); delete p.nw; }
     });
     m.st = 'DISETUJUI ADMIN';
     save();
     rAdmin();
-    toast('Barang masuk disetujui & stok diperbarui!');
+    toast('Stok barang masuk berhasil ditambahkan');
   },
-  admReject: v => {
-    const m = S.masuk[+v];
+  admRej: v => {
+    const m = S.masuk.find(x => x.id === v);
     if (!m) return;
     m.st = 'DITOLAK ADMIN';
     save();
     rAdmin();
-    toast('Pengajuan barang masuk ditolak');
+    toast('Kiriman barang masuk ditolak');
   },
   admKSave: () => {
-    const to = $('#admKTo').value.trim(), n = +$('#admKNom').value || 0;
+    const to = $('#admKTo').value.trim(), n = numVal($('#admKNom').value);
     if (!to || !(n > 0)) { toast('Isi keperluan dan nominal'); return; }
     S.keluar.push({ k: 'Admin', to, n, cat: 'Via Panel Admin', d: tod(), t: hm() });
     $('#admKTo').value = '';
@@ -1298,7 +1521,7 @@ const A = {
   },
   dCancel: () => { dlgOpen = false; $('#dlg').hidden = true; },
   dSave: () => {
-    const n = $('#dNama').value.trim(), p = +$('#dHarga').value, b = $('#dCode').value.trim(), s = Math.max(0, +$('#dStok').value || 0);
+    const n = $('#dNama').value.trim(), p = numVal($('#dHarga').value), b = $('#dCode').value.trim(), s = Math.max(0, +$('#dStok').value || 0);
     if (!n || !(p > 0)) { toast('Isi nama barang dan harga jual yang valid'); return; }
     if (editProdId) {
       const pr = S.prods.find(x => x.id === editProdId);
@@ -1309,22 +1532,24 @@ const A = {
       rAdmin();
       toast('Data produk diperbarui');
     } else {
-      const pr = { id: ++S.id, n, b, p, s, nw: dlgCtx !== 'admin' ? 1 : 0 };
+      const pr = { id: ++S.id, n, b, p, s, nw: dlgCtx === 'admin' ? 0 : 1 };
       S.prods.push(pr);
       save();
       dlgOpen = false;
       $('#dlg').hidden = true;
       playBeep('new');
-      if (dlgCtx === 'masuk') {
-        addMasuk(pr);
-        if (!$('#scan').hidden) renderScanLast(pr, 'masuk');
-      } else if (dlgCtx === 'kasir') {
-        addP(pr);
-        if (!$('#scan').hidden) renderScanLast(pr, 'kasir');
-      } else {
+      if (dlgCtx === 'admin') {
         rAdmin();
+        toast('Produk baru ditambahkan: ' + n);
+      } else if (dlgCtx === 'masuk') {
+        addMasuk(pr, true);
+        if (!$('#scan').hidden) renderScanLast(pr, 'masuk');
+        toast('Produk baru disimpan: ' + n);
+      } else {
+        addP(pr, 1, true);
+        if (!$('#scan').hidden) renderScanLast(pr, 'kasir');
+        toast('Produk baru disimpan & masuk keranjang: ' + n);
       }
-      toast('Produk baru disimpan: ' + n);
     }
   }
 };
@@ -1334,6 +1559,14 @@ document.addEventListener('click', e => {
   if (b && A[b.dataset.a]) A[b.dataset.a](b.dataset.v, b);
 });
 
+document.addEventListener('input', e => {
+  if (e.target.classList.contains('nom-inp')) {
+    fmtInput(e.target);
+    if (e.target.id === 'kNom') infoK();
+    if (e.target.id === 'tFisik') updateSelisihTutup();
+  }
+});
+
 document.addEventListener('keydown', e => {
   if (e.key !== 'Enter') return;
   if (e.target.id === 'bNama') $('#bHarga').focus();
@@ -1341,6 +1574,7 @@ document.addEventListener('keydown', e => {
 });
 
 show('main');
+checkKasLock();
 </script>
 </body>
 </html>
