@@ -416,6 +416,11 @@
         <path d="M5 20v-9M12 20V4M19 20v-6"/>
       </svg>
     </button>
+    <button class="adm" id="menuBtn" data-a="menu" aria-label="Menu Kasir" style="width:40px;padding:0" title="Menu Pengeluaran, Barang Masuk & Tutup Kasir">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+        <rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>
+      </svg>
+    </button>
     <button class="adm" data-a="go" data-v="admin">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
         <rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>
@@ -423,6 +428,19 @@
       <span>Admin</span>
       <span class="dot" id="admDot" hidden></span>
     </button>
+  </div>
+
+  <!-- Menu Tersembunyi: Pengeluaran, Barang Masuk & Tutup Kasir -->
+  <div id="menuBox" class="lapbox" hidden>
+    <div class="ln" style="margin-bottom:8px">
+      <b>Menu Operasional Kasir</b>
+      <button class="out" style="min-height:30px;padding:0 10px;font-size:12px" data-a="menu">Tutup</button>
+    </div>
+    <div class="g3">
+      <button class="out" style="height:44px;padding:0 4px;font-size:13px" data-a="go" data-v="keluar">Pengeluaran</button>
+      <button class="out" style="height:44px;padding:0 4px;font-size:13px" data-a="go" data-v="masuk">Barang Masuk</button>
+      <button class="pri" style="height:44px;padding:0 4px;font-size:13px;background:#B91C1C" data-a="go" data-v="tutup">Tutup Kasir</button>
+    </div>
   </div>
 
   <!-- Ringkasan Cepat Hari Ini -->
@@ -448,17 +466,10 @@
   </div>
 
   <!-- Pencarian & Scan Barcode -->
-  <div class="pad fl" style="flex-wrap:nowrap">
+  <div class="pad fl last" style="flex-wrap:nowrap">
     <label for="q" style="position:absolute;width:1px;height:1px;overflow:hidden">Cari barang atau barcode</label>
     <input id="q" class="inp" style="height:46px;font-size:15px;flex:1;min-width:0" placeholder="Cari nama / ketik barcode..." autocomplete="off">
     <button class="scn" data-a="scanK"><span class="si"></span>Scan</button>
-  </div>
-
-  <!-- Akses Cepat Kasir (Warna Hijau Serasi dengan Header) -->
-  <div class="g3" style="background:var(--gr);padding:8px 10px calc(10px + env(safe-area-inset-bottom, 0px));margin-top:8px;flex:none">
-    <button class="adm" style="height:44px;width:100%;font-size:13px;padding:0 4px" data-a="go" data-v="keluar">Pengeluaran</button>
-    <button class="adm" style="height:44px;width:100%;font-size:13px;padding:0 4px" data-a="go" data-v="masuk">Barang Masuk</button>
-    <button class="adm" style="height:44px;width:100%;font-size:13px;padding:0 4px;background:#991B1B" data-a="go" data-v="tutup">Tutup Kasir</button>
   </div>
 </section>
 
@@ -756,6 +767,7 @@ const save = () => { try { localStorage.setItem(K, JSON.stringify(S)); } catch (
 
 let sel = -1,
     lapOn = false,
+    menuOn = false,
     P = { recv: '', m: 'Tunai', rd: false },
     M = { s: 0, j: 'Hutang', items: [] },
     KT = 'Bayar sales',
@@ -957,6 +969,8 @@ function rMain() {
   $('#payBtn').disabled = !S.cart.length;
 
   const tn = S.notas.filter(n => n.d === tod());
+  $('#menuBox').hidden = !menuOn;
+  $('#menuBtn').classList.toggle('on', menuOn);
   $('#lap').hidden = !lapOn;
   $('#lapBtn').classList.toggle('on', lapOn);
   $('#lap').innerHTML =
@@ -1325,12 +1339,13 @@ async function closeScan() {
 
 // ==================== EVENT HANDLERS (ACTION MAP) ====================
 const A = {
-  go: v => { lapOn = false; show(v); },
+  go: v => { lapOn = false; menuOn = false; show(v); },
   theme: () => {
     const cur = document.documentElement.getAttribute('data-theme');
     applyTheme(cur === 'dark' ? 'light' : 'dark');
   },
-  lap: () => { lapOn = !lapOn; rMain(); },
+  menu: () => { menuOn = !menuOn; if (menuOn) lapOn = false; rMain(); },
+  lap: () => { lapOn = !lapOn; if (lapOn) menuOn = false; rMain(); },
   row: v => { sel = sel === +v ? -1 : +v; rMain(); },
   min: () => { const c = S.cart[sel]; if (--c.q < 1) { S.cart.splice(sel, 1); sel = -1; } save(); rMain(); },
   plus: () => { S.cart[sel].q++; save(); playBeep('kasir'); rMain(); },
