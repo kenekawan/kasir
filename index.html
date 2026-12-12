@@ -46,8 +46,8 @@ button,input,select{font-family:inherit;font-size:inherit;color:inherit;border-r
 .r>span{display:flex;align-items:center;min-height:44px;min-width:0;padding:2px 6px;border-right:1px solid var(--ln);font-variant-numeric:tabular-nums}
 .r>span:first-child{background:var(--hd);color:var(--sb);justify-content:center;padding:0;font-size:12px}
 .r>span:last-child{border-right:0}
-.r>.nm{display:block;line-height:1.25;padding-top:6px;overflow-wrap:anywhere}
-.q,.p,.j{justify-content:flex-end;text-align:right}.j{font-weight:700}
+.r>.nm{display:block;font-size:20px;font-weight:500;line-height:1.25;padding:6px 6px 4px;overflow-wrap:anywhere}
+.q,.p,.j{justify-content:center;text-align:center}.j{font-weight:700}
 .h{background:var(--hd);font-size:12px;font-weight:700;flex:none}.h>span{min-height:30px}
 .r.sel{background:var(--tn);outline:2px solid var(--gr);outline-offset:-2px}
 .hint{grid-column:2/6;color:var(--sb)}
@@ -66,12 +66,13 @@ button,input,select{font-family:inherit;font-size:inherit;color:inherit;border-r
 .box{margin:6px 6px 0;border:1px solid var(--ln);border-radius:var(--rd);overflow:hidden;background:var(--cd)}
 .ov{position:absolute;inset:0;z-index:5;background:var(--bg);overflow:auto;display:flex;flex-direction:column}
 .dim{background:rgba(0,0,0,.55);justify-content:flex-end;z-index:7}.sheet{background:var(--cd);border-top:2px solid var(--gr);border-radius:var(--rd) var(--rd) 0 0;padding:14px}
-#reader{width:100%;min-height:260px;border-radius:var(--rd);overflow:hidden;background:#17211A;color:#fff}
+#reader{width:100%;min-height:340px;border-radius:var(--rd);overflow:hidden;background:#17211A;color:#fff}
 .toast{position:absolute;left:8px;right:8px;bottom:88px;z-index:9;background:#1A1A1A;color:#fff;border-radius:var(--rd);padding:12px;font-size:14px;text-align:center}
 pre{margin:0;white-space:pre-wrap;font:13px/1.5 "Plus Jakarta Sans",system-ui,sans-serif}
 .adm.on{background:var(--tn);color:var(--gt)}
 .r.en{background:var(--tn)}.r.en>span{padding:0 2px}.r.en>span:last-child{padding:2px}
 .cell{width:100%;height:40px;border:0;background:transparent;font-size:16px;padding:0 4px}.cell.c{text-align:center}
+#bNama{font-size:20px}#bNama::placeholder{font-size:14px}
 .addb{width:100%;height:40px;border:0;background:var(--gr);color:#fff;font-size:26px;font-weight:800}
 @media(max-width:359px){.lg{display:none}.adm{padding:0 8px;font-size:14px}.r{grid-template-columns:22px 1fr 34px 58px 68px;font-size:14px}.big{font-size:26px}}
 </style>
@@ -83,16 +84,16 @@ pre{margin:0;white-space:pre-wrap;font:13px/1.5 "Plus Jakarta Sans",system-ui,sa
 <section class="view" id="v-main" style="overflow:hidden">
 <div class="hd"><div class="lg"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 9h16l-1.5 11h-13z"/><path d="M8 9a4 4 0 0 1 8 0"/></svg></div>
 <div style="flex:1"><div style="font-size:18px;line-height:22px">Warung Sembako</div><div style="font-size:12px;font-weight:400;line-height:16px">Kasir Jualan (contoh uji)</div></div>
-<button class="adm" id="lapBtn" data-a="lap">Laporan</button>
+<button class="adm" id="lapBtn" data-a="lap" aria-label="Laporan hari ini" style="width:44px;padding:0"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 20v-9M12 20V4M19 20v-6"/></svg></button>
 <button class="adm" data-a="admin"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Admin</button></div>
 <div id="lap" class="lapbox" hidden></div>
 <div class="tbl"><div class="nb"><span id="nota"></span><span id="tgl"></span></div>
 <div class="r h"><span>No</span><span>Nama barang</span><span class="q">Qty</span><span class="p">Harga</span><span class="j">Jumlah</span></div>
 <div id="rows"></div><div id="res" class="res" hidden></div></div>
-<div class="pad g2"><button class="out" style="height:46px" data-a="go" data-v="keluar">Pengeluaran</button><button class="out" style="height:46px" data-a="go" data-v="masuk">Barang Masuk</button></div>
 <div class="pad"><div class="cd ln"><div><div class="sm" id="cnt"></div><div style="font-size:28px;font-weight:800" id="tot"></div></div><button class="pri" id="payBtn" style="width:148px" data-a="bayar">BAYAR</button></div></div>
-<div class="pad last fl" style="flex-wrap:nowrap"><label for="q" style="position:absolute;width:1px;height:1px;overflow:hidden">Cari barang atau barcode</label>
+<div class="pad fl" style="flex-wrap:nowrap"><label for="q" style="position:absolute;width:1px;height:1px;overflow:hidden">Cari barang atau barcode</label>
 <input id="q" class="inp" style="height:46px;font-size:16px;flex:1;min-width:0" placeholder="Cari barang / ketik barcode" autocomplete="off"><button class="scn" data-a="scanK"><span class="si"></span>Scan</button></div>
+<div class="pad g2 last"><button class="out" style="height:46px" data-a="go" data-v="keluar">Pengeluaran</button><button class="out" style="height:46px" data-a="go" data-v="masuk">Barang Masuk</button></div>
 </section>
 
 <section class="view" id="v-bayar" hidden>
@@ -187,7 +188,7 @@ const kasNow=()=>S.kas0+S.notas.filter(n=>n.m==='Tunai').reduce((a,n)=>a+n.total
 const findP=q=>{q=q.trim().toLowerCase();const e=S.prods.find(p=>p.b===q);if(e)return e;const l=S.prods.filter(p=>p.n.toLowerCase().includes(q));return l.length===1?l[0]:null};
 
 function show(v){$$('.view').forEach(e=>e.hidden=e.id!=='v-'+v);({main:rMain,bayar:rBayar,sukses:rSukses,nota:rNota,masuk:rMasuk,keluar:rKeluar})[v]()}
-const ENTRY=n=>`<div class="r en"><span>${n}</span><span><input id="bNama" class="cell" placeholder="Nama barang bebas (opsional)" aria-label="Nama barang bebas" autocomplete="off"></span><span><input id="bQty" class="cell c" inputmode="numeric" value="1" aria-label="Jumlah"></span><span><input id="bHarga" class="cell" inputmode="numeric" placeholder="Harga" aria-label="Harga barang bebas"></span><span><button class="addb" data-a="bebas" aria-label="Tambah barang bebas">+</button></span></div>`;
+const ENTRY=n=>`<div class="r en"><span>${n}</span><span><input id="bNama" class="cell" placeholder="Nama (opsional)" aria-label="Nama barang bebas" autocomplete="off"></span><span><input id="bQty" class="cell c" inputmode="numeric" value="1" aria-label="Jumlah"></span><span><input id="bHarga" class="cell c" inputmode="numeric" placeholder="Harga" aria-label="Harga barang bebas"></span><span><button class="addb" data-a="bebas" aria-label="Tambah barang bebas">+</button></span></div>`;
 function rMain(){
  $('#nota').textContent='Nota No. '+pad(S.seq);$('#tgl').textContent=new Date().toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'short',year:'numeric'});
  let h=S.cart.map((c,i)=>`<div class="r${i===sel?' sel':''}" data-a="row" data-v="${i}"><span>${i+1}</span><span class="nm">${esc(c.n)}${c.t?'<i class="bdg a">TITIPAN</i>':''}${c.b?'<i class="bdg a">BEBAS</i>':''}${c.nw?'<i class="bdg a">BARU</i>':''}</span><span class="q">${c.q}</span><span class="p">${nf(c.p)}</span><span class="j">${nf(c.p*c.q)}</span></div>`+(i===sel?`<div class="ed"><button class="out" data-a="min" aria-label="Kurangi">−</button><b>${c.q}</b><button class="out" data-a="plus" aria-label="Tambah">+</button><button class="out" data-a="del">Hapus</button><button class="out" data-a="ok">Selesai</button></div>`:'')).join('');
@@ -238,7 +239,7 @@ function onCode(c,ctx){const p=S.prods.find(x=>x.b===c);if(p){ctx==='kasir'?addP
 function gotCode(c){const n=Date.now();if(dlgOpen||(c===last.c&&n-last.t<1800))return;last={c,t:n};buzz();onCode(c.trim(),scanCtx)}
 async function openScan(ctx){scanCtx=ctx;$('#scan').hidden=false;$('#sLast').textContent='Belum ada barang dipindai';$('#sMsg').textContent='Membuka kamera...';
  if(typeof Html5Qrcode==='undefined'){$('#sMsg').textContent='Pemindai kamera belum termuat (perlu internet). Ketik barcode atau pakai scanner Bluetooth.';return}
- try{H5=new Html5Qrcode('reader');await H5.start({facingMode:'environment'},{fps:10,qrbox:{width:250,height:140}},gotCode,()=>{});$('#sMsg').textContent='Arahkan kamera ke barcode. Kamera tetap terbuka untuk scan berikutnya.'}
+ try{const F=Html5QrcodeSupportedFormats;H5=new Html5Qrcode('reader',{formatsToSupport:[F.EAN_13,F.EAN_8,F.UPC_A,F.UPC_E,F.CODE_128,F.CODE_39,F.CODE_93,F.ITF,F.CODABAR],useBarCodeDetectorIfSupported:true,verbose:false});await H5.start({facingMode:'environment'},{fps:12,aspectRatio:1,qrbox:(w,h)=>({width:Math.floor(w*.92),height:Math.floor(Math.min(h*.5,180))})},gotCode,()=>{});$('#sMsg').textContent='Arahkan barcode batang (persegi panjang) ke dalam kotak. Kode QR atau QRIS sengaja diabaikan. Kamera tetap terbuka untuk scan berikutnya.'}
  catch(e){$('#sMsg').textContent='Kamera tidak bisa dibuka ('+((e&&e.message)||e)+'). Pastikan izin kamera aktif dan alamat memakai HTTPS. Bisa ketik barcode di bawah.'}}
 async function closeScan(){$('#scan').hidden=true;if(H5){try{await H5.stop();H5.clear()}catch(e){}H5=null}scanCtx==='kasir'?rMain():rMasuk()}
 
