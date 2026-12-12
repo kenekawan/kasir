@@ -7,73 +7,68 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
-<title>Kasir Warung Sembako POS</title>
+<title>Kasir Indonesia · Sahabat UMKM</title>
 <style>
-  /* Variabel Warna & Tema (Light & Dark Mode) */
   :root {
-    --rd: 8px;
-    --bg: #F3F4F6;
-    --cd: #FFFFFF;
-    --tx: #111827;
-    --sb: #6B7280;
-    --ln: #D1D5DB;
+    --rd: 6px;
+    --bg: #F2F2F2;
+    --cd: #ffffff;
+    --tx: #1A1A1A;
+    --sb: #5A5A5A;
+    --ln: #BFC5C9;
     --gr: #217346;
     --gd: #185C37;
-    --gt: #15803D;
-    --tn: #E6F4EA;
-    --hd: #E5E7EB;
-    --wn: #FEF3C7;
-    --wt: #92400E;
-    --ok: #D1FAE5;
-    --er: #FEE2E2;
-    --et: #B91C1C;
-    --bd: #9CA3AF;
-    --in: #6B7280;
+    --gt: #185C37;
+    --tn: #E2EFDA;
+    --hd: #E7E6E6;
+    --wn: #FFF2CC;
+    --wt: #7F6000;
+    --ok: #D5EBDB;
+    --er: #FDECEA;
+    --et: #B71C1C;
+    --bd: #A6A6A6;
+    --in: #7F7F7F;
   }
-
   @media (prefers-color-scheme: dark) {
     :root:not([data-theme="light"]) {
-      --bg: #111827;
-      --cd: #1F2937;
-      --tx: #F9FAFB;
-      --sb: #9CA3AF;
-      --ln: #374151;
+      --bg: #121212;
+      --cd: #1E1E1E;
+      --tx: #EDEDED;
+      --sb: #B0B0B0;
+      --ln: #3A3F42;
       --gr: #1E7B46;
       --gd: #165C34;
-      --gt: #6EE7B7;
-      --tn: #1B3B2B;
-      --hd: #283344;
-      --wn: #451A03;
-      --wt: #FCD34D;
-      --ok: #064E3B;
-      --er: #7F1D1D;
-      --et: #FCA5A5;
-      --bd: #4B5563;
-      --in: #6B7280;
+      --gt: #8FDBA8;
+      --tn: #1F3A28;
+      --hd: #2A2A2A;
+      --wn: #4A3A10;
+      --wt: #FFD98A;
+      --ok: #1F4A2E;
+      --er: #4A1C1C;
+      --et: #FF9E9E;
+      --bd: #555555;
+      --in: #8A8A8A;
     }
   }
-
   :root[data-theme="dark"] {
-    --bg: #111827;
-    --cd: #1F2937;
-    --tx: #F9FAFB;
-    --sb: #9CA3AF;
-    --ln: #374151;
+    --bg: #121212;
+    --cd: #1E1E1E;
+    --tx: #EDEDED;
+    --sb: #B0B0B0;
+    --ln: #3A3F42;
     --gr: #1E7B46;
     --gd: #165C34;
-    --gt: #6EE7B7;
-    --tn: #1B3B2B;
-    --hd: #283344;
-    --wn: #451A03;
-    --wt: #FCD34D;
-    --ok: #064E3B;
-    --er: #7F1D1D;
-    --et: #FCA5A5;
-    --bd: #4B5563;
-    --in: #6B7280;
+    --gt: #8FDBA8;
+    --tn: #1F3A28;
+    --hd: #2A2A2A;
+    --wn: #4A3A10;
+    --wt: #FFD98A;
+    --ok: #1F4A2E;
+    --er: #4A1C1C;
+    --et: #FF9E9E;
+    --bd: #555555;
+    --in: #8A8A8A;
   }
-
-  /* Reset & Base Styles */
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   html { -webkit-text-size-adjust: 100%; }
   body {
@@ -85,8 +80,6 @@
     touch-action: manipulation;
   }
   [hidden] { display: none !important; }
-
-  /* Container Utama (Mobile-first Frame) */
   .app {
     position: relative;
     max-width: 520px;
@@ -97,24 +90,22 @@
     background: var(--bg);
     padding-top: env(safe-area-inset-top, 0px);
     padding-bottom: env(safe-area-inset-bottom, 0px);
-    box-shadow: 0 0 25px rgba(0, 0, 0, 0.08);
   }
   @media (min-width: 521px) {
-    .app { border-left: 1px solid var(--ln); border-right: 1px solid var(--ln); }
+    .app {
+      border-left: 1px solid var(--ln);
+      border-right: 1px solid var(--ln);
+    }
   }
-
   .view { display: flex; flex-direction: column; height: 100%; overflow: auto; }
-  button, input, select { font-family: inherit; font-size: inherit; color: inherit; border-radius: var(--rd); }
-  button { cursor: pointer; transition: transform 0.08s ease, opacity 0.15s ease; }
-  button:active:not(:disabled) { transform: scale(0.98); }
-
-  /* Header Bar */
+  button, input, select { font-family: inherit; font-size: inherit; color: inherit; border-radius: var(--rd); cursor: pointer; }
+  input, select { cursor: text; }
   .hd {
-    height: 52px;
+    height: 50px;
     flex: none;
     background: var(--gr);
     color: #fff;
-    padding: 0 10px;
+    padding: 0 8px;
     display: flex;
     align-items: center;
     gap: 8px;
@@ -123,275 +114,334 @@
   }
   .lg {
     height: 36px;
-    padding: 0 8px;
+    padding: 0 10px;
     border-radius: var(--rd);
     background: #fff;
-    color: #217346;
-    display: flex; align-items: center; justify-content: center;
-    flex-shrink: 0;
-    font-size: 11px;
+    color: var(--gr);
     font-weight: 800;
-    line-height: 1.05;
-    text-align: center;
-    letter-spacing: -0.2px;
+    font-size: 13px;
+    letter-spacing: 0.5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.18);
   }
   .bk, .adm {
     height: 40px;
     border: 0;
     background: var(--gd);
     color: #fff;
-    display: flex; align-items: center; justify-content: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     gap: 6px;
     font-weight: 700;
     font-size: 14px;
   }
-  .bk { width: 40px; flex-shrink: 0; }
-  .adm { padding: 0 10px; position: relative; }
-
-  /* Layout Utilities */
-  .pad { padding: 8px 10px 0; flex: none; }
-  .last { padding-bottom: 10px; }
-  .cd { background: var(--cd); border: 1px solid var(--ln); border-radius: var(--rd); padding: 10px 12px; }
+  .bk { width: 42px; }
+  .adm { padding: 0 10px; }
+  .adm.on { background: var(--tn); color: var(--gt); }
+  .pad { padding: 6px 8px 0; flex: none; }
+  .last { padding-bottom: 8px; }
+  .cd { background: var(--cd); border: 1px solid var(--ln); border-radius: var(--rd); padding: 8px 10px; }
   .ln { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
   .sm { font-size: 12px; color: var(--sb); }
-  .lb { font-size: 12px; font-weight: 700; color: var(--sb); margin: 0 0 4px; display: block; }
-  .g2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .lb { display: block; font-size: 12px; font-weight: 700; color: var(--sb); margin: 0 0 4px; }
+  .g2 { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
   .g3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
   .fl { display: flex; gap: 6px; flex-wrap: wrap; }
   .g4 { display: grid; gap: 6px; }
   .big { font-size: 28px; font-weight: 800; }
   .mid { font-size: 20px; font-weight: 800; }
-  .ok { background: var(--ok); color: var(--gt); border-color: transparent; }
+  .ok { background: var(--ok); color: var(--gt); border-color: var(--gr); }
   .ok .sm { color: var(--gt); }
-
-  /* Buttons & Inputs */
-  .pri {
-    width: 100%; height: 48px;
-    border: 0;
-    background: var(--gr);
-    color: #fff;
-    font-weight: 800;
-    font-size: 16px;
-    letter-spacing: 0.3px;
-  }
-  .pri:disabled, .out:disabled { opacity: 0.45; cursor: not-allowed; }
+  .er { background: var(--er); color: var(--et); border-color: var(--et); }
+  .pri { width: 100%; height: 46px; border: 0; background: var(--gr); color: #fff; font-weight: 800; font-size: 16px; display: flex; align-items: center; justify-content: center; gap: 6px; }
+  .pri:disabled, .out:disabled, .scn:disabled { opacity: 0.45; cursor: not-allowed; }
   .out {
     min-height: 42px;
-    padding: 0 12px;
+    padding: 0 10px;
     border: 1px solid var(--gr);
     background: var(--cd);
     color: var(--gt);
     font-weight: 700;
     font-size: 14px;
-    display: flex; align-items: center; justify-content: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     gap: 6px;
     text-decoration: none;
   }
-  .chp {
-    height: 42px;
-    padding: 0 12px;
-    border: 1px solid var(--bd);
-    background: var(--cd);
-    font-weight: 700;
-    font-size: 13px;
-  }
+  .out.dng { border-color: var(--et); color: var(--et); }
+  .chp { height: 42px; padding: 0 12px; border: 1px solid var(--bd); background: var(--cd); font-weight: 700; font-size: 14px; }
   .chp.on, .out.on { background: var(--tn); border-color: var(--gr); color: var(--gt); }
-  .inp {
-    width: 100%; height: 44px;
-    border: 1px solid var(--in);
-    padding: 0 10px;
-    font-size: 15px;
-    background: var(--cd);
-  }
-  .inp:focus { outline: 2px solid var(--gr); border-color: var(--gr); }
+  .inp { width: 100%; height: 44px; border: 1px solid var(--in); padding: 0 10px; font-size: 16px; background: var(--cd); }
   .scn {
-    width: 96px; height: 46px;
+    width: 96px;
+    height: 46px;
     border: 0;
     background: var(--gd);
     color: #fff;
     font-weight: 700;
     font-size: 15px;
-    display: flex; align-items: center; justify-content: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     gap: 6px;
     flex-shrink: 0;
   }
-
-  /* Badges & Dots */
   .bdg {
     display: inline-block;
     margin-left: 6px;
     padding: 1px 6px;
     border-radius: 4px;
-    font-size: 10px;
-    font-weight: 800;
+    font-size: 11px;
+    font-weight: 700;
     font-style: normal;
-    line-height: 15px;
+    line-height: 16px;
     border: 0;
     vertical-align: middle;
   }
   .a { background: var(--wn); color: var(--wt); }
   .g { background: var(--ok); color: var(--gt); }
   .r-bdg { background: var(--er); color: var(--et); }
-  .dot {
-    position: absolute; top: 4px; right: 4px;
-    width: 9px; height: 9px;
-    border-radius: 50%;
-    background: #F59E0B;
-    border: 2px solid var(--gd);
+
+  /* Bilah Bawah Hijau pada Kasir Utama */
+  .bot-green {
+    background: var(--gr);
+    padding: 8px 8px 10px;
+    flex: none;
+    border-top: 1px solid var(--gd);
+  }
+  .bot-green .inp {
+    border: 1px solid var(--gd);
+    background: var(--cd);
+    color: var(--tx);
+  }
+  .bot-green .scn {
+    background: var(--gd);
+    color: #fff;
+    border: 1px solid rgba(255, 255, 255, 0.25);
   }
 
-  /* Tabel Keranjang */
+  /* Dropdown Menu Operasional Kasir */
+  .ops-panel {
+    margin: 6px 8px 0;
+    background: var(--cd);
+    border: 1.5px solid var(--gr);
+    border-radius: var(--rd);
+    padding: 10px;
+    flex: none;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+  }
+  .ops-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    min-height: 62px;
+    padding: 8px 4px;
+    border: 1px solid var(--ln);
+    background: var(--bg);
+    color: var(--tx);
+    font-weight: 700;
+    font-size: 13px;
+    text-align: center;
+  }
+  .ops-btn:active { background: var(--tn); border-color: var(--gr); }
+  .ops-btn.warn { border-color: var(--et); color: var(--et); background: var(--er); }
+
+  /* Tabel Keranjang Utama */
   .tbl {
-    flex: 1; min-height: 0;
-    margin: 8px 10px 0;
+    flex: 1;
+    min-height: 0;
+    margin: 6px 6px 0;
     border: 1px solid var(--ln);
     border-radius: var(--rd);
     background: var(--cd);
     overflow: hidden;
     position: relative;
-    display: flex; flex-direction: column;
+    display: flex;
+    flex-direction: column;
   }
   .nb {
-    height: 34px; flex: none;
-    padding: 0 10px;
-    display: flex; align-items: center; justify-content: space-between;
+    height: 32px;
+    flex: none;
+    padding: 0 8px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
     background: var(--hd);
     border-bottom: 1px solid var(--ln);
-    font-size: 13px; font-weight: 700;
+    font-size: 13px;
+    font-weight: 700;
   }
-  .r {
-    display: grid;
-    grid-template-columns: 28px 1fr 40px 66px 78px;
-    border-bottom: 1px solid var(--ln);
-    font-size: 14px;
-  }
+  .r { display: grid; grid-template-columns: 26px 1fr 38px 66px 76px; border-bottom: 1px solid var(--ln); font-size: 15px; }
   .r > span {
-    display: flex; align-items: center;
-    min-height: 44px; min-width: 0;
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    min-width: 0;
     padding: 2px 6px;
     border-right: 1px solid var(--ln);
     font-variant-numeric: tabular-nums;
   }
   .r > span:first-child { background: var(--hd); color: var(--sb); justify-content: center; padding: 0; font-size: 12px; }
   .r > span:last-child { border-right: 0; }
-  .r > .nm { display: block; font-size: 20px; font-weight: 600; line-height: 1.25; padding: 6px; overflow-wrap: anywhere; }
+  .r > .nm { display: block; font-size: 20px; font-weight: 500; line-height: 1.25; padding: 6px 6px 4px; overflow-wrap: anywhere; }
   .q, .p, .j { justify-content: center; text-align: center; }
   .j { font-weight: 700; }
   .h { background: var(--hd); font-size: 12px; font-weight: 700; flex: none; }
   .h > span { min-height: 30px; }
   .r.sel { background: var(--tn); outline: 2px solid var(--gr); outline-offset: -2px; }
   #rows { flex: 1; overflow: auto; }
-
-  /* Edit Bar & Search Results */
-  .ed {
-    display: flex; gap: 6px; align-items: center;
-    padding: 6px 8px;
-    background: var(--tn);
-    border-bottom: 1px solid var(--ln);
-  }
-  .ed b { min-width: 30px; text-align: center; font-size: 17px; }
+  .ed { display: flex; gap: 6px; align-items: center; padding: 4px 6px; background: var(--tn); border-bottom: 1px solid var(--ln); }
+  .ed b { min-width: 28px; text-align: center; font-size: 18px; }
   .ed .out { flex: 1; padding: 0; min-height: 38px; }
   .res {
-    position: absolute; left: 0; right: 0; bottom: 0;
-    max-height: 100%; overflow: auto;
-    display: flex; flex-direction: column-reverse;
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    max-height: 100%;
+    overflow: auto;
+    display: flex;
+    flex-direction: column-reverse;
     background: var(--cd);
     border-top: 2px solid var(--gr);
-    box-shadow: 0 -6px 16px rgba(0, 0, 0, 0.12);
-    z-index: 4;
+    z-index: 3;
   }
   .li {
-    display: flex; align-items: center; gap: 8px;
-    min-height: 58px; width: 100%;
-    padding: 8px 12px;
-    border: 0; border-top: 1px solid var(--ln);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 58px;
+    width: 100%;
+    padding: 6px 10px;
+    border: 0;
+    border-top: 1px solid var(--ln);
     background: var(--cd);
-    text-align: left; font-size: 15px;
+    text-align: left;
+    font-size: 15px;
   }
   .li b { white-space: nowrap; }
   .ell { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 13px; color: var(--sb); }
-
-  /* Laporan Mini & Numpad */
-  .lapbox {
-    margin: 8px 10px 0;
-    background: var(--cd);
-    border: 1px solid var(--gr);
-    border-radius: var(--rd);
-    padding: 8px 12px;
-    flex: none;
-  }
-  .lr {
-    display: flex; gap: 10px; align-items: center;
-    min-height: 34px;
-    border-top: 1px solid var(--ln);
-    margin-top: 4px;
-  }
+  .lapbox { margin: 6px 6px 0; background: var(--cd); border: 1.5px solid var(--gr); border-radius: var(--rd); padding: 8px 10px; flex: none; }
+  .lr { display: flex; gap: 10px; align-items: center; min-height: 34px; border-top: 1px solid var(--ln); margin-top: 4px; }
   .lr span:first-child { width: 20px; font-weight: 700; color: var(--sb); }
   .lr span:nth-child(2) { flex: 1; }
-  .np { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin: auto 10px 0; }
+  .np { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin: auto 8px 0; }
   .k { height: 54px; border: 1px solid var(--bd); background: var(--cd); font-weight: 700; font-size: 22px; }
-
-  /* Tabel Barang Masuk & Box */
-  .tr {
-    display: grid;
-    grid-template-columns: 1fr 56px 56px 52px;
-    gap: 6px; align-items: center;
-    padding: 8px 10px;
-    border-top: 1px solid var(--ln);
-    font-size: 14px;
-  }
+  .tr { display: grid; grid-template-columns: 1fr 54px 54px 50px; gap: 6px; align-items: center; padding: 6px 10px; border-top: 1px solid var(--ln); font-size: 14px; }
   .th { background: var(--hd); font-size: 11px; font-weight: 700; text-transform: uppercase; border: 0; }
-  .tr input {
-    width: 100%; height: 38px;
-    border: 1px solid var(--in);
-    text-align: center; font-weight: 700; font-size: 15px;
-    background: var(--cd);
-  }
-  .box {
-    margin: 8px 10px 0;
-    border: 1px solid var(--ln);
-    border-radius: var(--rd);
-    overflow: hidden;
-    background: var(--cd);
-  }
-
-  /* Modal, Scanner & Toast */
+  .tr input { width: 100%; height: 38px; border: 1px solid var(--in); text-align: center; font-weight: 700; font-size: 15px; background: var(--cd); }
+  .box { margin: 6px 6px 0; border: 1px solid var(--ln); border-radius: var(--rd); overflow: hidden; background: var(--cd); }
   .ov { position: absolute; inset: 0; z-index: 5; background: var(--bg); overflow: auto; display: flex; flex-direction: column; }
-  .dim { background: rgba(0, 0, 0, 0.6); justify-content: flex-end; z-index: 7; }
-  .sheet {
-    background: var(--cd);
-    border-top: 3px solid var(--gr);
-    border-radius: 14px 14px 0 0;
-    padding: 16px;
-    max-height: 85vh;
-    overflow: auto;
-  }
-  #reader { width: 100%; min-height: 300px; border-radius: var(--rd); overflow: hidden; background: #111827; color: #fff; }
-  .toast {
-    position: absolute; left: 12px; right: 12px; bottom: 86px;
-    z-index: 9;
-    background: #1F2937;
-    color: #fff;
-    border-radius: var(--rd);
-    padding: 12px 14px;
-    font-size: 14px;
-    font-weight: 500;
-    text-align: center;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.25);
-  }
-  pre { margin: 0; white-space: pre-wrap; font: 13px/1.55 "Plus Jakarta Sans", monospace; }
-  .adm.on { background: var(--tn); color: var(--gt); }
+  .dim { background: rgba(0, 0, 0, 0.55); justify-content: flex-end; z-index: 7; }
+  .sheet { background: var(--cd); border-top: 2px solid var(--gr); border-radius: var(--rd) var(--rd) 0 0; padding: 14px; max-height: 90%; overflow: auto; }
+  #reader { width: 100%; min-height: 300px; border-radius: var(--rd); overflow: hidden; background: #17211A; color: #fff; }
+  .toast { position: absolute; left: 8px; right: 8px; bottom: 88px; z-index: 9; background: #1A1A1A; color: #fff; border-radius: var(--rd); padding: 12px; font-size: 14px; text-align: center; }
+  pre { margin: 0; white-space: pre-wrap; font: 13px/1.5 "Plus Jakarta Sans", system-ui, sans-serif; }
   .r.en { background: var(--tn); }
   .r.en > span { padding: 0 2px; }
   .r.en > span:last-child { padding: 2px; }
   .cell { width: 100%; height: 40px; border: 0; background: transparent; font-size: 15px; padding: 0 4px; }
   .cell.c { text-align: center; }
   #bNama { font-size: 20px; }
-  #bNama::placeholder { font-size: 13px; }
+  #bNama::placeholder { font-size: 14px; }
   .addb { width: 100%; height: 40px; border: 0; background: var(--gr); color: #fff; font-size: 24px; font-weight: 800; }
 
+  /* Kartu Scan Terakhir dengan Garis Pemisah Sejajar Total Qty */
+  .scan-res-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    min-height: 54px;
+  }
+  .scan-res-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex: 1;
+    min-width: 0;
+  }
+  .scan-icon-box {
+    width: 38px;
+    height: 38px;
+    border-radius: var(--rd);
+    background: var(--ok);
+    color: var(--gt);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .scan-divider {
+    width: 1.5px;
+    align-self: stretch;
+    background: var(--ln);
+    margin: 2px 0;
+    flex-shrink: 0;
+  }
+  .scan-qty-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-width: 68px;
+    text-align: center;
+    flex-shrink: 0;
+  }
+
+  /* Kalkulator Pecahan Uang */
+  .denom-row {
+    display: grid;
+    grid-template-columns: 1fr 74px 96px;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 10px;
+    border-top: 1px solid var(--ln);
+    font-size: 14px;
+  }
+  .denom-row input {
+    height: 36px;
+    text-align: center;
+    border: 1px solid var(--in);
+    font-weight: 700;
+    background: var(--cd);
+  }
+
+  /* Tab Admin */
+  .tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+  .tab { height: 40px; border: 1px solid var(--bd); background: var(--cd); font-weight: 700; font-size: 13px; }
+  .tab.on { background: var(--gr); border-color: var(--gr); color: #fff; }
+  .prod-card { padding: 10px; border-top: 1px solid var(--ln); display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .prod-card:first-child { border-top: 0; }
+
+  /* Area Print Fallback untuk Struk 58mm */
+  @media print {
+    body * { visibility: hidden; }
+    #printArea, #printArea * { visibility: visible; }
+    #printArea {
+      position: fixed;
+      left: 0;
+      top: 0;
+      width: 58mm;
+      padding: 2mm;
+      font-family: "Courier New", Courier, monospace;
+      font-size: 11px;
+      line-height: 1.3;
+      color: #000;
+      background: #fff;
+      white-space: pre-wrap;
+    }
+  }
+
   @media (max-width: 359px) {
-    .lg { padding: 0 6px; font-size: 10px; }
+    .lg { height: 34px; padding: 0 8px; font-size: 12px; }
     .adm { padding: 0 8px; font-size: 13px; }
     .r { grid-template-columns: 22px 1fr 34px 58px 68px; font-size: 13px; }
     .big { font-size: 24px; }
@@ -400,53 +450,108 @@
 <script src="https://cdn.jsdelivr.net/npm/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
 </head>
 <body>
+<div id="printArea" hidden></div>
 <div class="app">
 
-<!-- ==================== VIEW 1: KASIR UTAMA ==================== -->
-<section class="view" id="v-main" style="overflow:hidden">
+<!-- 1. LAYAR BUKA KASIR (HITUNG SALDO AWAL) -->
+<section class="view" id="v-buka">
   <div class="hd">
-    <div class="lg">Sahabat<br>Kasir</div>
+    <div class="lg logo-slot" aria-label="Logo UMKM"></div>
     <div style="flex:1;min-width:0">
-      <div style="font-size:17px;line-height:20px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Warung Sembako</div>
-      <div style="font-size:11px;font-weight:500;opacity:0.9;line-height:15px">Kasir POS & Stok</div>
+      <div class="store-title" style="font-size:16px;line-height:20px">Kasir Indonesia</div>
+      <div style="font-size:11px;font-weight:400;line-height:14px">Buka Kasir · Hitung Saldo Awal</div>
     </div>
-    <button class="adm" id="themeBtn" data-a="theme" aria-label="Ganti Tema" style="width:40px;padding:0" title="Mode Terang / Gelap"></button>
-    <button class="adm" id="lapBtn" data-a="lap" aria-label="Laporan hari ini" style="width:40px;padding:0" title="Ringkasan Hari Ini">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
-        <path d="M5 20v-9M12 20V4M19 20v-6"/>
-      </svg>
-    </button>
-    <button class="adm" id="menuBtn" data-a="menu" aria-label="Menu Kasir" style="width:40px;padding:0" title="Menu Pengeluaran, Barang Masuk & Tutup Kasir">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
-        <rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>
-      </svg>
-    </button>
-    <button class="adm" data-a="go" data-v="admin">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
-        <rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>
-      </svg>
-      <span>Admin</span>
-      <span class="dot" id="admDot" hidden></span>
-    </button>
+    <button class="adm" data-a="theme" aria-label="Ganti mode malam atau terang" style="width:40px;padding:0"><span class="th-ico"></span></button>
   </div>
 
-  <!-- Menu Tersembunyi: Pengeluaran, Barang Masuk & Tutup Kasir -->
-  <div id="menuBox" class="lapbox" hidden>
-    <div class="ln" style="margin-bottom:8px">
-      <b>Menu Operasional Kasir</b>
-      <button class="out" style="min-height:30px;padding:0 10px;font-size:12px" data-a="menu">Tutup</button>
-    </div>
-    <div class="g3">
-      <button class="out" style="height:44px;padding:0 4px;font-size:13px" data-a="go" data-v="keluar">Pengeluaran</button>
-      <button class="out" style="height:44px;padding:0 4px;font-size:13px" data-a="go" data-v="masuk">Barang Masuk</button>
-      <button class="pri" style="height:44px;padding:0 4px;font-size:13px;background:#B91C1C" data-a="go" data-v="tutup">Tutup Kasir</button>
+  <div class="pad">
+    <div class="cd" style="border-color:var(--gr)">
+      <div style="display:flex;align-items:center;gap:12px">
+        <div class="logo-slot" style="padding:10px 14px;border-radius:var(--rd);background:var(--tn);border:1.5px solid var(--gr);color:var(--gt);font-weight:800;font-size:15px;letter-spacing:0.5px;flex-shrink:0"></div>
+        <div>
+          <div class="store-title-full" style="font-weight:800;font-size:16px;color:var(--gt)">Kasir Indonesia · Sahabat UMKM</div>
+          <div class="sm" style="margin-top:2px">Hitung & masukkan saldo awal uang tunai di laci sebelum mulai scan barang atau transaksi.</div>
+        </div>
+      </div>
     </div>
   </div>
 
-  <!-- Ringkasan Cepat Hari Ini -->
+  <div class="pad">
+    <div class="cd">
+      <label class="lb" for="bukaNom">Saldo Awal Laci Kasir (Rp)</label>
+      <input id="bukaNom" class="inp nom-fmt" style="height:54px;font-size:26px;font-weight:800" inputmode="numeric" placeholder="0">
+      <div class="g3" style="margin-top:8px">
+        <button class="out" data-a="bukaQuick" data-v="200000">200.000</button>
+        <button class="out" data-a="bukaQuick" data-v="300000">300.000</button>
+        <button class="out" data-a="bukaQuick" data-v="500000">500.000</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="pad">
+    <button class="out" style="width:100%" data-a="togDenomBuka">Hitung Pecahan Uang (Opsional)</button>
+    <div class="box" id="denomBukaBox" style="margin:6px 0 0" hidden></div>
+  </div>
+
+  <div class="pad">
+    <input id="bukaKasirNama" class="inp" placeholder="Nama kasir bertugas (opsional)" aria-label="Nama kasir bertugas">
+  </div>
+
+  <div class="pad last" style="margin-top:auto">
+    <button class="pri" data-a="simpanBuka">MULAI BUKA KASIR</button>
+  </div>
+</section>
+
+<!-- 2. LAYAR KASIR UTAMA -->
+<section class="view" id="v-main" style="overflow:hidden" hidden>
+  <div class="hd">
+    <div class="lg logo-slot" aria-label="Logo UMKM"></div>
+    <div style="flex:1;min-width:0">
+      <div class="store-title" style="font-size:16px;line-height:20px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Kasir Indonesia</div>
+      <div style="font-size:11px;font-weight:400;line-height:14px" id="shiftBadge">Sahabat UMKM</div>
+    </div>
+    <button class="adm" id="lapBtn" data-a="lap" aria-label="Ringkasan hari ini" title="Ringkasan">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 20v-9M12 20V4M19 20v-6"/></svg>
+      <span>Ringkasan</span>
+    </button>
+    <button class="adm" id="opsBtn" data-a="ops" aria-label="Menu operasional kasir" title="Menu Operasional Kasir" style="width:42px;padding:0">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+    </button>
+  </div>
+
+  <!-- Panel Ringkasan Hari Ini -->
   <div id="lap" class="lapbox" hidden></div>
 
-  <!-- Tabel Keranjang Belanja -->
+  <!-- Menu Tersembunyi: Menu Operasional Kasir -->
+  <div id="opsPanel" class="ops-panel" hidden>
+    <div class="ln" style="margin-bottom:8px">
+      <span style="font-weight:800;font-size:14px;color:var(--gt)">Menu Operasional Kasir</span>
+      <button class="out" style="min-height:32px;padding:0 10px;font-size:12px" data-a="ops">Tutup</button>
+    </div>
+    <div class="g3">
+      <button class="ops-btn" data-a="go" data-v="keluar">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--gt)" stroke-width="2"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+        <span>Pengeluaran</span>
+      </button>
+      <button class="ops-btn" data-a="go" data-v="masuk">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--gt)" stroke-width="2"><path d="M21 8l-9-5-9 5v8l9 5 9-5V8z"/><path d="M3.3 7.3L12 12l8.7-4.7M12 22V12"/></svg>
+        <span>Barang Masuk</span>
+      </button>
+      <button class="ops-btn" data-a="admin">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--gt)" stroke-width="2"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+        <span>Admin</span>
+      </button>
+      <button class="ops-btn" data-a="theme">
+        <span class="th-ico" style="color:var(--gt)"></span>
+        <span id="opsThemeLbl">Mode Malam</span>
+      </button>
+      <button class="ops-btn warn" data-a="go" data-v="tutup" style="grid-column: span 2">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 12h6"/></svg>
+        <span>Tutup Kasir</span>
+      </button>
+    </div>
+  </div>
+
   <div class="tbl">
     <div class="nb"><span id="nota"></span><span id="tgl"></span></div>
     <div class="r h"><span>No</span><span>Nama barang</span><span class="q">Qty</span><span class="p">Harga</span><span class="j">Jumlah</span></div>
@@ -454,26 +559,59 @@
     <div id="res" class="res" hidden></div>
   </div>
 
-  <!-- Total & Tombol Bayar -->
   <div class="pad">
     <div class="cd ln">
       <div>
         <div class="sm" id="cnt"></div>
         <div style="font-size:26px;font-weight:800" id="tot"></div>
       </div>
-      <button class="pri" id="payBtn" style="width:144px" data-a="bayar">BAYAR</button>
+      <button class="pri" id="payBtn" style="width:140px" data-a="bayar">BAYAR</button>
     </div>
   </div>
 
-  <!-- Pencarian & Scan Barcode -->
-  <div class="pad fl last" style="flex-wrap:nowrap">
-    <label for="q" style="position:absolute;width:1px;height:1px;overflow:hidden">Cari barang atau barcode</label>
-    <input id="q" class="inp" style="height:46px;font-size:15px;flex:1;min-width:0" placeholder="Cari nama / ketik barcode..." autocomplete="off">
-    <button class="scn" data-a="scanK"><span class="si"></span>Scan</button>
+  <div class="bot-green" style="margin-top:6px">
+    <div class="fl" style="flex-wrap:nowrap">
+      <label for="q" style="position:absolute;width:1px;height:1px;overflow:hidden">Cari barang atau barcode</label>
+      <input id="q" class="inp" style="height:46px;font-size:16px;flex:1;min-width:0" placeholder="Cari barang / ketik barcode" autocomplete="off">
+      <button class="scn" id="mainScanBtn" data-a="scanK"><span class="si"></span>Scan</button>
+    </div>
   </div>
 </section>
 
-<!-- ==================== VIEW 2: PEMBAYARAN ==================== -->
+<!-- 3. LAYAR TUTUP KASIR (HITUNG SALDO AKHIR) -->
+<section class="view" id="v-tutup" hidden>
+  <div class="hd">
+    <button class="bk" data-a="go" data-v="main" aria-label="Kembali"></button>
+    <div>Tutup Kasir · Hitung Saldo Akhir</div>
+  </div>
+
+  <div class="pad">
+    <div class="cd" id="tutupRekap"></div>
+  </div>
+
+  <div class="pad">
+    <div class="cd">
+      <label class="lb" for="tutupNom">Hitung Uang Fisik di Laci Sekarang (Rp)</label>
+      <input id="tutupNom" class="inp nom-fmt" style="height:54px;font-size:26px;font-weight:800" inputmode="numeric" placeholder="0">
+      <div id="tutupSelisih" class="cd" style="margin-top:8px;padding:8px 10px"></div>
+    </div>
+  </div>
+
+  <div class="pad">
+    <button class="out" style="width:100%" data-a="togDenomTutup">Hitung Pecahan Uang Akhir (Opsional)</button>
+    <div class="box" id="denomTutupBox" style="margin:6px 0 0" hidden></div>
+  </div>
+
+  <div class="pad">
+    <input id="tutupCat" class="inp" placeholder="Catatan tutup kasir (opsional)" aria-label="Catatan tutup kasir">
+  </div>
+
+  <div class="pad last" style="margin-top:auto">
+    <button class="pri" style="background:var(--et)" data-a="simpanTutup">KONFIRMASI TUTUP KASIR</button>
+  </div>
+</section>
+
+<!-- 4. LAYAR PEMBAYARAN -->
 <section class="view" id="v-bayar" hidden>
   <div class="hd"><button class="bk" data-a="go" data-v="main" aria-label="Kembali"></button><div id="bTitle"></div></div>
   <div class="pad"><div class="cd"><div class="sm">Total tagihan</div><div class="big" id="bTot"></div></div></div>
@@ -483,269 +621,442 @@
   </div>
   <div class="pad fl">
     <button class="chp" id="mT" data-a="metode" data-v="Tunai">Tunai</button>
-    <button class="chp" id="mF" data-a="metode" data-v="Transfer">Transfer / QRIS</button>
+    <button class="chp" id="mF" data-a="metode" data-v="Transfer">Transfer</button>
     <button class="chp" id="mR" data-a="round">Bulatkan -500</button>
   </div>
   <div class="pad g4" id="quick"></div>
   <div class="np" id="np"></div>
-  <div class="pad last"><button class="pri" id="selesai" data-a="selesai">SELESAIKAN TRANSAKSI</button></div>
+  <div class="pad last"><button class="pri" id="selesai" data-a="selesai">SELESAI</button></div>
 </section>
 
-<!-- ==================== VIEW 3: SUKSES BAYAR ==================== -->
+<!-- 5. LAYAR PEMBAYARAN SUKSES (DENGAN CETAK STRUK THERMAL 58MM BLE) -->
 <section class="view" id="v-sukses" hidden>
   <div class="hd" style="justify-content:center" id="sTitle"></div>
   <div style="flex:1;display:flex;flex-direction:column;align-items:center;padding:24px 16px 0;text-align:center">
-    <div style="width:72px;height:72px;border-radius:50%;background:var(--ok);color:var(--gt);display:flex;align-items:center;justify-content:center">
+    <div style="width:68px;height:68px;border-radius:var(--rd);background:var(--ok);color:var(--gt);display:flex;align-items:center;justify-content:center">
       <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>
     </div>
     <h1 style="margin:14px 0 4px;font-size:22px">Pembayaran Berhasil</h1>
-    <div class="cd" style="width:100%;margin-top:18px;text-align:left">
-      <div class="ln"><span>Total Belanja</span><b id="sTot"></b></div>
-      <div class="ln" style="margin-top:6px"><span>Uang Diterima</span><b id="sRecv"></b></div>
+    <div class="cd" style="width:100%;margin-top:16px;text-align:left">
+      <div class="ln"><span>Total</span><b id="sTot"></b></div>
+      <div class="ln" style="margin-top:6px"><span>Diterima</span><b id="sRecv"></b></div>
     </div>
-    <div class="sm" style="margin-top:18px">Kembalian</div>
+    <div class="sm" style="margin-top:16px">Kembalian</div>
     <div style="font-size:44px;font-weight:800;color:var(--gt)" id="sKem"></div>
+    <div class="sm" id="bleStatusSukses" style="margin-top:8px"></div>
   </div>
   <div class="pad g2">
     <button class="out" id="sStruk">Lihat Struk</button>
-    <a class="out" id="wa" target="_blank" rel="noopener">Kirim WhatsApp</a>
+    <button class="out" id="btnPrintStruk" data-a="printLast">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+      <span>Cetak Struk</span>
+    </button>
   </div>
   <div class="pad last"><button class="pri" data-a="go" data-v="main">Transaksi Baru</button></div>
 </section>
 
-<!-- ==================== VIEW 4: NOTA HARI INI ==================== -->
+<!-- 6. LAYAR DAFTAR NOTA HARI INI -->
 <section class="view" id="v-nota" hidden>
-  <div class="hd"><button class="bk" data-a="go" data-v="main" aria-label="Kembali"></button><div>Daftar Nota Hari Ini</div></div>
+  <div class="hd"><button class="bk" data-a="go" data-v="main" aria-label="Kembali"></button><div>Nota Hari Ini</div></div>
   <div class="pad"><div class="cd" id="nStat" style="display:grid;grid-template-columns:1fr 1fr 2fr;gap:8px"></div></div>
-  <div class="box" id="nList" style="flex:1;overflow:auto"></div>
-  <div class="pad last"><button class="out" style="width:100%" data-a="reset">Reset Semua Data Uji</button></div>
+  <div class="box" id="nList"></div>
+  <div class="pad last"><button class="out" style="width:100%" data-a="reset">Reset data uji</button></div>
 </section>
 
-<!-- ==================== VIEW 5: BARANG MASUK ==================== -->
+<!-- 7. LAYAR BARANG MASUK SALES (STOK TERPISAH) -->
 <section class="view" id="v-masuk" hidden>
-  <div class="hd"><button class="bk" data-a="go" data-v="main" aria-label="Kembali"></button><div>Barang Masuk (Sales)</div></div>
+  <div class="hd"><button class="bk" data-a="go" data-v="main" aria-label="Kembali"></button><div>Barang Masuk Sales</div></div>
   <div class="pad">
     <div class="cd">
       <label class="lb" for="mTgl">Tanggal Barang Masuk</label>
-      <input type="date" id="mTgl" class="inp" style="margin-bottom:8px">
-      <label class="lb" for="mSales">Nama Sales / Supplier</label>
+      <input type="date" id="mTgl" class="inp">
+    </div>
+  </div>
+  <div class="pad">
+    <div class="cd">
+      <div class="lb">Sales</div>
       <div class="ln">
         <select id="mSales" class="inp" aria-label="Pilih sales"></select>
-        <button class="bdg" id="mSt" data-a="stTog" title="Ketuk untuk ubah status sales" style="margin:0;min-height:34px;padding:0 10px;font-size:11px"></button>
+        <button class="bdg" id="mSt" data-a="stTog" title="Ketuk untuk ubah status sales" style="margin:0;min-height:32px;padding:0 10px"></button>
       </div>
       <div class="ln" style="margin-top:8px">
-        <input id="mNew" class="inp" aria-label="Nama sales baru" placeholder="Tambah nama sales baru...">
+        <input id="mNew" class="inp" aria-label="Nama sales baru" placeholder="Nama sales baru">
         <button class="out" data-a="salesAdd">Tambah</button>
       </div>
     </div>
   </div>
   <div class="pad fl" id="mJenis"></div>
-  <div class="pad"><button class="scn" style="width:100%" data-a="scanM"><span class="si"></span>Scan Barcode Barang Masuk</button></div>
+  <div class="pad"><button class="scn" style="width:100%" data-a="scanM"><span class="si"></span>Scan barang masuk</button></div>
   <div class="pad ln">
-    <input id="mCode" class="inp" aria-label="Ketik barcode atau nama" placeholder="Ketik barcode atau nama barang...">
+    <input id="mCode" class="inp" aria-label="Ketik barcode atau nama" placeholder="Ketik barcode atau nama">
     <button class="out" data-a="mAdd">Tambah</button>
   </div>
   <div class="box" id="mItems"></div>
   <div class="pad sm" id="mNote"></div>
-  <div class="pad"><button class="pri" id="pajang" data-a="pajang">Pajang Sekarang (Tambah Stok)</button></div>
+  <div class="pad"><button class="pri" id="pajang" data-a="pajang">Simpan Stok Masuk Sales</button></div>
   <div class="pad"><button class="out" id="kirim" style="width:100%;height:44px" data-a="kirim">Kirim ke Antrean Admin</button></div>
   <div class="pad last sm" id="mLog" style="white-space:pre-line"></div>
 </section>
 
-<!-- ==================== VIEW 6: PENGELUARAN KAS ==================== -->
+<!-- 8. LAYAR PENGELUARAN KAS -->
 <section class="view" id="v-keluar" hidden>
-  <div class="hd"><button class="bk" data-a="go" data-v="main" aria-label="Kembali"></button><div>Pengeluaran Kas Laci</div></div>
+  <div class="hd"><button class="bk" data-a="go" data-v="main" aria-label="Kembali"></button><div>Pengeluaran Kas</div></div>
   <div class="pad fl" id="kKat"></div>
-  <div class="pad"><div class="cd"><label class="lb" for="kTgl">Tanggal Pengeluaran</label><input type="date" id="kTgl" class="inp"></div></div>
+  <div class="pad">
+    <div class="cd">
+      <label class="lb" for="kTgl">Tanggal Pengeluaran</label>
+      <input type="date" id="kTgl" class="inp">
+    </div>
+  </div>
   <div class="pad"><div class="cd"><label class="lb" for="kTo" id="kToL">Dibayarkan ke</label><select id="kTo" class="inp"></select></div></div>
   <div class="pad">
     <div class="cd">
-      <label class="sm" for="kNom">Nominal Pengeluaran (Rp)</label>
-      <input id="kNom" class="inp nom-inp" style="height:54px;font-size:24px;font-weight:800;margin-top:4px" inputmode="numeric" placeholder="0">
-      <div class="sm" id="kInfo" style="margin-top:8px"></div>
+      <label class="sm" for="kNom">Nominal (Rp)</label>
+      <input id="kNom" class="inp nom-fmt" style="height:52px;font-size:24px;font-weight:800" inputmode="numeric" placeholder="0">
+      <div class="sm" id="kInfo" style="margin-top:6px"></div>
     </div>
   </div>
-  <div class="pad"><input id="kCat" class="inp" aria-label="Catatan" placeholder="Catatan tambahan (opsional)"></div>
-  <div class="pad sm">Batas pengeluaran langsung kasir Rp 500.000. Di atasnya melalui Admin.</div>
+  <div class="pad"><input id="kCat" class="inp" aria-label="Catatan" placeholder="Catatan (opsional)"></div>
+  <div class="pad sm">Batas pengeluaran kasir Rp 500.000. Di atasnya lewat Admin.</div>
   <div class="pad last" style="margin-top:auto"><button class="pri" data-a="kSimpan">SIMPAN PENGELUARAN</button></div>
 </section>
 
-<!-- ==================== VIEW 7: PANEL ADMIN ==================== -->
+<!-- 9. LAYAR PANEL ADMIN -->
 <section class="view" id="v-admin" hidden>
-  <div class="hd"><button class="bk" data-a="go" data-v="main" aria-label="Kembali"></button><div>Panel Admin Warung</div></div>
-  <div class="pad g3">
-    <button class="chp on" id="tab-prod" data-a="admTab" data-v="prod">Produk & Stok</button>
-    <button class="chp" id="tab-acc" data-a="admTab" data-v="acc">Antrean <span id="accCnt"></span></button>
-    <button class="chp" id="tab-kas" data-a="admTab" data-v="kas">Rekap Kas</button>
+  <div class="hd">
+    <button class="bk" data-a="go" data-v="main" aria-label="Kembali"></button>
+    <div style="flex:1">Panel Admin</div>
+    <button class="adm" data-a="admAddProd">+ Produk</button>
   </div>
-
-  <!-- Sub-view Admin 1: Produk & Stok -->
-  <div id="adm-prod" style="display:flex;flex-direction:column;flex:1;overflow:hidden">
-    <div class="pad ln">
-      <input id="admSearch" class="inp" placeholder="Cari produk / barcode...">
-      <button class="pri" style="width:auto;padding:0 14px;height:44px;font-size:14px" data-a="admNewProd">+ Produk</button>
+  <div class="pad">
+    <div class="tabs">
+      <button class="tab" id="tProd" data-a="admTab" data-v="prod">Produk & Stok</button>
+      <button class="tab" id="tMasuk" data-a="admTab" data-v="masuk">Barang Masuk</button>
+      <button class="tab" id="tKas" data-a="admTab" data-v="kas">Rekap & Toko</button>
     </div>
-    <div class="box" id="admProdList" style="flex:1;overflow:auto;margin-bottom:10px"></div>
   </div>
-
-  <!-- Sub-view Admin 2: Persetujuan Barang Masuk -->
-  <div id="adm-acc" hidden style="display:flex;flex-direction:column;flex:1;overflow:hidden">
-    <div class="pad sm">Verifikasi barang masuk dari sales baru atau produk baru sebelum stok ditambahkan ke rak.</div>
-    <div id="admAccList" style="flex:1;overflow:auto;padding:0 10px 10px"></div>
-  </div>
-
-  <!-- Sub-view Admin 3: Rekap Kas & Pengeluaran -->
-  <div id="adm-kas" hidden style="display:flex;flex-direction:column;flex:1;overflow:auto">
-    <div class="pad">
-      <div class="cd" id="admKasBox"></div>
-    </div>
-    <div class="pad">
-      <div class="cd">
-        <div class="lb">Catat Pengeluaran Besar (Admin)</div>
-        <div class="g2" style="margin-top:6px">
-          <input id="admKTo" class="inp" placeholder="Tujuan / Keperluan">
-          <input id="admKNom" class="inp nom-inp" inputmode="numeric" placeholder="Nominal (Rp)">
-        </div>
-        <button class="out" style="width:100%;margin-top:8px" data-a="admKSave">Simpan Pengeluaran Admin</button>
-      </div>
-    </div>
-    <div class="pad"><div class="lb">Riwayat Pengeluaran Kas</div></div>
-    <div class="box" id="admKeluarList" style="margin-bottom:10px"></div>
-    <div class="pad"><div class="lb">Riwayat Tutup Shift Kasir</div></div>
-    <div class="box" id="admShiftList" style="margin-bottom:10px"></div>
-  </div>
+  <div id="admBody" style="flex:1;overflow:auto;padding-bottom:12px"></div>
 </section>
 
-<!-- ==================== VIEW 8: TUTUP KASIR ==================== -->
-<section class="view" id="v-tutup" hidden>
-  <div class="hd"><button class="bk" data-a="go" data-v="main" aria-label="Kembali"></button><div>Tutup Kasir & Hitung Saldo</div></div>
-  <div class="pad"><div class="cd" id="tutupRingkas"></div></div>
-  <div class="pad">
-    <div class="cd">
-      <div class="ln">
-        <label class="lb" for="tFisik" style="margin:0">Total Uang Fisik di Laci (Rp)</label>
-        <button class="out" style="min-height:30px;padding:0 8px;font-size:12px" data-a="tHitungTog">Hitung Pecahan</button>
-      </div>
-      <input id="tFisik" class="inp nom-inp" style="height:52px;font-size:24px;font-weight:800;margin-top:6px" inputmode="numeric" placeholder="0">
-      <div id="tPecahan" hidden style="margin-top:10px;padding-top:8px;border-top:1px dashed var(--ln)"></div>
-      <div id="tSelisih" style="margin-top:8px;font-weight:700;font-size:14px"></div>
-    </div>
-  </div>
-  <div class="pad"><input id="tCat" class="inp" placeholder="Catatan tutup kasir (opsional)"></div>
-  <div class="pad sm">Setelah ditutup, pemindai barcode & transaksi kasir akan terkunci hingga hitung saldo awal berikutnya.</div>
-  <div class="pad last" style="margin-top:auto"><button class="pri" style="background:#B91C1C" data-a="tSimpan">TUTUP KASIR SEKARANG</button></div>
-</section>
-
-<!-- ==================== OVERLAY: BUKA KASIR (HITUNG SALDO AWAL) ==================== -->
-<div class="ov" id="bukaKasir" style="z-index:8;background:var(--bg)" hidden>
-  <div class="hd" style="justify-content:center">
-    <div class="lg" style="margin-right:6px">Sahabat<br>Kasir</div>
-    <div>Buka Kasir · Hitung Saldo Awal</div>
-  </div>
-  <div class="pad">
-    <div class="cd" style="border-color:var(--gr)">
-      <div style="font-weight:800;font-size:16px;color:var(--gt)">Kasir Belum Dibuka</div>
-      <div class="sm" style="margin-top:4px">Silakan hitung uang modal awal di laci kasir terlebih dahulu untuk mengaktifkan <b>Scan Barcode</b> dan transaksi penjualan.</div>
-    </div>
-  </div>
-  <div class="pad">
-    <div class="cd">
-      <div class="ln">
-        <label class="lb" for="awalNom" style="margin:0">Nominal Saldo Awal Laci (Rp)</label>
-        <button class="out" style="min-height:30px;padding:0 8px;font-size:12px" data-a="bHitungTog">Hitung Pecahan</button>
-      </div>
-      <input id="awalNom" class="inp nom-inp" style="height:54px;font-size:26px;font-weight:800;margin-top:6px" inputmode="numeric" placeholder="0">
-      <div class="g3" style="margin-top:8px">
-        <button class="chp" data-a="awalQuick" data-v="200000">200.000</button>
-        <button class="chp" data-a="awalQuick" data-v="300000">300.000</button>
-        <button class="chp" data-a="awalQuick" data-v="500000">500.000</button>
-      </div>
-      <div id="bPecahan" hidden style="margin-top:10px;padding-top:8px;border-top:1px dashed var(--ln)"></div>
-    </div>
-  </div>
-  <div class="pad">
-    <div class="cd" id="lastShiftInfo" hidden></div>
-  </div>
-  <div class="pad last" style="margin-top:auto">
-    <button class="pri" data-a="bukaSimpan">SIMPAN SALDO AWAL & BUKA KASIR</button>
-  </div>
-</div>
-
-<!-- ==================== OVERLAY: SCANNER KAMERA ==================== -->
+<!-- OVERLAY: SCAN BARCODE -->
 <div class="ov" id="scan" hidden>
-  <div class="hd"><button class="bk" data-a="closeScan" aria-label="Tutup scan"></button><div>Scan Barcode Barang</div></div>
-  <div class="pad"><div id="reader"></div><div class="sm" id="sMsg" style="margin-top:8px"></div></div>
-  <div class="pad"><div class="cd" id="sLast" style="font-weight:600;min-height:54px;display:flex;align-items:center;justify-content:space-between;gap:10px"><span class="sm">Belum ada barang dipindai</span></div></div>
+  <div class="hd"><button class="bk" data-a="closeScan" aria-label="Tutup scan"></button><div>Scan Barcode</div></div>
+  <div class="pad"><div id="reader"></div><div class="sm" id="sMsg" style="margin-top:6px"></div></div>
+  <div class="pad"><div class="cd" id="sLast"></div></div>
   <div class="pad ln">
-    <input id="sCode" class="inp" aria-label="Ketik nomor barcode" placeholder="Atau ketik nomor barcode...">
+    <input id="sCode" class="inp" aria-label="Ketik nomor barcode" placeholder="Atau ketik nomor barcode">
     <button class="out" data-a="sOk" style="width:72px">OK</button>
   </div>
   <div class="pad last" style="margin-top:auto"><button class="pri" id="sDone" data-a="closeScan">Masuk Nota</button></div>
 </div>
 
-<!-- ==================== DIALOG: TAMBAH / EDIT PRODUK ==================== -->
+<!-- DIALOG: TAMBAH / EDIT PRODUK -->
 <div class="ov dim" id="dlg" hidden>
-  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="dlgTitle">
-    <h2 id="dlgTitle" style="margin:0 0 4px;font-size:19px">Tambah Produk Baru</h2>
-    <div class="sm" id="dlgSub" style="margin-bottom:12px">Barcode belum terdaftar. Lengkapi data barang.</div>
-    <label class="lb" for="dCode">Nomor Barcode</label>
-    <input id="dCode" class="inp" inputmode="numeric" placeholder="Contoh: 8990000000073">
-    <label class="lb" for="dNama" style="margin-top:10px">Nama Barang</label>
-    <input id="dNama" class="inp" placeholder="Misal: Kecap Manis 135 ml">
-    <div class="g2" style="margin-top:10px">
+  <div class="sheet" role="dialog" aria-modal="true" aria-label="Form produk">
+    <h2 id="dlgTitle" style="margin:0 0 4px;font-size:20px">Tambah produk baru</h2>
+    <div id="dlgSub" class="sm" style="margin-bottom:10px">Barcode belum terdaftar. Produk baru menunggu Admin.</div>
+    <label class="lb" for="dCode">Barcode</label>
+    <input id="dCode" class="inp" inputmode="numeric" placeholder="899...">
+    <label class="lb" for="dNama" style="margin-top:8px">Nama barang</label>
+    <input id="dNama" class="inp" placeholder="mis: Kecap Manis 135 ml">
+    <div class="g2" style="margin-top:8px">
       <div>
-        <label class="lb" for="dHarga">Harga Jual (Rp)</label>
-        <input id="dHarga" class="inp nom-inp" inputmode="numeric" placeholder="0">
+        <label class="lb" for="dHarga">Harga jual (Rp)</label>
+        <input id="dHarga" class="inp nom-fmt" inputmode="numeric" placeholder="0">
       </div>
-      <div>
-        <label class="lb" for="dStok">Stok Awal</label>
-        <input id="dStok" class="inp" inputmode="numeric" value="0">
+      <div id="dStokWrap" hidden>
+        <label class="lb" for="dStok">Stok Etalase</label>
+        <input id="dStok" class="inp" inputmode="numeric" placeholder="0">
       </div>
     </div>
-    <div class="g2" style="margin-top:14px">
+    <div class="g2" style="margin-top:12px">
       <button class="out" data-a="dCancel">Batal</button>
-      <button class="pri" style="height:44px;font-size:15px" data-a="dSave">Simpan Produk</button>
+      <button class="pri" style="height:46px;font-size:16px" data-a="dSave">Simpan</button>
     </div>
   </div>
 </div>
 
-<!-- ==================== DIALOG: STRUK BELANJA ==================== -->
+<!-- DIALOG: STRUK BELANJA -->
 <div class="ov dim" id="struk" hidden>
   <div class="sheet">
-    <pre id="sTxt"></pre>
-    <button class="pri" style="margin-top:14px;height:46px;font-size:15px" data-a="strukX">Tutup Struk</button>
+    <pre id="sTxt" style="font-family:'Courier New',monospace;font-size:13px"></pre>
+    <div class="g2" style="margin-top:12px">
+      <button class="out" data-a="strukX">Tutup</button>
+      <button class="pri" style="height:44px;font-size:15px" data-a="printModal">Cetak Struk</button>
+    </div>
   </div>
 </div>
 
-<!-- Toast Notifikasi -->
 <div class="toast" id="toast" role="status" hidden></div>
-
 </div>
-
-<script>
-const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
-const nf = n => Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.'), rp = n => 'Rp ' + nf(n), pad = n => String(n).padStart(4, '0');
-const numVal = v => +(String(v || '').replace(/\D/g, '')) || 0;
-const fmtInput = el => { const raw = String(el.value).replace(/\D/g, ''); el.value = raw ? nf(+raw) : ''; };
+<!-- AKHIR TAHAP 1 -->
+  <script>
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+const nf = n => Math.round(n).toLocaleString('id-ID');
+const rp = n => 'Rp ' + nf(n);
+const pad = n => String(n).padStart(4, '0');
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-const tod = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
+const tod = () => {
+  const d = new Date();
+  return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+};
+const fmtDateId = iso => {
+  if (!iso || !/^\d{4}-\d{2}-\d{2}$/.test(iso)) return iso || '';
+  const [y, m, d] = iso.split('-');
+  return `${d}/${m}/${y}`;
+};
 const hm = () => new Date().toTimeString().slice(0, 5);
 
-const K = 'kasirWarungPOS_v2';
+// Pemisah ribuan titik (.)
+const rawNum = v => parseInt(String(v || '').replace(/\D/g, ''), 10) || 0;
+const fmtDot = v => {
+  const digits = String(v || '').replace(/\D/g, '').replace(/^0+(?=\d)/, '');
+  return digits ? digits.replace(/\B(?=(\d{3})+(?!\d))/g, '.') : '';
+};
+document.addEventListener('input', e => {
+  if (e.target.classList && e.target.classList.contains('nom-fmt')) {
+    e.target.value = fmtDot(e.target.value);
+  }
+});
+
+// Efek Suara Notifikasi (Web Audio API)
+let audioCtx = null;
+function playBeep(type = 'kasir') {
+  try {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+    const now = audioCtx.currentTime;
+    const tone = (freq, start, dur, wave = 'sine', gainVal = 0.22) => {
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = wave;
+      osc.frequency.setValueAtTime(freq, start);
+      gain.gain.setValueAtTime(gainVal, start);
+      gain.gain.exponentialRampToValueAtTime(0.001, start + dur);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(start);
+      osc.stop(start + dur);
+    };
+    if (type === 'kasir') {
+      tone(1480, now, 0.13, 'sine', 0.24);
+    } else if (type === 'masuk') {
+      tone(880, now, 0.09, 'triangle', 0.22);
+      tone(1175, now + 0.09, 0.14, 'triangle', 0.24);
+    } else if (type === 'new') {
+      tone(660, now, 0.08, 'triangle', 0.22);
+      tone(880, now + 0.08, 0.08, 'triangle', 0.22);
+      tone(1320, now + 0.16, 0.15, 'triangle', 0.25);
+    }
+  } catch (e) {}
+}
+
+// =========================================================================
+// DRIVER PRINTER THERMAL 58MM BLE (WEB BLUETOOTH ESC/POS) + FALLBACK PRINT
+// =========================================================================
+const BLE = {
+  device: null,
+  char: null,
+  name: '',
+  // Daftar UUID standar layanan & karakteristik printer thermal BLE (58mm/80mm)
+  services: [
+    '000018f0-0000-1000-8000-00805f9b34fb',
+    'e7810a71-73ae-499d-8c15-faa9aef0c3f2',
+    '49535343-fe7d-4ae5-8fa9-9fafd205e455',
+    '0000ff00-0000-1000-8000-00805f9b34fb',
+    '0000fee7-0000-1000-8000-00805f9b34fb',
+    '0000ae30-0000-1000-8000-00805f9b34fb'
+  ]
+};
+
+function isBleConnected() {
+  return !!(BLE.device && BLE.device.gatt && BLE.device.gatt.connected && BLE.char);
+}
+
+async function connectBlePrinter() {
+  if (!navigator.bluetooth) {
+    toast('Browser tidak mendukung Web Bluetooth. Gunakan Chrome Android/Desktop lewat HTTPS.');
+    return false;
+  }
+  try {
+    toast('Mencari printer thermal BLE 58mm...');
+    const device = await navigator.bluetooth.requestDevice({
+      acceptAllDevices: true,
+      optionalServices: BLE.services
+    });
+    device.addEventListener('gattserverdisconnected', () => {
+      BLE.char = null;
+      toast('Printer BLE terputus');
+      if (!$('#v-admin').hidden && admTab === 'kas') rAdmin();
+      if (!$('#v-sukses').hidden) rSukses();
+    });
+    const server = await device.gatt.connect();
+    const services = await server.getPrimaryServices();
+    let writeChar = null;
+    for (const srv of services) {
+      const chars = await srv.getCharacteristics();
+      for (const ch of chars) {
+        if (ch.properties.write || ch.properties.writeWithoutResponse) {
+          writeChar = ch;
+          break;
+        }
+      }
+      if (writeChar) break;
+    }
+    if (!writeChar) {
+      toast('Karakteristik tulis printer tidak ditemukan pada perangkat ini.');
+      return false;
+    }
+    BLE.device = device;
+    BLE.char = writeChar;
+    BLE.name = device.name || 'Printer BLE 58mm';
+    toast('Terhubung ke ' + BLE.name);
+    if (!$('#v-admin').hidden && admTab === 'kas') rAdmin();
+    if (!$('#v-sukses').hidden) rSukses();
+    return true;
+  } catch (err) {
+    if (err && err.name !== 'NotFoundError') {
+      toast('Gagal hubung BLE: ' + (err.message || err));
+    }
+    return false;
+  }
+}
+
+// Format kolom 32 karakter (lebar standar kertas thermal 58mm)
+function padLine58(left, right) {
+  const max = 32;
+  const l = String(left || '');
+  const r = String(right || '');
+  const space = max - l.length - r.length;
+  if (space >= 1) return l + ' '.repeat(space) + r;
+  return l.slice(0, Math.max(1, max - r.length - 1)) + ' ' + r;
+}
+
+function buildEscPos58(nota) {
+  const bytes = [];
+  const push = (...arr) => bytes.push(...arr);
+  const strToBytes = s => {
+    // Normalisasi karakter non-ASCII agar aman di semua printer thermal 58mm
+    const clean = String(s).replace(/·/g, '-').replace(/[^\x20-\x7E\n]/g, '');
+    for (let i = 0; i < clean.length; i++) bytes.push(clean.charCodeAt(i));
+  };
+
+  const storeName = (S.storeName || 'KASIR INDONESIA').toUpperCase();
+  const storeSub = S.storeSub || 'Sahabat UMKM';
+
+  // ESC @ (Init printer)
+  push(0x1B, 0x40);
+  // Center align + Bold + Double Height untuk Nama Toko
+  push(0x1B, 0x61, 0x01);
+  push(0x1B, 0x45, 0x01);
+  push(0x1D, 0x21, 0x01);
+  strToBytes(storeName + '\n');
+  push(0x1D, 0x21, 0x00);
+  push(0x1B, 0x45, 0x00);
+  if (storeSub) strToBytes(storeSub + '\n');
+  strToBytes('--------------------------------\n');
+
+  // Left align untuk detail nota
+  push(0x1B, 0x61, 0x00);
+  strToBytes(padLine58('Nota: ' + nota.id, fmtDateId(nota.d) + ' ' + nota.t) + '\n');
+  if (S.shiftInfo && S.shiftInfo.kasir) {
+    strToBytes('Kasir: ' + S.shiftInfo.kasir + '\n');
+  }
+  strToBytes('--------------------------------\n');
+
+  nota.items.forEach(it => {
+    strToBytes(it.n.slice(0, 32) + '\n');
+    strToBytes(padLine58('  ' + it.q + ' x ' + nf(it.p), nf(it.p * it.q)) + '\n');
+  });
+
+  strToBytes('--------------------------------\n');
+  push(0x1B, 0x45, 0x01);
+  strToBytes(padLine58('TOTAL', 'Rp ' + nf(nota.total)) + '\n');
+  push(0x1B, 0x45, 0x00);
+  if (nota.rd) {
+    strToBytes(padLine58('Pembulatan', '-Rp ' + nf(nota.rd)) + '\n');
+  }
+  strToBytes(padLine58('Bayar (' + nota.m + ')', 'Rp ' + nf(nota.recv)) + '\n');
+  strToBytes(padLine58('Kembali', 'Rp ' + nf(nota.kemb)) + '\n');
+  strToBytes('--------------------------------\n');
+
+  // Center align footer
+  push(0x1B, 0x61, 0x01);
+  strToBytes('Terima kasih atas kunjungan Anda\n\n\n\n');
+
+  return new Uint8Array(bytes);
+}
+
+async function sendToBlePrinter(uint8Data) {
+  // Kirim per potongan 20 byte agar kompatibel dengan MTU standar BLE 58mm
+  const chunkSize = 20;
+  for (let i = 0; i < uint8Data.length; i += chunkSize) {
+    const chunk = uint8Data.slice(i, i + chunkSize);
+    if (BLE.char.properties.writeWithoutResponse) {
+      await BLE.char.writeValueWithoutResponse(chunk);
+    } else {
+      await BLE.char.writeValue(chunk);
+    }
+    await new Promise(r => setTimeout(r, 18));
+  }
+}
+
+function browserPrint58(nota) {
+  const area = $('#printArea');
+  area.textContent = strukTxt(nota);
+  area.hidden = false;
+  window.print();
+  setTimeout(() => { area.hidden = true; }, 500);
+}
+
+async function cetakStruk(nota) {
+  if (!nota) { toast('Data nota tidak ditemukan'); return; }
+  // Jika belum terhubung printer BLE & browser mendukung Web Bluetooth, tawarkan koneksi sekali klik
+  if (!isBleConnected() && navigator.bluetooth) {
+    const ok = await connectBlePrinter();
+    if (!ok) {
+      toast('Printer BLE tidak dipilih, membuka cetak browser...');
+      browserPrint58(nota);
+      return;
+    }
+  }
+  if (isBleConnected()) {
+    try {
+      toast('Mencetak ke ' + BLE.name + '...');
+      const payload = buildEscPos58(nota);
+      await sendToBlePrinter(payload);
+      playBeep('kasir');
+      toast('Struk berhasil dicetak!');
+    } catch (e) {
+      toast('Gagal cetak BLE: ' + (e.message || e) + '. Beralih ke cetak browser.');
+      browserPrint58(nota);
+    }
+  } else {
+    browserPrint58(nota);
+  }
+}
+
+// =========================================================================
+// PENYIMPANAN DATA & STATE APLIKASI
+// =========================================================================
+const K = 'kasirWarungContohV4';
 const seed = () => ({
+  storeName: 'Kasir Indonesia',
+  storeSub: 'Sahabat UMKM',
   seq: 25,
   id: 10,
-  kasOpen: false,
-  shiftStart: '',
-  kas0: 0,
+  kas0: 500000,
+  shiftOpen: false,
+  shiftInfo: { kasir: '', bukaJam: '', bukaTgl: '' },
   shifts: [],
   prods: [
-    { id: 1, n: 'Beras 5 kg', b: '8990000000011', p: 68000, s: 12 },
-    { id: 2, n: 'Minyak 1 L', b: '8990000000028', p: 17000, s: 20 },
-    { id: 3, n: 'Gula Pasir 1 kg', b: '8990000000035', p: 16000, s: 30 },
-    { id: 4, n: 'Mie Instan', b: '8990000000042', p: 3500, s: 50 },
-    { id: 5, n: 'Kopi Sachet', b: '8990000000059', p: 2000, s: 40, t: 1 },
-    { id: 6, n: 'Telur 1/2 kg', b: '8990000000066', p: 14000, s: 4 }
+    { id: 1, n: 'Beras 5 kg', b: '8990000000011', p: 68000, s: 12, sSales: 0 },
+    { id: 2, n: 'Minyak 1 L', b: '8990000000028', p: 17000, s: 20, sSales: 0 },
+    { id: 3, n: 'Gula Pasir 1 kg', b: '8990000000035', p: 16000, s: 30, sSales: 0 },
+    { id: 4, n: 'Mie Instan', b: '8990000000042', p: 3500, s: 50, sSales: 0 },
+    { id: 5, n: 'Kopi Sachet', b: '8990000000059', p: 2000, s: 40, sSales: 0, t: 1 },
+    { id: 6, n: 'Telur 1/2 kg', b: '8990000000066', p: 14000, s: 4, sSales: 0 }
   ],
   sales: [
     { n: 'PT Sumber Makmur', st: 'LANGGANAN' },
@@ -757,86 +1068,56 @@ const seed = () => ({
   masuk: [],
   cart: []
 });
-
 let S;
 try { S = JSON.parse(localStorage.getItem(K)); } catch (e) {}
 S = S || seed();
-if (typeof S.kasOpen === 'undefined') S.kasOpen = false;
-if (!Array.isArray(S.shifts)) S.shifts = [];
+if (!S.storeName) S.storeName = 'Kasir Indonesia';
+if (typeof S.storeSub === 'undefined') S.storeSub = 'Sahabat UMKM';
+if (typeof S.shiftOpen === 'undefined') S.shiftOpen = false;
+if (!S.shifts) S.shifts = [];
+if (!S.shiftInfo) S.shiftInfo = { kasir: '', bukaJam: '', bukaTgl: '' };
+S.prods.forEach(p => { if (typeof p.sSales === 'undefined') p.sSales = 0; });
 const save = () => { try { localStorage.setItem(K, JSON.stringify(S)); } catch (e) {} };
 
-let sel = -1,
-    lapOn = false,
-    menuOn = false,
-    P = { recv: '', m: 'Tunai', rd: false },
-    M = { s: 0, j: 'Hutang', items: [] },
-    KT = 'Bayar sales',
-    H5 = null,
-    scanCtx = 'kasir',
-    last = { c: '', t: 0 },
-    dlgCtx = 'kasir',
-    dlgOpen = false,
-    editProdId = null,
-    lastNota = null,
-    rs = 0,
-    admTab = 'prod';
+let sel = -1, lapOn = false, opsOn = false, admTab = 'prod', editProdId = null, modalNotaId = null;
+let P = { recv: '', m: 'Tunai', rd: false };
+let M = { s: 0, j: 'Hutang', items: [], tgl: tod() };
+let KT = 'Bayar sales', kTglVal = tod();
+let H5 = null, scanCtx = 'kasir', last = { c: '', t: 0 }, dlgCtx = 'kasir', dlgOpen = false, lastNota = null, rs = 0;
 
-// Ikon SVG
+// Ikon SVG & Logo Teks UMKM
+const LOGO_SVG = 'UMKM';
 const BACK = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>';
-const SC = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M3 5v14M7 5v14M11 5v14M15 5v14M19 5v14M21 5v14"/></svg>';
+const SC = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 5v14M7 5v14M11 5v14M15 5v14M19 5v14M21 5v14"/></svg>';
+const ICO_CHECK_SCAN = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/></svg>';
+const ICO_BOX = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8l-9-5-9 5v8l9 5 9-5V8z"/><path d="M3.3 7.3L12 12l8.7-4.7M12 22V12"/></svg>';
 const SUN = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>';
 const MOON = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
-const CART_ICO = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>';
-const BOX_ICO = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>';
 
+$$('.logo-slot').forEach(b => b.innerHTML = LOGO_SVG);
 $$('.bk').forEach(b => b.innerHTML = BACK);
 $$('.si').forEach(b => b.innerHTML = SC);
 $('#np').innerHTML = [...'123456789', '000', '0', '<'].map(x => `<button class="k" data-a="num" data-v="${x}" ${x === '<' ? 'aria-label="Hapus angka"' : ''}>${x === '<' ? '⌫' : x}</button>`).join('');
 
-// Manajemen Tema (Light / Dark)
-const THEME_KEY = 'kasirWarungTheme';
+function syncStoreHeader() {
+  document.title = S.storeName + (S.storeSub ? ' · ' + S.storeSub : '');
+  $$('.store-title').forEach(el => el.textContent = S.storeName);
+  $$('.store-title-full').forEach(el => el.textContent = S.storeName + (S.storeSub ? ' · ' + S.storeSub : ''));
+}
+syncStoreHeader();
+
+// Pengaturan Mode Malam / Terang
+const TK = 'kasirWarungTheme';
 function applyTheme(t) {
-  document.documentElement.setAttribute('data-theme', t);
-  try { localStorage.setItem(THEME_KEY, t); } catch (e) {}
-  $('#themeBtn').innerHTML = t === 'dark' ? SUN : MOON;
+  if (t) document.documentElement.setAttribute('data-theme', t);
+  else document.documentElement.removeAttribute('data-theme');
+  const dark = document.documentElement.getAttribute('data-theme') === 'dark' ||
+    (!document.documentElement.hasAttribute('data-theme') && window.matchMedia('(prefers-color-scheme:dark)').matches);
+  $$('.th-ico').forEach(el => el.innerHTML = dark ? SUN : MOON);
+  const lbl = $('#opsThemeLbl');
+  if (lbl) lbl.textContent = dark ? 'Mode Terang' : 'Mode Malam';
 }
-const savedTheme = (() => { try { return localStorage.getItem(THEME_KEY); } catch (e) { return null; } })();
-const sysDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-applyTheme(savedTheme || (sysDark ? 'dark' : 'light'));
-
-// Suara Notifikasi Web Audio API
-let audioCtx = null;
-function playBeep(type = 'kasir') {
-  try {
-    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-    if (audioCtx.state === 'suspended') audioCtx.resume();
-    const now = audioCtx.currentTime;
-
-    const tone = (freq, start, dur, wave = 'sine', vol = 0.25) => {
-      const osc = audioCtx.createOscillator();
-      const gain = audioCtx.createGain();
-      osc.type = wave;
-      osc.frequency.setValueAtTime(freq, start);
-      gain.gain.setValueAtTime(vol, start);
-      gain.gain.exponentialRampToValueAtTime(0.001, start + dur);
-      osc.connect(gain);
-      gain.connect(audioCtx.destination);
-      osc.start(start);
-      osc.stop(start + dur);
-    };
-
-    if (type === 'new') {
-      tone(660, now, 0.08, 'triangle', 0.26);
-      tone(880, now + 0.08, 0.08, 'triangle', 0.26);
-      tone(1320, now + 0.16, 0.14, 'triangle', 0.28);
-    } else if (type === 'masuk') {
-      tone(880, now, 0.08, 'sine', 0.24);
-      tone(1175, now + 0.09, 0.12, 'sine', 0.26);
-    } else {
-      tone(1480, now, 0.11, 'sine', 0.28);
-    }
-  } catch (e) {}
-}
+applyTheme(localStorage.getItem(TK));
 
 function toast(m) {
   const t = $('#toast');
@@ -858,96 +1139,73 @@ const findP = q => {
   return l.length === 1 ? l[0] : null;
 };
 
-function updateAdminBadge() {
-  const pendingCount = S.masuk.filter(m => m.st === 'MENUNGGU ADMIN').length;
-  $('#admDot').hidden = pendingCount === 0;
-  $('#accCnt').textContent = pendingCount ? `(${pendingCount})` : '';
-}
-
-function show(v) {
-  $$('.view').forEach(e => e.hidden = e.id !== 'v-' + v);
-  ({ main: rMain, bayar: rBayar, sukses: rSukses, nota: rNota, masuk: rMasuk, keluar: rKeluar, admin: rAdmin, tutup: rTutup })[v]();
-}
-
-// ==================== BUKA & TUTUP KASIR (HITUNG SALDO) ====================
-const PECAHAN = [100000, 50000, 20000, 10000, 5000, 2000, 1000, 500];
-function renderPecahan(boxId, targetInputId, onUpdate) {
+// Kalkulator Pecahan Uang
+const DENOMS = [100000, 50000, 20000, 10000, 5000, 2000, 1000, 500];
+function renderDenomTable(boxId, targetInputId, onUpdate) {
   const box = $(boxId);
-  box.innerHTML = '<div class="sm" style="margin-bottom:6px">Masukkan jumlah lembar / keping uang:</div>' +
-    '<div class="g2">' + PECAHAN.map(u => `
-      <div class="ln" style="background:var(--bg);padding:4px 8px;border-radius:6px">
-        <span style="font-size:13px;font-weight:700">${nf(u)}</span>
-        <input type="number" min="0" inputmode="numeric" class="pec-inp" data-u="${u}" placeholder="0" style="width:62px;height:32px;border:1px solid var(--in);text-align:center;font-weight:700;background:var(--cd)">
-      </div>`).join('') + '</div>';
+  box.innerHTML = DENOMS.map(d => `
+    <div class="denom-row">
+      <span>Rp ${nf(d)}</span>
+      <input type="number" min="0" inputmode="numeric" placeholder="0" data-denom="${d}">
+      <b style="text-align:right" id="${boxId.slice(1)}_sub_${d}">Rp 0</b>
+    </div>
+  `).join('');
   box.oninput = () => {
-    let tot = 0;
-    box.querySelectorAll('.pec-inp').forEach(inp => {
-      tot += (+inp.dataset.u) * (Math.max(0, +inp.value || 0));
+    let total = 0;
+    box.querySelectorAll('input[data-denom]').forEach(inp => {
+      const d = +inp.dataset.denom;
+      const qty = Math.max(0, parseInt(inp.value, 10) || 0);
+      const sub = d * qty;
+      total += sub;
+      const subEl = $('#' + boxId.slice(1) + '_sub_' + d);
+      if (subEl) subEl.textContent = rp(sub);
     });
-    $(targetInputId).value = tot > 0 ? nf(tot) : '';
+    $(targetInputId).value = fmtDot(total);
     if (onUpdate) onUpdate();
   };
 }
 
-function checkKasLock() {
-  const locked = !S.kasOpen;
-  $('#bukaKasir').hidden = !locked;
-  if (locked) {
-    $('#awalNom').value = S.kas0 > 0 ? nf(S.kas0) : '';
-    const lastS = S.shifts[S.shifts.length - 1];
-    if (lastS) {
-      $('#lastShiftInfo').hidden = false;
-      $('#lastShiftInfo').innerHTML = `<div class="sm">Shift Terakhir Ditutup (${lastS.tutupAt})</div><div class="ln" style="margin-top:4px"><span>Saldo Akhir Fisik</span><b>${rp(lastS.fisik)}</b></div>`;
-    } else {
-      $('#lastShiftInfo').hidden = true;
-    }
+function show(v) {
+  if (!S.shiftOpen && v !== 'buka') {
+    v = 'buka';
   }
+  $$('.view').forEach(e => e.hidden = e.id !== 'v-' + v);
+  ({
+    buka: rBuka,
+    main: rMain,
+    tutup: rTutup,
+    bayar: rBayar,
+    sukses: rSukses,
+    nota: rNota,
+    masuk: rMasuk,
+    keluar: rKeluar,
+    admin: rAdmin
+  })[v]();
 }
 
-function rTutup() {
-  const omzetTunai = S.notas.filter(n => n.m === 'Tunai').reduce((a, n) => a + n.total, 0);
-  const omzetTf = S.notas.filter(n => n.m !== 'Tunai').reduce((a, n) => a + n.total, 0);
-  const totKeluar = S.keluar.reduce((a, k) => a + k.n, 0);
-  const ekspektasi = kasNow();
-  $('#tutupRingkas').innerHTML = `
-    <div class="sm" style="margin-bottom:6px">Dibuka pada: <b>${S.shiftStart || (tod() + ' ' + hm())}</b></div>
-    <div class="ln"><span>Saldo Awal Laci</span><b>${rp(S.kas0)}</b></div>
-    <div class="ln" style="margin-top:5px"><span>Penjualan Tunai</span><b style="color:var(--gt)">+${rp(omzetTunai)}</b></div>
-    <div class="ln" style="margin-top:5px"><span>Penjualan Transfer / QRIS</span><b>${rp(omzetTf)}</b></div>
-    <div class="ln" style="margin-top:5px"><span>Pengeluaran Kas</span><b style="color:var(--et)">-${rp(totKeluar)}</b></div>
-    <hr style="border:0;border-top:1px solid var(--ln);margin:8px 0">
-    <div class="ln"><span style="font-weight:700">Saldo Sistem Seharusnya</span><b style="font-size:19px;color:var(--gt)">${rp(ekspektasi)}</b></div>
-  `;
-  $('#tFisik').value = '';
-  $('#tPecahan').hidden = true;
-  updateSelisihTutup();
+// 1. RENDER BUKA KASIR
+function rBuka() {
+  syncStoreHeader();
+  $('#bukaNom').value = S.kas0 ? fmtDot(S.kas0) : '';
+  $('#bukaKasirNama').value = S.shiftInfo.kasir || '';
+  renderDenomTable('#denomBukaBox', '#bukaNom');
 }
 
-function updateSelisihTutup() {
-  const fisik = numVal($('#tFisik').value);
-  const ekspektasi = kasNow();
-  const diff = fisik - ekspektasi;
-  const el = $('#tSelisih');
-  if (!$('#tFisik').value) {
-    el.innerHTML = '<span class="sm">Masukkan total uang fisik di laci untuk menghitung selisih.</span>';
-  } else if (diff === 0) {
-    el.innerHTML = '<span style="color:var(--gt)">✓ Saldo Pas (Tidak ada selisih)</span>';
-  } else if (diff > 0) {
-    el.innerHTML = `<span style="color:var(--wt)">⚠ Lebih +${rp(diff)} dari catatan sistem</span>`;
-  } else {
-    el.innerHTML = `<span style="color:var(--et)">⚠ Kurang -${rp(Math.abs(diff))} dari catatan sistem</span>`;
-  }
-}
-$('#tFisik').oninput = updateSelisihTutup;
-
-// ==================== RENDER KASIR UTAMA ====================
-const ENTRY = n => `<div class="r en"><span>${n}</span><span><input id="bNama" class="cell" placeholder="Barang bebas (opsional)" aria-label="Nama barang bebas" autocomplete="off"></span><span><input id="bQty" class="cell c" inputmode="numeric" value="1" aria-label="Jumlah"></span><span><input id="bHarga" class="cell c nom-inp" inputmode="numeric" placeholder="Harga" aria-label="Harga barang bebas"></span><span><button class="addb" data-a="bebas" aria-label="Tambah barang bebas">+</button></span></div>`;
+// 2. RENDER KASIR UTAMA
+const ENTRY = n => `
+  <div class="r en">
+    <span>${n}</span>
+    <span><input id="bNama" class="cell" placeholder="Nama (opsional)" aria-label="Nama barang bebas" autocomplete="off"></span>
+    <span><input id="bQty" class="cell c" inputmode="numeric" value="1" aria-label="Jumlah"></span>
+    <span><input id="bHarga" class="cell c nom-fmt" inputmode="numeric" placeholder="Harga" aria-label="Harga barang bebas"></span>
+    <span><button class="addb" data-a="bebas" aria-label="Tambah barang bebas">+</button></span>
+  </div>`;
 
 function rMain() {
-  updateAdminBadge();
+  syncStoreHeader();
+  $('#shiftBadge').textContent = 'Saldo Awal ' + rp(S.kas0) + (S.shiftInfo.kasir ? ' · ' + S.shiftInfo.kasir : '');
   $('#nota').textContent = 'Nota No. ' + pad(S.seq);
-  $('#tgl').textContent = new Date().toLocaleDateString('id-ID', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' });
-
+  $('#tgl').textContent = new Date().toLocaleDateString('id-ID', { weekday: 'long', day: 'numeric', month: 'short', year: 'numeric' });
   let h = S.cart.map((c, i) =>
     `<div class="r${i === sel ? ' sel' : ''}" data-a="row" data-v="${i}">
       <span>${i + 1}</span>
@@ -958,39 +1216,52 @@ function rMain() {
     </div>` +
     (i === sel ? `<div class="ed"><button class="out" data-a="min" aria-label="Kurangi">−</button><b>${c.q}</b><button class="out" data-a="plus" aria-label="Tambah">+</button><button class="out" data-a="del">Hapus</button><button class="out" data-a="ok">Selesai</button></div>` : '')
   ).join('');
-
   for (let i = S.cart.length; i < 9; i++) {
     h += i === S.cart.length ? ENTRY(i + 1) : `<div class="r"><span>${i + 1}</span><span></span><span></span><span></span><span></span></div>`;
   }
-
   $('#rows').innerHTML = h;
   $('#cnt').textContent = 'Total, ' + cartQty() + ' item';
   $('#tot').textContent = rp(cartTotal());
   $('#payBtn').disabled = !S.cart.length;
+  $('#mainScanBtn').disabled = !S.shiftOpen;
+
+  $('#opsPanel').hidden = !opsOn;
+  $('#opsBtn').classList.toggle('on', opsOn);
 
   const tn = S.notas.filter(n => n.d === tod());
-  $('#menuBox').hidden = !menuOn;
-  $('#menuBtn').classList.toggle('on', menuOn);
   $('#lap').hidden = !lapOn;
   $('#lapBtn').classList.toggle('on', lapOn);
   $('#lap').innerHTML =
-    '<div class="ln"><b>Ringkasan Penjualan Hari Ini</b><button class="out" style="min-height:32px;padding:0 10px" data-a="lap">Tutup</button></div>' +
-    [['Jumlah Nota', tn.length], ['Item Terjual', tn.reduce((a, n) => a + n.items.reduce((s, x) => s + x.q, 0), 0)], ['Omzet Hari Ini', rp(tn.reduce((a, n) => a + n.total, 0))]]
-      .map((x, i) => `<div class="lr"><span>${i + 1}</span><span>${x[0]}</span><b>${x[1]}</b></div>`).join('') +
-    '<button class="out" style="width:100%;margin-top:8px" data-a="go" data-v="nota">Lihat Semua Nota Hari Ini</button>';
+    '<div class="ln"><b>Ringkasan hari ini</b><button class="out" style="min-height:32px;padding:0 10px;font-size:12px" data-a="lap">Tutup</button></div>' +
+    [
+      ['Nota', tn.length],
+      ['Transaksi', tn.reduce((a, n) => a + n.items.length, 0)],
+      ['Saldo penjualan', rp(tn.reduce((a, n) => a + n.total, 0))]
+    ].map((x, i) => `<div class="lr"><span>${i + 1}</span><span>${x[0]}</span><b>${x[1]}</b></div>`).join('') +
+    '<button class="out" style="width:100%;margin-top:6px" data-a="go" data-v="nota">Lihat daftar nota</button>';
 }
 
 function addP(p, q = 1, silent = false) {
-  if (!S.kasOpen) { toast('Buka kasir & hitung saldo awal terlebih dahulu!'); checkKasLock(); return; }
+  if (!S.shiftOpen) {
+    toast('Buka kasir dan hitung saldo awal terlebih dahulu');
+    show('buka');
+    return 0;
+  }
   const c = S.cart.find(x => x.id === p.id);
-  if (c) c.q += q;
-  else S.cart.push({ id: p.id, n: p.n, p: p.p, q, t: p.t, nw: p.nw });
+  let totalQty = q;
+  if (c) {
+    c.q += q;
+    totalQty = c.q;
+  } else {
+    S.cart.push({ id: p.id, n: p.n, p: p.p, q, t: p.t, nw: p.nw });
+  }
   sel = -1;
   save();
   buzz();
   if (!silent) playBeep('kasir');
-  if (p.s <= 0) toast(p.n + ': stok tercatat 0, tetap dijual');
+  if (p.s <= 0) toast(p.n + ': stok etalase 0, tetap dijual');
   rMain();
+  return totalQty;
 }
 
 function rRes() {
@@ -1001,14 +1272,13 @@ function rRes() {
     ? L.map(p => `<button class="li" data-a="pick" data-v="${p.id}">
         <div style="flex:1;min-width:0">
           <div style="font-weight:700">${esc(p.n)}${p.nw ? '<i class="bdg a">BARU</i>' : ''}</div>
-          <div class="sm">${p.s <= 0 ? '<span class="bdg r-bdg" style="margin:0">STOK HABIS</span>' : p.s <= 5 ? '<span class="bdg a" style="margin:0">MENIPIS</span> Stok ' + p.s : 'Stok tersedia: ' + p.s}</div>
+          <div class="sm">${p.s <= 0 ? '<span class="bdg a" style="margin:0">ETALASE 0</span>' : p.s <= 5 ? '<span class="bdg a" style="margin:0">MENIPIS</span> Etalase ' + p.s : 'Etalase ' + p.s}${p.sSales > 0 ? ' · Sales +' + p.sSales : ''}</div>
         </div>
-        <b>${rp(p.p)}</b>
+        <b>${nf(p.p)}</b>
       </button>`).join('')
-    : `<div class="li sm">Barang tidak ditemukan. ${/^\d{6,}$/.test(q) ? 'Tekan Enter untuk daftarkan barcode baru ini.' : ''}</div>`;
+    : `<div class="li sm">Tidak ada. ${/^\d{6,}$/.test(q) ? 'Tekan Enter untuk tambah produk dengan barcode ini.' : ''}</div>`;
   b.hidden = false;
 }
-
 $('#q').oninput = rRes;
 $('#q').onkeydown = e => {
   if (e.key !== 'Enter') return;
@@ -1016,102 +1286,139 @@ $('#q').onkeydown = e => {
   if (!q) return;
   const p = findP(q);
   if (p) addP(p);
-  else if (/^\d{6,}$/.test(q)) openProduk(q, 'kasir');
-  else { toast('Barang tidak ditemukan'); return; }
+  else if (/^\d{6,}$/.test(q)) { playBeep('new'); openProduk(q, 'kasir'); }
+  else { toast('Tidak ditemukan'); return; }
   e.target.value = '';
   rRes();
 };
 
-// ==================== RENDER BAYAR, SUKSES & NOTA ====================
+// 3. RENDER TUTUP KASIR
+function updateTutupSelisih() {
+  const sistem = kasNow();
+  const fisik = rawNum($('#tutupNom').value);
+  const diff = fisik - sistem;
+  const box = $('#tutupSelisih');
+  if (diff === 0) {
+    box.className = 'cd ok';
+    box.innerHTML = `<div class="ln"><span>Status Kas</span><b>PAS (Sesuai Sistem)</b></div>`;
+  } else if (diff > 0) {
+    box.className = 'cd';
+    box.innerHTML = `<div class="ln"><span>Selisih Lebih</span><b style="color:var(--gt)">+${rp(diff)}</b></div>`;
+  } else {
+    box.className = 'cd er';
+    box.innerHTML = `<div class="ln"><span>Selisih Kurang</span><b>-${rp(Math.abs(diff))}</b></div>`;
+  }
+}
+
+function rTutup() {
+  const omzetTunai = S.notas.filter(n => n.m === 'Tunai').reduce((a, n) => a + n.total, 0);
+  const omzetTrf = S.notas.filter(n => n.m === 'Transfer').reduce((a, n) => a + n.total, 0);
+  const totKeluar = S.keluar.reduce((a, k) => a + k.n, 0);
+  const sistem = kasNow();
+
+  $('#tutupRekap').innerHTML = `
+    <div class="lb">Ringkasan Kas Shift Ini</div>
+    <div class="ln" style="margin-top:4px"><span>Saldo Awal Laci</span><b>${rp(S.kas0)}</b></div>
+    <div class="ln" style="margin-top:4px"><span>Penjualan Tunai</span><b>+ ${rp(omzetTunai)}</b></div>
+    <div class="ln" style="margin-top:4px"><span>Penjualan Transfer</span><span class="sm">${rp(omzetTrf)}</span></div>
+    <div class="ln" style="margin-top:4px"><span>Pengeluaran Kas</span><b>- ${rp(totKeluar)}</b></div>
+    <div class="ln" style="margin-top:8px;padding-top:8px;border-top:1px solid var(--ln)">
+      <span style="font-weight:700">Seharusnya di Laci</span>
+      <b style="font-size:18px;color:var(--gt)">${rp(sistem)}</b>
+    </div>
+  `;
+  $('#tutupNom').value = fmtDot(sistem);
+  $('#tutupCat').value = '';
+  renderDenomTable('#denomTutupBox', '#tutupNom', updateTutupSelisih);
+  updateTutupSelisih();
+}
+$('#tutupNom').oninput = updateTutupSelisih;
+
+// 4. PEMBAYARAN & STRUK
 function rBayar() {
   const d = due(), r = +P.recv || 0;
-  $('#bTitle').textContent = 'Pembayaran · Nota ' + pad(S.seq);
+  $('#bTitle').textContent = 'Bayar · Nota ' + pad(S.seq);
   $('#bTot').textContent = rp(d);
   $('#bRecv').textContent = rp(r);
   $('#bKem').textContent = rp(Math.max(0, r - d));
   $('#mT').classList.toggle('on', P.m === 'Tunai');
   $('#mF').classList.toggle('on', P.m === 'Transfer');
   $('#mR').classList.toggle('on', P.rd);
-
   const q = [['Uang Pas', d], ...[1000, 50000, 100000].map(u => [nf(Math.ceil(d / u) * u), Math.ceil(d / u) * u])]
     .filter((x, i, a) => i === 0 || (x[1] > d && a.findIndex(y => y[1] === x[1]) === i));
-  $('#quick').style.gridTemplateColumns = `repeat(${q.length},1fr)`;
+  $('#quick').style.gridTemplateColumns = `repeat(${q.length}, 1fr)`;
   $('#quick').innerHTML = q.map(x => `<button class="out" style="padding:0 2px" data-a="quick" data-v="${x[1]}">${x[0]}</button>`).join('');
   $('#selesai').disabled = !(S.cart.length && r >= d);
 }
-
 function strukTxt(n) {
   return [
-    'SAHABAT KASIR - WARUNG SEMBAKO',
-    'Nota ' + n.id + ' · ' + n.d + ' ' + n.t,
+    (S.storeName || 'KASIR INDONESIA').toUpperCase(),
+    S.storeSub || '',
+    'Nota ' + n.id + ' · ' + fmtDateId(n.d) + ' ' + n.t,
     '--------------------------------',
     ...n.items.map(i => i.n + '\n  ' + i.q + ' x ' + nf(i.p) + ' = ' + nf(i.p * i.q)),
     '--------------------------------',
-    'Total     ' + rp(n.total),
-    n.rd ? '(Dibulatkan -' + nf(n.rd) + ')' : '',
+    'Total    ' + rp(n.total),
+    n.rd ? '(dibulatkan -' + nf(n.rd) + ')' : '',
     'Bayar ' + n.m + '  ' + rp(n.recv),
-    'Kembali   ' + rp(n.kemb),
-    '--------------------------------',
-    'Terima kasih telah berbelanja!'
+    'Kembali  ' + rp(n.kemb),
+    'Terima kasih'
   ].filter(x => x !== '').join('\n');
 }
-
 function rSukses() {
   const n = lastNota;
   $('#sTitle').textContent = 'Nota ' + n.id;
   $('#sTot').textContent = rp(n.total);
   $('#sRecv').textContent = rp(n.recv);
   $('#sKem').textContent = rp(n.kemb);
-  $('#wa').href = 'https://wa.me/?text=' + encodeURIComponent(strukTxt(n));
+  $('#bleStatusSukses').textContent = isBleConnected()
+    ? 'Printer siap: ' + BLE.name + ' (58mm BLE)'
+    : 'Printer BLE belum terhubung (ketuk Cetak Struk untuk sambungkan)';
   $('#sStruk').onclick = () => A.struk(n.id);
 }
-
 function rNota() {
   const tn = S.notas.filter(n => n.d === tod()).reverse();
   $('#nStat').innerHTML = `
     <div><div class="sm">Nota</div><b>${tn.length}</b></div>
-    <div><div class="sm">Item</div><b>${tn.reduce((a, n) => a + n.items.reduce((s, x) => s + x.q, 0), 0)}</b></div>
-    <div><div class="sm">Penjualan Hari Ini</div><b>${rp(tn.reduce((a, n) => a + n.total, 0))}</b></div>`;
+    <div><div class="sm">Transaksi</div><b>${tn.reduce((a, n) => a + n.items.length, 0)}</b></div>
+    <div><div class="sm">Penjualan hari ini</div><b>${rp(tn.reduce((a, n) => a + n.total, 0))}</b></div>`;
   $('#nList').innerHTML = tn.length
     ? tn.map(n => `<div class="li">
         <div style="flex:1;min-width:0">
-          <div class="sm"><b>Nota ${n.id}</b> · ${n.t} · ${n.m}</div>
+          <div class="sm"><b>${n.id}</b> · ${n.t} · ${n.m}</div>
           <div class="ell">${esc(n.items.map(i => i.n + ' (' + i.q + 'x)').join(', '))}</div>
           <b>${rp(n.total)}</b>
         </div>
         <button class="out" style="width:76px" data-a="struk" data-v="${n.id}">Struk</button>
       </div>`).join('')
-    : '<div class="li sm">Belum ada nota hari ini. Selesaikan satu transaksi untuk melihat daftar nota.</div>';
+    : '<div class="li sm">Belum ada nota hari ini. Selesaikan satu pembayaran untuk mencoba.</div>';
 }
 
-// ==================== RENDER BARANG MASUK ====================
+// 5. BARANG MASUK SALES (STOK TERPISAH DARI ETALASE LAMA)
 function rMasuk() {
-  if (!$('#mTgl').value) $('#mTgl').value = tod();
+  $('#mTgl').value = M.tgl;
   $('#mSales').innerHTML = S.sales.map((s, i) => `<option value="${i}" ${i === M.s ? 'selected' : ''}>${esc(s.n)}</option>`).join('');
   const st = S.sales[M.s].st;
   $('#mSt').textContent = st;
   $('#mSt').className = 'bdg ' + (st === 'LANGGANAN' ? 'g' : 'a');
   $('#mJenis').innerHTML = ['Tunai', 'Hutang', 'Titipan'].map(j => `<button class="chp ${M.j === j ? 'on' : ''}" data-a="jenis" data-v="${j}">${j}</button>`).join('');
   $('#mItems').innerHTML = M.items.length
-    ? '<div class="tr th"><span>Barang</span><span>Nota</span><span>Terima</span><span>Rusak</span></div>' +
+    ? '<div class="tr th"><span>Barang</span><span>Di nota</span><span>Terima</span><span>Rusak</span></div>' +
       M.items.map((it, i) => {
         const d = it.nota ? it.terima - it.nota : 0;
         return `<div class="tr">
-          <div>${esc(it.n)}${it.nw ? '<i class="bdg a">BARU</i>' : ''}${d ? `<i class="bdg a">${d < 0 ? 'KURANG ' + (-d) : 'LEBIH ' + d}</i>` : ''}</div>
-          ${['nota', 'terima', 'rusak'].map(f => `<input inputmode="numeric" aria-label="${f} ${esc(it.n)}" value="${it[f]}" data-i="${i}" data-f="${f}">`).join('')}
-        </div>`;
+          <div>${esc(it.n)}${it.nw ? '<i class="bdg a">BARU</i>' : ''}${d ? `<i class="bdg a">${d < 0 ? 'KURANG ' + -d : 'LEBIH ' + d}</i>` : ''}</div>` +
+          ['nota', 'terima', 'rusak'].map(f => `<input inputmode="numeric" aria-label="${f} ${esc(it.n)}" value="${it[f]}" data-i="${i}" data-f="${f}">`).join('') +
+        '</div>';
       }).join('')
-    : '<div class="li sm">Belum ada barang masuk. Scan barcode atau ketik di atas.</div>';
-
+    : '<div class="li sm">Belum ada barang. Scan barcode atau ketik di atas.</div>';
   const ok = st === 'LANGGANAN' && M.items.length && !M.items.some(i => i.nw);
   $('#pajang').disabled = !ok;
   $('#kirim').disabled = !M.items.length;
-  $('#mNote').textContent = !M.items.length ? '' : ok
-    ? 'Sales langganan: barang terdaftar boleh langsung dipajang & menambah stok.'
-    : 'Pajang otomatis nonaktif karena sales baru atau terdapat produk baru. Kirim ke Admin untuk verifikasi.';
-  $('#mLog').textContent = S.masuk.slice(-3).reverse().map(m => `• [${m.tgl}] ${m.sales} (${m.items.length} item) — ${m.st}`).join('\n');
+  $('#mNote').textContent = !M.items.length ? '' : ok ? 'Stok barang masuk sales akan dicatat terpisah dan tidak digabung ke stok lama.' : 'Sales baru atau produk baru perlu dikirim ke antrean Admin.';
+  $('#mLog').textContent = S.masuk.slice(-3).reverse().map(m => `${fmtDateId(m.tgl)} · ${m.sales} · ${m.items.length} barang · ${m.st}`).join('\n');
 }
-
+$('#mTgl').onchange = e => { M.tgl = e.target.value || tod(); };
 $('#mItems').onchange = e => {
   const i = e.target.dataset.i;
   if (i == null) return;
@@ -1119,172 +1426,98 @@ $('#mItems').onchange = e => {
   rMasuk();
 };
 $('#mSales').onchange = e => { M.s = +e.target.value; rMasuk(); };
-
 function addMasuk(p, silent = false) {
   let it = M.items.find(x => x.pid === p.id);
   if (!it) M.items.push(it = { pid: p.id, n: p.n, nota: 0, terima: 0, rusak: 0, nw: p.nw });
   it.terima++;
   if (!silent) playBeep('masuk');
   rMasuk();
+  return it.terima;
 }
-
-function sendMasuk(st, pj) {
+function sendMasuk(st, simpanTerpisah) {
   const it = M.items.map(x => ({ ...x }));
-  const tglMasuk = $('#mTgl').value || tod();
-  if (pj) {
+  if (simpanTerpisah) {
     it.forEach(x => {
       const p = S.prods.find(y => y.id === x.pid);
-      if (p) p.s += Math.max(0, x.terima - x.rusak);
+      if (p) p.sSales = (p.sSales || 0) + Math.max(0, x.terima - x.rusak);
     });
   }
-  S.masuk.push({ id: 'M' + Date.now(), tgl: tglMasuk, t: hm(), sales: S.sales[M.s].n, jenis: M.j, items: it, st });
+  S.masuk.push({ id: 'M' + Date.now(), tgl: M.tgl || tod(), t: hm(), sales: S.sales[M.s].n, jenis: M.j, items: it, st });
   M.items = [];
   save();
-  updateAdminBadge();
   rMasuk();
-  toast(pj ? 'Barang dipajang, stok otomatis bertambah!' : 'Data terkirim ke antrean Admin');
+  toast(simpanTerpisah ? 'Tersimpan di Stok Sales (terpisah dari stok lama)' : 'Terkirim ke Antrean Admin');
 }
 
-// ==================== RENDER PENGELUARAN KAS ====================
+// 6. PENGELUARAN KAS
 const KAT = ['Bayar sales', 'Biaya warung', 'Ambil pribadi'];
 function infoK() {
-  const nom = numVal($('#kNom').value);
-  $('#kInfo').textContent = 'Saldo kas laci saat ini ' + rp(kasNow()) + ' → Sisa setelah keluar: ' + rp(kasNow() - nom);
+  const nom = rawNum($('#kNom').value);
+  $('#kInfo').textContent = 'Kas laci sekarang ' + rp(kasNow()) + ', setelah ini ' + rp(kasNow() - nom);
 }
 function rKeluar() {
-  if (!$('#kTgl').value) $('#kTgl').value = tod();
+  $('#kTgl').value = kTglVal;
   $('#kKat').innerHTML = KAT.map(k => `<button class="chp ${k === KT ? 'on' : ''}" data-a="kat" data-v="${k}">${k}</button>`).join('');
-  $('#kToL').textContent = KT === 'Bayar sales' ? 'Dibayarkan ke Sales' : 'Keperluan / Tujuan';
+  $('#kToL').textContent = KT === 'Bayar sales' ? 'Dibayarkan ke' : 'Untuk';
   $('#kTo').innerHTML = KT === 'Bayar sales'
     ? S.sales.map(s => `<option>${esc(s.n)}</option>`).join('')
-    : ['Listrik & Air', 'Kantong Plastik', 'Gaji Karyawan', 'Lain-lain'].map(s => `<option>${s}</option>`).join('');
+    : ['Listrik', 'Plastik', 'Gaji', 'Lain-lain'].map(s => `<option>${s}</option>`).join('');
   infoK();
 }
+$('#kTgl').onchange = e => { kTglVal = e.target.value || tod(); };
 $('#kNom').oninput = infoK;
 
-// ==================== RENDER PANEL ADMIN ====================
-function rAdmin() {
-  updateAdminBadge();
-  ['prod', 'acc', 'kas'].forEach(t => {
-    $('#tab-' + t).classList.toggle('on', admTab === t);
-    $('#adm-' + t).hidden = admTab !== t;
-  });
-
-  if (admTab === 'prod') {
-    const q = ($('#admSearch').value || '').trim().toLowerCase();
-    const list = S.prods.filter(p => p.n.toLowerCase().includes(q) || (p.b || '').includes(q));
-    $('#admProdList').innerHTML = list.length
-      ? list.map(p => `<div class="li">
-          <div style="flex:1;min-width:0">
-            <div style="font-weight:700">${esc(p.n)}${p.nw ? '<i class="bdg a">BARU</i>' : ''}</div>
-            <div class="sm">Barcode: ${p.b || '-'} · ${p.s <= 0 ? '<span class="bdg r-bdg" style="margin:0">STOK 0</span>' : 'Stok: <b>' + p.s + '</b>'}</div>
-          </div>
-          <div style="text-align:right">
-            <div style="font-weight:800;color:var(--gt)">${rp(p.p)}</div>
-            <button class="out" style="min-height:30px;padding:0 10px;font-size:12px;margin-top:4px" data-a="admEditProd" data-v="${p.id}">Edit</button>
-          </div>
-        </div>`).join('')
-      : '<div class="li sm">Tidak ada produk yang cocok.</div>';
-  }
-
-  if (admTab === 'acc') {
-    const pending = S.masuk.filter(m => m.st === 'MENUNGGU ADMIN').reverse();
-    $('#admAccList').innerHTML = pending.length
-      ? pending.map(m => `<div class="cd" style="margin-top:8px">
-          <div class="ln"><b>${esc(m.sales)}</b><span class="bdg a">${m.jenis}</span></div>
-          <div class="sm" style="margin-top:2px">${m.tgl} · ${m.t}</div>
-          <div style="margin:8px 0;padding:6px 8px;background:var(--bg);border-radius:6px;font-size:13px">
-            ${m.items.map(i => `<div>• ${esc(i.n)}: <b>+${Math.max(0, i.terima - i.rusak)}</b> (Terima ${i.terima}${i.rusak ? ', Rusak ' + i.rusak : ''})</div>`).join('')}
-          </div>
-          <div class="g2">
-            <button class="out" style="border-color:var(--et);color:var(--et)" data-a="admRej" data-v="${m.id}">Tolak</button>
-            <button class="pri" style="height:40px;font-size:14px" data-a="admApp" data-v="${m.id}">Setujui & Tambah Stok</button>
-          </div>
-        </div>`).join('')
-      : '<div class="cd sm" style="margin-top:8px;text-align:center">Tidak ada antrean barang masuk yang menunggu persetujuan.</div>';
-  }
-
-  if (admTab === 'kas') {
-    const omzetTunai = S.notas.filter(n => n.m === 'Tunai').reduce((a, n) => a + n.total, 0);
-    const omzetTf = S.notas.filter(n => n.m !== 'Tunai').reduce((a, n) => a + n.total, 0);
-    const totKeluar = S.keluar.reduce((a, k) => a + k.n, 0);
-    $('#admKasBox').innerHTML = `
-      <div class="ln"><span>Modal Awal Laci</span><b>${rp(S.kas0)}</b></div>
-      <div class="ln" style="margin-top:6px"><span>Penjualan Tunai</span><b style="color:var(--gt)">+${rp(omzetTunai)}</b></div>
-      <div class="ln" style="margin-top:6px"><span>Penjualan Transfer / QRIS</span><b>${rp(omzetTf)}</b></div>
-      <div class="ln" style="margin-top:6px"><span>Total Pengeluaran Kas</span><b style="color:var(--et)">-${rp(totKeluar)}</b></div>
-      <hr style="border:0;border-top:1px solid var(--ln);margin:8px 0">
-      <div class="ln"><span style="font-weight:700">Sisa Uang Tunai di Laci</span><b style="font-size:18px;color:var(--gt)">${rp(kasNow())}</b></div>
-    `;
-    const kl = S.keluar.slice().reverse();
-    $('#admKeluarList').innerHTML = kl.length
-      ? kl.map(k => `<div class="li">
-          <div style="flex:1;min-width:0">
-            <div style="font-weight:700">${esc(k.to)} <span class="bdg a">${esc(k.k)}</span></div>
-            <div class="sm">${k.d} ${k.t}${k.cat ? ' · ' + esc(k.cat) : ''}</div>
-          </div>
-          <b style="color:var(--et)">-${rp(k.n)}</b>
-        </div>`).join('')
-      : '<div class="li sm">Belum ada catatan pengeluaran kas.</div>';
-
-    const sh = S.shifts.slice().reverse();
-    $('#admShiftList').innerHTML = sh.length
-      ? sh.map(s => `<div class="li">
-          <div style="flex:1;min-width:0">
-            <div style="font-weight:700">Tutup Kasir · ${s.tutupAt}</div>
-            <div class="sm">Awal: ${rp(s.awal)} · Sistem: ${rp(s.sistem)} · Fisik: ${rp(s.fisik)}</div>
-            <div class="sm" style="color:${s.selisih === 0 ? 'var(--gt)' : 'var(--et)'}">Selisih: ${s.selisih === 0 ? 'Pas' : (s.selisih > 0 ? '+' : '-') + rp(Math.abs(s.selisih))}</div>
-          </div>
-        </div>`).join('')
-      : '<div class="li sm">Belum ada riwayat tutup kasir.</div>';
-  }
+// 7. SCAN BARCODE & TAMPILAN TOTAL QTY SEJAJAR GARIS PEMISAH
+function renderScanLast(nama, totalQty, ctx) {
+  const ico = ctx === 'kasir' ? ICO_CHECK_SCAN : ICO_BOX;
+  const sub = ctx === 'kasir' ? 'Scan Kasir' : 'Barang Masuk Sales';
+  $('#sLast').innerHTML = `
+    <div class="scan-res-card">
+      <div class="scan-res-left">
+        <div class="scan-icon-box" aria-hidden="true">${ico}</div>
+        <div style="min-width:0">
+          <div style="font-weight:800;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(nama)}</div>
+          <div class="sm">${sub}</div>
+        </div>
+      </div>
+      <div class="scan-divider" aria-hidden="true"></div>
+      <div class="scan-qty-box">
+        <span class="sm" style="font-size:11px">Total Qty</span>
+        <b style="font-size:22px;color:var(--gt);line-height:1.1">${totalQty}</b>
+      </div>
+    </div>`;
 }
-$('#admSearch').oninput = rAdmin;
 
-// ==================== DIALOG PRODUK & SCANNER ====================
 function openProduk(code, ctx, prod = null) {
   dlgCtx = ctx;
   dlgOpen = true;
   editProdId = prod ? prod.id : null;
-  $('#dlgTitle').textContent = prod ? 'Edit Data Produk' : 'Tambah Produk Baru';
-  $('#dlgSub').textContent = prod ? 'Perbarui harga, barcode, atau jumlah stok.' : 'Barcode belum terdaftar. Lengkapi data barang.';
-  $('#dCode').value = prod ? (prod.b || '') : (code || '');
+  $('#dlgTitle').textContent = prod ? 'Edit Produk' : 'Tambah produk baru';
+  $('#dlgSub').textContent = prod ? 'Ubah data barang atau stok etalase.' : (ctx === 'admin' ? 'Tambahkan barang langsung ke daftar.' : 'Barcode belum terdaftar. Produk baru menunggu Admin.');
+  $('#dCode').value = prod ? prod.b : (code || '');
   $('#dNama').value = prod ? prod.n : '';
-  $('#dHarga').value = prod ? nf(prod.p) : '';
+  $('#dHarga').value = prod ? fmtDot(prod.p) : '';
   $('#dStok').value = prod ? prod.s : 0;
+  $('#dStokWrap').hidden = !prod && ctx !== 'admin';
   $('#dlg').hidden = false;
   setTimeout(() => $('#dNama').focus(), 50);
-}
-
-function renderScanLast(p, ctx) {
-  const totalQty = ctx === 'kasir'
-    ? (S.cart.find(x => x.id === p.id)?.q || 1)
-    : (M.items.find(x => x.pid === p.id)?.terima || 1);
-  const ico = ctx === 'kasir' ? CART_ICO : BOX_ICO;
-  $('#sLast').innerHTML = `
-    <div style="flex:1;min-width:0;font-weight:700;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(p.n)}</div>
-    <div style="display:flex;align-items:center;gap:10px;flex-shrink:0;color:var(--gt)">
-      ${ico}
-      <span style="width:1.5px;height:22px;background:var(--ln);display:inline-block"></span>
-      <span style="font-size:13px;font-weight:600;color:var(--sb)">Total Qty</span>
-      <b style="font-size:20px;font-weight:800">${totalQty}</b>
-    </div>`;
 }
 
 function onCode(c, ctx) {
   const p = S.prods.find(x => x.b === c);
   if (p) {
     if (ctx === 'kasir') {
-      addP(p, 1, true);
+      const totQty = addP(p, 1, true);
       playBeep('kasir');
+      renderScanLast(p.n, totQty, 'kasir');
     } else {
-      addMasuk(p, true);
+      const totQty = addMasuk(p, true);
       playBeep('masuk');
+      renderScanLast(p.n, totQty, 'masuk');
     }
-    renderScanLast(p, ctx);
   } else {
     playBeep('new');
-    $('#sLast').innerHTML = `<span style="color:var(--wt)">Barcode <b>${esc(c)}</b> belum terdaftar</span>`;
+    $('#sLast').innerHTML = `<div class="sm">Barcode <b>${esc(c)}</b> belum terdaftar</div>`;
     openProduk(c, ctx);
   }
 }
@@ -1298,18 +1531,17 @@ function gotCode(c) {
 }
 
 async function openScan(ctx) {
-  if (!S.kasOpen) {
-    playBeep('new');
-    toast('Kasir terkunci! Hitung saldo awal terlebih dahulu.');
-    checkKasLock();
+  if (ctx === 'kasir' && !S.shiftOpen) {
+    toast('Buka kasir dan hitung saldo awal terlebih dahulu');
+    show('buka');
     return;
   }
   scanCtx = ctx;
   $('#scan').hidden = false;
-  $('#sLast').innerHTML = '<span class="sm">Belum ada barang dipindai</span>';
-  $('#sMsg').textContent = 'Menyiapkan kamera...';
+  $('#sLast').innerHTML = '<div class="sm">Belum ada barang dipindai</div>';
+  $('#sMsg').textContent = 'Membuka kamera...';
   if (typeof Html5Qrcode === 'undefined') {
-    $('#sMsg').textContent = 'Pustaka kamera offline. Gunakan input barcode manual di bawah.';
+    $('#sMsg').textContent = 'Pemindai kamera belum termuat. Ketik barcode atau pakai scanner Bluetooth.';
     return;
   }
   try {
@@ -1321,45 +1553,283 @@ async function openScan(ctx) {
     });
     await H5.start(
       { facingMode: 'environment' },
-      { fps: 12, aspectRatio: 1, qrbox: (w, h) => ({ width: Math.floor(w * 0.9), height: Math.floor(Math.min(h * 0.45, 170)) }) },
+      { fps: 12, aspectRatio: 1, qrbox: (w, h) => ({ width: Math.floor(w * 0.92), height: Math.floor(Math.min(h * 0.5, 180)) }) },
       gotCode,
       () => {}
     );
-    $('#sMsg').textContent = 'Arahkan garis barcode kemasan ke dalam kotak. Kamera tetap aktif untuk scan beruntun.';
+    $('#sMsg').textContent = 'Arahkan barcode batang ke kotak. Jika barang sama dipindai ulang, Total Qty otomatis bertambah.';
   } catch (e) {
-    $('#sMsg').textContent = 'Kamera tidak tersedia (' + ((e && e.message) || e) + '). Silakan ketik barcode manual di bawah.';
+    $('#sMsg').textContent = 'Kamera tidak bisa dibuka (' + ((e && e.message) || e) + '). Ketik nomor barcode di bawah.';
   }
 }
 
 async function closeScan() {
   $('#scan').hidden = true;
-  if (H5) { try { await H5.stop(); H5.clear(); } catch (e) {} H5 = null; }
+  if (H5) {
+    try { await H5.stop(); H5.clear(); } catch (e) {}
+    H5 = null;
+  }
   scanCtx === 'kasir' ? rMain() : rMasuk();
 }
 
-// ==================== EVENT HANDLERS (ACTION MAP) ====================
+// 8. PANEL ADMIN (TERMASUK PENGATURAN NAMA TOKO & UJI PRINTER BLE 58MM)
+function rAdmin() {
+  $('#tProd').classList.toggle('on', admTab === 'prod');
+  $('#tMasuk').classList.toggle('on', admTab === 'masuk');
+  $('#tKas').classList.toggle('on', admTab === 'kas');
+  const body = $('#admBody');
+
+  if (admTab === 'prod') {
+    body.innerHTML = `<div class="box">${S.prods.map(p => `
+      <div class="prod-card">
+        <div style="flex:1;min-width:0">
+          <div style="font-weight:700">${esc(p.n)}${p.nw ? '<i class="bdg a">BARU</i>' : ''}</div>
+          <div class="sm">Barcode: ${esc(p.b || '-')} · ${rp(p.p)}</div>
+          <div style="margin-top:4px;display:flex;gap:4px;flex-wrap:wrap">
+            <span class="bdg ${p.s <= 0 ? 'r-bdg' : p.s <= 5 ? 'a' : 'g'}" style="margin:0">Etalase: ${p.s}</span>
+            <span class="bdg a" style="margin:0">Stok Sales (Terpisah): ${p.sSales || 0}</span>
+          </div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:4px">
+          <button class="out" style="min-height:34px;padding:0 10px;font-size:13px" data-a="admEditProd" data-v="${p.id}">Edit</button>
+          ${(p.sSales || 0) > 0 ? `<button class="out" style="min-height:32px;padding:0 8px;font-size:11px" data-a="admPindahEtalase" data-v="${p.id}">Pindah ke Etalase</button>` : ''}
+        </div>
+      </div>`).join('')}</div>`;
+  } else if (admTab === 'masuk') {
+    const list = [...S.masuk].reverse();
+    body.innerHTML = list.length ? `<div class="box">${list.map(m => {
+      const pending = m.st === 'MENUNGGU ADMIN';
+      return `<div class="prod-card" style="flex-direction:column;align-items:stretch">
+        <div class="ln">
+          <b>${esc(m.sales)} · ${m.jenis}</b>
+          <span class="bdg ${pending ? 'a' : 'g'}">${m.st}</span>
+        </div>
+        <div class="sm">${fmtDateId(m.tgl)} ${m.t} · ${m.items.map(i => `${i.n} (+${Math.max(0, i.terima - i.rusak)})`).join(', ')}</div>
+        ${pending ? `<div class="g2" style="margin-top:8px">
+          <button class="out dng" style="min-height:36px" data-a="admTolakMasuk" data-v="${m.id}">Tolak</button>
+          <button class="pri" style="height:36px;font-size:14px" data-a="admSetujuMasuk" data-v="${m.id}">Setujui (Stok Sales Terpisah)</button>
+        </div>` : ''}
+      </div>`;
+    }).join('')}</div>` : '<div class="pad"><div class="cd sm">Belum ada riwayat barang masuk dari sales.</div></div>';
+  } else {
+    const omzetTunai = S.notas.filter(n => n.m === 'Tunai').reduce((a, n) => a + n.total, 0);
+    const omzetTrf = S.notas.filter(n => n.m === 'Transfer').reduce((a, n) => a + n.total, 0);
+    const totKeluar = S.keluar.reduce((a, k) => a + k.n, 0);
+    const bleOk = isBleConnected();
+    body.innerHTML = `
+      <div class="pad">
+        <div class="cd" style="border-color:var(--gr)">
+          <div class="lb" style="color:var(--gt)">Pengaturan Nama Toko & Struk</div>
+          <label class="lb" for="admStoreName" style="margin-top:6px">Nama Toko / Warung</label>
+          <input id="admStoreName" class="inp" value="${esc(S.storeName)}" placeholder="mis: Warung Berkah Jaya">
+          <label class="lb" for="admStoreSub" style="margin-top:8px">Keterangan / Alamat di Struk</label>
+          <input id="admStoreSub" class="inp" value="${esc(S.storeSub)}" placeholder="mis: Jl. Merdeka No. 10">
+          <button class="pri" style="margin-top:8px;height:40px;font-size:14px" data-a="admSaveStore">Simpan Nama Toko</button>
+        </div>
+      </div>
+      <div class="pad">
+        <div class="cd">
+          <div class="ln">
+            <div>
+              <div class="lb" style="margin:0">Printer Thermal 58mm BLE</div>
+              <div class="sm" style="margin-top:2px">${bleOk ? 'Terhubung: <b>' + esc(BLE.name) + '</b>' : 'Status: Belum terhubung'}</div>
+            </div>
+            <span class="bdg ${bleOk ? 'g' : 'a'}">${bleOk ? 'AKTIF' : 'OFF'}</span>
+          </div>
+          <div class="g2" style="margin-top:8px">
+            <button class="out" style="min-height:38px" data-a="bleConnect">${bleOk ? 'Ganti Printer' : 'Hubungkan BLE'}</button>
+            <button class="out" style="min-height:38px" data-a="bleTest">Tes Cetak 58mm</button>
+          </div>
+        </div>
+      </div>
+      <div class="pad">
+        <div class="cd">
+          <div class="lb">Rekap Kas Aktif</div>
+          <div class="ln" style="margin-top:6px"><span>Modal Awal Laci</span><b>${rp(S.kas0)}</b></div>
+          <div class="ln" style="margin-top:6px"><span>Omzet Tunai</span><b style="color:var(--gt)">+ ${rp(omzetTunai)}</b></div>
+          <div class="ln" style="margin-top:6px"><span>Omzet Transfer</span><b>${rp(omzetTrf)}</b></div>
+          <div class="ln" style="margin-top:6px"><span>Total Pengeluaran</span><b style="color:var(--et)">- ${rp(totKeluar)}</b></div>
+          <div class="ln" style="margin-top:10px;padding-top:8px;border-top:1px solid var(--ln)">
+            <b>Sisa Kas Tunai Laci</b><b style="font-size:20px;color:var(--gt)">${rp(kasNow())}</b>
+          </div>
+        </div>
+      </div>
+      <div class="pad">
+        <div class="cd">
+          <div class="lb">Catat Pengeluaran Besar (Admin &gt; Rp 500.000)</div>
+          <div class="fl" style="margin-top:6px">
+            <input id="admKTo" class="inp" style="flex:1;min-width:120px" placeholder="Keterangan / Penerima">
+            <input id="admKNom" class="inp nom-fmt" style="width:130px" inputmode="numeric" placeholder="Nominal">
+            <button class="pri" style="width:86px;height:44px;font-size:14px" data-a="admKeluar">Simpan</button>
+          </div>
+        </div>
+      </div>
+      <div class="pad"><div class="lb">Riwayat Tutup Kasir (${S.shifts.length})</div></div>
+      <div class="box">${S.shifts.length ? [...S.shifts].reverse().map(sh => `
+        <div class="prod-card" style="flex-direction:column;align-items:stretch">
+          <div class="ln"><b>${fmtDateId(sh.tgl)} · Tutup ${sh.tutupJam}</b><span class="bdg ${sh.selisih === 0 ? 'g' : 'a'}">${sh.selisih === 0 ? 'PAS' : (sh.selisih > 0 ? '+' : '') + rp(sh.selisih)}</span></div>
+          <div class="sm">Kasir: ${esc(sh.kasir || '-')} · Awal: ${rp(sh.awal)} · Fisik Akhir: ${rp(sh.fisik)}</div>
+        </div>`).join('') : '<div class="li sm">Belum ada riwayat tutup kasir.</div>'}</div>
+      <div class="pad"><div class="lb">Riwayat Pengeluaran (${S.keluar.length})</div></div>
+      <div class="box">${S.keluar.length ? [...S.keluar].reverse().map(k => `
+        <div class="prod-card">
+          <div><div style="font-weight:700">${esc(k.k)} · ${esc(k.to)}</div><div class="sm">${fmtDateId(k.d)} ${k.t}${k.cat ? ' · ' + esc(k.cat) : ''}</div></div>
+          <b>- ${rp(k.n)}</b>
+        </div>`).join('') : '<div class="li sm">Belum ada pengeluaran kas.</div>'}</div>`;
+  }
+}
+
+// 9. AKSI GLOBAL
 const A = {
-  go: v => { lapOn = false; menuOn = false; show(v); },
+  go: v => { lapOn = false; opsOn = false; show(v); },
+  ops: () => { opsOn = !opsOn; if (opsOn) lapOn = false; rMain(); },
+  lap: () => { lapOn = !lapOn; if (lapOn) opsOn = false; rMain(); },
   theme: () => {
-    const cur = document.documentElement.getAttribute('data-theme');
-    applyTheme(cur === 'dark' ? 'light' : 'dark');
+    const dark = document.documentElement.getAttribute('data-theme') === 'dark' ||
+      (!document.documentElement.hasAttribute('data-theme') && window.matchMedia('(prefers-color-scheme:dark)').matches);
+    const next = dark ? 'light' : 'dark';
+    localStorage.setItem(TK, next);
+    applyTheme(next);
   },
-  menu: () => { menuOn = !menuOn; if (menuOn) lapOn = false; rMain(); },
-  lap: () => { lapOn = !lapOn; if (lapOn) menuOn = false; rMain(); },
+
+  // Cetak Struk & BLE
+  printLast: () => cetakStruk(lastNota),
+  printModal: () => {
+    const n = S.notas.find(x => x.id === modalNotaId) || lastNota;
+    cetakStruk(n);
+  },
+  bleConnect: () => connectBlePrinter(),
+  bleTest: () => {
+    const sample = {
+      id: 'TEST',
+      d: tod(),
+      t: hm(),
+      items: [{ n: 'Tes Cetak Thermal 58mm', p: 10000, q: 1 }],
+      total: 10000,
+      recv: 10000,
+      kemb: 0,
+      m: 'Tunai',
+      rd: 0
+    };
+    cetakStruk(sample);
+  },
+
+  // Buka & Tutup Kasir
+  bukaQuick: v => { $('#bukaNom').value = fmtDot(v); },
+  togDenomBuka: () => { const b = $('#denomBukaBox'); b.hidden = !b.hidden; },
+  simpanBuka: () => {
+    const nom = rawNum($('#bukaNom').value);
+    if (!$('#bukaNom').value.trim()) {
+      toast('Isi nominal saldo awal laci kasir');
+      $('#bukaNom').focus();
+      return;
+    }
+    S.kas0 = nom;
+    S.shiftOpen = true;
+    S.shiftInfo = { kasir: $('#bukaKasirNama').value.trim(), bukaJam: hm(), bukaTgl: tod() };
+    save();
+    playBeep('kasir');
+    toast('Kasir dibuka · Saldo awal ' + rp(nom));
+    show('main');
+  },
+  togDenomTutup: () => { const b = $('#denomTutupBox'); b.hidden = !b.hidden; },
+  simpanTutup: () => {
+    const fisik = rawNum($('#tutupNom').value);
+    const sistem = kasNow();
+    const selisih = fisik - sistem;
+    S.shifts.push({
+      tgl: tod(),
+      bukaJam: S.shiftInfo.bukaJam || '-',
+      tutupJam: hm(),
+      kasir: S.shiftInfo.kasir || '',
+      awal: S.kas0,
+      sistem,
+      fisik,
+      selisih,
+      cat: $('#tutupCat').value.trim()
+    });
+    S.shiftOpen = false;
+    S.kas0 = fisik;
+    S.cart = [];
+    opsOn = false;
+    lapOn = false;
+    save();
+    playBeep('masuk');
+    toast('Kasir berhasil ditutup. Saldo fisik tersimpan.');
+    show('buka');
+  },
+
+  // Admin
+  admin: () => { opsOn = false; admTab = 'prod'; show('admin'); },
+  admTab: v => { admTab = v; rAdmin(); },
+  admSaveStore: () => {
+    const nm = $('#admStoreName').value.trim();
+    const sb = $('#admStoreSub').value.trim();
+    if (!nm) { toast('Nama toko tidak boleh kosong'); return; }
+    S.storeName = nm;
+    S.storeSub = sb;
+    save();
+    syncStoreHeader();
+    toast('Nama toko disimpan: ' + nm);
+  },
+  admAddProd: () => openProduk('', 'admin', null),
+  admEditProd: v => openProduk('', 'admin', S.prods.find(p => p.id === +v)),
+  admPindahEtalase: v => {
+    const p = S.prods.find(x => x.id === +v);
+    if (!p || !(p.sSales > 0)) return;
+    p.s += p.sSales;
+    p.sSales = 0;
+    save();
+    rAdmin();
+    toast('Stok sales ' + p.n + ' dipindahkan ke stok etalase');
+  },
+  admSetujuMasuk: v => {
+    const m = S.masuk.find(x => x.id === v);
+    if (!m) return;
+    m.items.forEach(x => {
+      const p = S.prods.find(y => y.id === x.pid);
+      if (p) {
+        p.sSales = (p.sSales || 0) + Math.max(0, x.terima - x.rusak);
+        p.nw = 0;
+      }
+    });
+    m.st = 'DISETUJUI (STOK SALES TERPISAH)';
+    save();
+    rAdmin();
+    toast('Disetujui & dicatat pada stok sales terpisah');
+  },
+  admTolakMasuk: v => {
+    const m = S.masuk.find(x => x.id === v);
+    if (!m) return;
+    m.st = 'DITOLAK';
+    save();
+    rAdmin();
+    toast('Kiriman barang masuk ditolak');
+  },
+  admKeluar: () => {
+    const to = $('#admKTo').value.trim();
+    const n = rawNum($('#admKNom').value);
+    if (!to || !(n > 0)) { toast('Isi keterangan dan nominal'); return; }
+    S.keluar.push({ k: 'Admin', to, n, cat: 'Via Panel Admin', d: tod(), t: hm() });
+    save();
+    rAdmin();
+    toast('Pengeluaran Admin ' + rp(n) + ' tersimpan');
+  },
+
+  // Kasir & Tabel
   row: v => { sel = sel === +v ? -1 : +v; rMain(); },
   min: () => { const c = S.cart[sel]; if (--c.q < 1) { S.cart.splice(sel, 1); sel = -1; } save(); rMain(); },
-  plus: () => { S.cart[sel].q++; save(); playBeep('kasir'); rMain(); },
+  plus: () => { S.cart[sel].q++; playBeep('kasir'); save(); rMain(); },
   del: () => { S.cart.splice(sel, 1); sel = -1; save(); rMain(); },
   ok: () => { sel = -1; rMain(); },
   bebas: () => {
-    if (!S.kasOpen) { toast('Hitung saldo awal terlebih dahulu!'); checkKasLock(); return; }
-    const p = numVal($('#bHarga').value), q = Math.max(1, +$('#bQty').value || 1), n = $('#bNama').value.trim() || 'Barang bebas';
-    if (!(p > 0)) { toast('Isi harga barang bebas terlebih dahulu'); $('#bHarga').focus(); return; }
+    if (!S.shiftOpen) { toast('Buka kasir terlebih dahulu'); show('buka'); return; }
+    const p = rawNum($('#bHarga').value), q = Math.max(1, +$('#bQty').value || 1), n = $('#bNama').value.trim() || 'Barang bebas';
+    if (!(p > 0)) { toast('Isi harga barang bebas'); $('#bHarga').focus(); return; }
     S.cart.push({ id: 'b' + Date.now(), n, p, q, b: 1 });
     sel = -1;
-    save();
-    buzz();
     playBeep('kasir');
+    save();
     rMain();
   },
   pick: v => { addP(S.prods.find(p => p.id === +v)); $('#q').value = ''; rRes(); },
@@ -1367,6 +1837,8 @@ const A = {
   scanM: () => openScan('masuk'),
   closeScan,
   sOk: () => { const c = $('#sCode').value.trim(); if (c) { $('#sCode').value = ''; onCode(c, scanCtx); } },
+
+  // Pembayaran
   bayar: () => { P = { recv: '', m: 'Tunai', rd: false }; show('bayar'); },
   metode: v => { P.m = v; P.recv = v === 'Transfer' ? String(due()) : ''; rBayar(); },
   round: () => { P.rd = !P.rd; rBayar(); },
@@ -1375,17 +1847,7 @@ const A = {
   selesai: () => {
     const d = due(), r = +P.recv || 0;
     if (r < d) return;
-    const n = {
-      id: pad(S.seq),
-      d: tod(),
-      t: hm(),
-      items: S.cart.map(c => ({ n: c.n, p: c.p, q: c.q })),
-      total: d,
-      recv: r,
-      kemb: r - d,
-      m: P.m,
-      rd: cartTotal() - d
-    };
+    const n = { id: pad(S.seq), d: tod(), t: hm(), items: S.cart.map(c => ({ n: c.n, p: c.p, q: c.q })), total: d, recv: r, kemb: r - d, m: P.m, rd: cartTotal() - d };
     S.cart.forEach(c => { const p = S.prods.find(x => x.id === c.id); if (p) p.s -= c.q; });
     S.notas.push(n);
     S.seq++;
@@ -1395,177 +1857,80 @@ const A = {
     lastNota = n;
     show('sukses');
   },
-  struk: v => { const n = S.notas.find(x => x.id === v); $('#sTxt').textContent = strukTxt(n); $('#struk').hidden = false; },
-  strukX: () => $('#struk').hidden = true,
+  struk: v => {
+    modalNotaId = v;
+    const n = S.notas.find(x => x.id === v);
+    $('#sTxt').textContent = strukTxt(n);
+    $('#struk').hidden = false;
+  },
+  strukX: () => { $('#struk').hidden = true; },
   reset: (v, b) => {
-    if (!rs) {
-      rs = 1;
-      b.textContent = 'Ketuk sekali lagi untuk reset semua data';
-      setTimeout(() => { rs = 0; b.textContent = 'Reset Semua Data Uji'; }, 3000);
-    } else {
-      rs = 0;
-      S = seed();
-      save();
-      toast('Data berhasil dikembalikan ke awal');
-      show('main');
-      checkKasLock();
-    }
+    if (!rs) { rs = 1; b.textContent = 'Ketuk lagi untuk reset semua data'; setTimeout(() => { rs = 0; b.textContent = 'Reset data uji'; }, 3000); }
+    else { rs = 0; S = seed(); save(); show('buka'); }
   },
-  bHitungTog: () => {
-    const p = $('#bPecahan');
-    p.hidden = !p.hidden;
-    if (!p.hidden && !p.innerHTML) renderPecahan('#bPecahan', '#awalNom');
-  },
-  awalQuick: v => { $('#awalNom').value = nf(+v); },
-  bukaSimpan: () => {
-    const raw = $('#awalNom').value.trim();
-    if (raw === '') { toast('Masukkan nominal saldo awal kasir (isi 0 jika laci kosong)'); $('#awalNom').focus(); return; }
-    const awal = numVal(raw);
-    S.kas0 = awal;
-    S.kasOpen = true;
-    S.shiftStart = tod() + ' ' + hm();
-    save();
-    playBeep('masuk');
-    checkKasLock();
-    rMain();
-    toast('Kasir dibuka dengan saldo awal ' + rp(awal));
-  },
-  tHitungTog: () => {
-    const p = $('#tPecahan');
-    p.hidden = !p.hidden;
-    if (!p.hidden && !p.innerHTML) renderPecahan('#tPecahan', '#tFisik', updateSelisihTutup);
-  },
-  tSimpan: () => {
-    const raw = $('#tFisik').value.trim();
-    if (raw === '') { toast('Hitung & masukkan total uang fisik di laci terlebih dahulu'); $('#tFisik').focus(); return; }
-    const fisik = numVal(raw);
-    const sistem = kasNow();
-    const selisih = fisik - sistem;
-    const omzetTunai = S.notas.filter(n => n.m === 'Tunai').reduce((a, n) => a + n.total, 0);
-    S.shifts.push({
-      id: 'SH' + Date.now(),
-      bukaAt: S.shiftStart || '-',
-      tutupAt: tod() + ' ' + hm(),
-      awal: S.kas0,
-      tunai: omzetTunai,
-      sistem,
-      fisik,
-      selisih,
-      cat: $('#tCat').value.trim()
-    });
-    // Reset sesi laci untuk shift berikutnya & kunci kembali kasir
-    S.kas0 = fisik;
-    S.notas = [];
-    S.keluar = [];
-    S.cart = [];
-    S.kasOpen = false;
-    $('#tCat').value = '';
-    save();
-    playBeep('new');
-    toast('Kasir ditutup. Saldo akhir fisik: ' + rp(fisik));
-    show('main');
-    checkKasLock();
-  },
+
+  // Barang Masuk Sales
   jenis: v => { M.j = v; rMasuk(); },
   stTog: () => { const s = S.sales[M.s]; s.st = s.st === 'BARU' ? 'LANGGANAN' : 'BARU'; save(); rMasuk(); },
-  salesAdd: () => {
-    const n = $('#mNew').value.trim();
-    if (!n) return;
-    S.sales.push({ n, st: 'BARU' });
-    M.s = S.sales.length - 1;
-    $('#mNew').value = '';
-    save();
-    rMasuk();
-    toast('Sales baru ditambahkan');
-  },
+  salesAdd: () => { const n = $('#mNew').value.trim(); if (!n) return; S.sales.push({ n, st: 'BARU' }); M.s = S.sales.length - 1; $('#mNew').value = ''; save(); rMasuk(); },
   mAdd: () => {
     const q = $('#mCode').value.trim();
     if (!q) return;
     const p = findP(q);
     if (p) { addMasuk(p); $('#mCode').value = ''; }
-    else if (/^\d{6,}$/.test(q)) { openProduk(q, 'masuk'); $('#mCode').value = ''; }
-    else toast('Barang tidak ditemukan. Ketik barcode untuk produk baru.');
+    else if (/^\d{6,}$/.test(q)) { playBeep('new'); openProduk(q, 'masuk'); $('#mCode').value = ''; }
+    else toast('Tidak ditemukan. Ketik nomor barcode untuk tambah produk.');
   },
-  pajang: () => sendMasuk('DIPAJANG LANGSUNG', true),
+  pajang: () => sendMasuk('STOK SALES TERPISAH', true),
   kirim: () => sendMasuk('MENUNGGU ADMIN', false),
+
+  // Pengeluaran
   kat: v => { KT = v; rKeluar(); },
   kSimpan: () => {
-    const n = numVal($('#kNom').value);
-    const tglKeluar = $('#kTgl').value || tod();
-    if (!(n > 0)) { toast('Isi nominal pengeluaran'); return; }
-    if (n > 500000) { toast('Melebihi batas kasir Rp 500.000. Gunakan Panel Admin.'); return; }
-    S.keluar.push({ k: KT, to: $('#kTo').value, n, cat: $('#kCat').value, d: tglKeluar, t: hm() });
+    const n = rawNum($('#kNom').value);
+    if (!(n > 0)) { toast('Isi nominal'); return; }
+    if (n > 500000) { toast('Di atas batas kasir Rp 500.000, lewat Admin'); return; }
+    S.keluar.push({ k: KT, to: $('#kTo').value, n, cat: $('#kCat').value, d: kTglVal || tod(), t: hm() });
     $('#kNom').value = '';
     $('#kCat').value = '';
     save();
     toast('Pengeluaran ' + rp(n) + ' tersimpan');
     show('main');
   },
-  admTab: v => { admTab = v; rAdmin(); },
-  admNewProd: () => openProduk('', 'admin', null),
-  admEditProd: v => { const p = S.prods.find(x => x.id === +v); if (p) openProduk('', 'admin', p); },
-  admApp: v => {
-    const m = S.masuk.find(x => x.id === v);
-    if (!m) return;
-    m.items.forEach(x => {
-      const p = S.prods.find(y => y.id === x.pid);
-      if (p) { p.s += Math.max(0, x.terima - x.rusak); delete p.nw; }
-    });
-    m.st = 'DISETUJUI ADMIN';
-    save();
-    rAdmin();
-    toast('Stok barang masuk berhasil ditambahkan');
-  },
-  admRej: v => {
-    const m = S.masuk.find(x => x.id === v);
-    if (!m) return;
-    m.st = 'DITOLAK ADMIN';
-    save();
-    rAdmin();
-    toast('Kiriman barang masuk ditolak');
-  },
-  admKSave: () => {
-    const to = $('#admKTo').value.trim(), n = numVal($('#admKNom').value);
-    if (!to || !(n > 0)) { toast('Isi keperluan dan nominal'); return; }
-    S.keluar.push({ k: 'Admin', to, n, cat: 'Via Panel Admin', d: tod(), t: hm() });
-    $('#admKTo').value = '';
-    $('#admKNom').value = '';
-    save();
-    rAdmin();
-    toast('Pengeluaran Admin tersimpan');
-  },
-  dCancel: () => { dlgOpen = false; $('#dlg').hidden = true; },
+
+  // Dialog Produk
+  dCancel: () => { dlgOpen = false; editProdId = null; $('#dlg').hidden = true; },
   dSave: () => {
-    const n = $('#dNama').value.trim(), p = numVal($('#dHarga').value), b = $('#dCode').value.trim(), s = Math.max(0, +$('#dStok').value || 0);
-    if (!n || !(p > 0)) { toast('Isi nama barang dan harga jual yang valid'); return; }
+    const n = $('#dNama').value.trim(), p = rawNum($('#dHarga').value), b = $('#dCode').value.trim(), st = Math.max(0, +$('#dStok').value || 0);
+    if (!n || !(p > 0)) { toast('Isi nama dan harga jual'); return; }
     if (editProdId) {
       const pr = S.prods.find(x => x.id === editProdId);
-      if (pr) { pr.n = n; pr.p = p; pr.b = b; pr.s = s; delete pr.nw; }
+      if (pr) { pr.n = n; pr.b = b; pr.p = p; pr.s = st; pr.nw = 0; }
       save();
       dlgOpen = false;
+      editProdId = null;
       $('#dlg').hidden = true;
       rAdmin();
-      toast('Data produk diperbarui');
-    } else {
-      const pr = { id: ++S.id, n, b, p, s, nw: dlgCtx === 'admin' ? 0 : 1 };
-      S.prods.push(pr);
-      save();
-      dlgOpen = false;
-      $('#dlg').hidden = true;
-      playBeep('new');
-      if (dlgCtx === 'admin') {
-        rAdmin();
-        toast('Produk baru ditambahkan: ' + n);
-      } else if (dlgCtx === 'masuk') {
-        addMasuk(pr, true);
-        if (!$('#scan').hidden) renderScanLast(pr, 'masuk');
-        toast('Produk baru disimpan: ' + n);
-      } else {
-        addP(pr, 1, true);
-        if (!$('#scan').hidden) renderScanLast(pr, 'kasir');
-        toast('Produk baru disimpan & masuk keranjang: ' + n);
-      }
+      toast('Produk diperbarui: ' + n);
+      return;
     }
+    const isAdm = dlgCtx === 'admin';
+    const pr = { id: ++S.id, n, b, p, s: isAdm ? st : 0, sSales: 0, nw: isAdm ? 0 : 1 };
+    S.prods.push(pr);
+    save();
+    dlgOpen = false;
+    $('#dlg').hidden = true;
+    playBeep('new');
+    if (dlgCtx === 'masuk') {
+      const totQty = addMasuk(pr, true);
+      if (!$('#scan').hidden) renderScanLast(pr.n, totQty, 'masuk');
+    } else if (dlgCtx === 'kasir') {
+      const totQty = addP(pr, 1, true);
+      if (!$('#scan').hidden) renderScanLast(pr.n, totQty, 'kasir');
+    } else if (isAdm) {
+      rAdmin();
+    }
+    toast('Produk baru disimpan: ' + n);
   }
 };
 
@@ -1573,23 +1938,13 @@ document.addEventListener('click', e => {
   const b = e.target.closest('[data-a]');
   if (b && A[b.dataset.a]) A[b.dataset.a](b.dataset.v, b);
 });
-
-document.addEventListener('input', e => {
-  if (e.target.classList.contains('nom-inp')) {
-    fmtInput(e.target);
-    if (e.target.id === 'kNom') infoK();
-    if (e.target.id === 'tFisik') updateSelisihTutup();
-  }
-});
-
 document.addEventListener('keydown', e => {
   if (e.key !== 'Enter') return;
   if (e.target.id === 'bNama') $('#bHarga').focus();
   else if (e.target.id === 'bHarga') A.bebas();
 });
 
-show('main');
-checkKasLock();
+show(S.shiftOpen ? 'main' : 'buka');
 </script>
 </body>
 </html>
