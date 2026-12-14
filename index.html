@@ -387,8 +387,9 @@
   .ov { position: absolute; inset: 0; z-index: 5; background: var(--bg); overflow: auto; display: flex; flex-direction: column; }
   .dim { background: rgba(0, 0, 0, 0.55); justify-content: flex-end; z-index: 7; }
   .sheet { background: var(--cd); border-top: 2px solid var(--gr); border-radius: var(--rd) var(--rd) 0 0; padding: 14px; max-height: 90%; overflow: auto; }
-  #reader { width: 100%; min-height: 300px; border-radius: var(--rd); overflow: hidden; background: #17211A; color: #fff; }
+  #reader { width: 100%; min-height: 260px; border-radius: var(--rd); overflow: hidden; background: #17211A; color: #fff; }
   .toast { position: absolute; left: 8px; right: 8px; bottom: 88px; z-index: 9; background: #1A1A1A; color: #fff; border-radius: var(--rd); padding: 12px; font-size: 14px; text-align: center; }
+
   /* Panel Kamera Scan Langsung di Halaman Kasir (Nota Tetap Terlihat) */
   .inline-scan {
     margin: 6px 6px 0;
@@ -403,7 +404,7 @@
     align-items: center;
     justify-content: space-between;
     gap: 8px;
-    padding: 5px 8px;
+    padding: 6px 8px;
     background: var(--tn);
     border-bottom: 1px solid var(--ln);
     font-size: 12px;
@@ -412,7 +413,8 @@
   }
   #inlineReader {
     width: 100%;
-    height: 155px;
+    min-height: 155px;
+    max-height: 185px;
     background: #17211A;
     color: #fff;
     overflow: hidden;
@@ -420,8 +422,16 @@
   }
   #inlineReader video {
     width: 100% !important;
-    height: 155px !important;
+    height: 165px !important;
     object-fit: cover !important;
+  }
+  .inline-scan-tools {
+    padding: 6px 8px;
+    background: var(--bg);
+    border-top: 1px solid var(--ln);
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
   }
   .r.flash-new {
     animation: flashRow 0.85s ease;
@@ -678,6 +688,19 @@
       <button class="out" style="min-height:28px;padding:0 10px;font-size:12px;flex-shrink:0" data-a="closeScan">Tutup</button>
     </div>
     <div id="inlineReader"></div>
+    <div class="inline-scan-tools">
+      <div class="fl" style="flex-wrap:nowrap;gap:4px">
+        <input id="inlineSCode" class="inp" style="height:36px;font-size:14px;flex:1;min-width:0" placeholder="Ketik / tempel kode barcode..." autocomplete="off">
+        <button class="out" style="min-height:36px;padding:0 12px;font-size:13px;background:var(--gr);color:#fff;border-color:var(--gr)" data-a="inlineSOk">Scan OK</button>
+      </div>
+      <div class="fl" style="gap:4px;align-items:center">
+        <span class="sm" style="font-size:11px;font-weight:700">Tes Cepat:</span>
+        <button class="chp" style="height:28px;padding:0 8px;font-size:11px" data-a="simScan" data-v="8990000000011">Beras 5kg</button>
+        <button class="chp" style="height:28px;padding:0 8px;font-size:11px" data-a="simScan" data-v="8990000000028">Minyak 1L</button>
+        <button class="chp" style="height:28px;padding:0 8px;font-size:11px" data-a="simScan" data-v="8990000000042">Mie Instan</button>
+        <button class="chp" style="height:28px;padding:0 8px;font-size:11px;border-color:var(--gr);color:var(--gt)" data-a="simScan" data-v="8990000000999">+ Baru</button>
+      </div>
+    </div>
   </div>
 
   <!-- Menu Tersembunyi: Menu Operasional Kasir -->
@@ -879,7 +902,7 @@
   <div class="pad last" style="margin-top:auto"><button class="pri" data-a="kSimpan">SIMPAN PENGELUARAN</button></div>
 </section>
 
-<!-- OVERLAY: SCAN BARCODE -->
+<!-- OVERLAY: SCAN BARCODE (BARANG MASUK) -->
 <div class="ov" id="scan" hidden>
   <div class="hd"><button class="bk" data-a="closeScan" aria-label="Tutup scan"></button><div>Scan Barcode</div></div>
   <div class="pad"><div id="reader"></div><div class="sm" id="sMsg" style="margin-top:6px"></div></div>
@@ -888,7 +911,7 @@
     <input id="sCode" class="inp" aria-label="Ketik nomor barcode" placeholder="Atau ketik nomor barcode">
     <button class="out" data-a="sOk" style="width:72px">OK</button>
   </div>
-  <div class="pad last" style="margin-top:auto"><button class="pri" id="sDone" data-a="closeScan">Masuk Nota</button></div>
+  <div class="pad last" style="margin-top:auto"><button class="pri" id="sDone" data-a="closeScan">Selesai Scan</button></div>
 </div>
 
 <!-- DIALOG: TAMBAH / EDIT PRODUK -->
@@ -940,9 +963,7 @@
     <!-- Toast Notifikasi (Putih / Hijau / Merah) -->
     <div id="toast-box" class="fixed top-14 left-1/2 -translate-x-1/2 z-50 w-[90%] max-w-[400px] pointer-events-none flex flex-col gap-1.5"></div>
 
-    <!-- ========================================================= -->
-    <!-- TOP HEADER MOBILE ADMIN MASTER                            -->
-    <!-- ========================================================= -->
+    <!-- TOP HEADER MOBILE ADMIN MASTER -->
     <header class="sticky top-0 z-30 bg-app-white border-b border-app-grayBorder px-3.5 py-2.5 flex items-center justify-between gap-2">
         <div class="flex items-center gap-2.5 min-w-0">
             <button type="button" onclick="kembaliKeKasir()" class="w-9 h-9 rounded-lg bg-app-green text-app-white flex items-center justify-center shrink-0 active:scale-95" title="Kembali ke Kasir">
@@ -963,16 +984,11 @@
         </button>
     </header>
 
-    <!-- ========================================================= -->
-    <!-- KONTEN UTAMA (4 HALAMAN MOBILE)                           -->
-    <!-- ========================================================= -->
+    <!-- KONTEN UTAMA (4 HALAMAN MOBILE) -->
     <main class="flex-1 pb-24">
 
-        <!-- ===================================================== -->
-        <!-- 1. TAB PRODUK (GRID 2x2 RINGKAS + EDIT LANGSUNG)      -->
-        <!-- ===================================================== -->
+        <!-- 1. TAB PRODUK -->
         <section id="view-produk" class="space-y-3 pt-3 px-3">
-            <!-- Baris Pencarian + Scan Barcode -->
             <div class="flex items-center gap-2">
                 <div class="relative flex-1 min-w-0">
                     <i data-lucide="search" class="w-4 h-4 text-app-grayText absolute left-3 top-1/2 -translate-y-1/2"></i>
@@ -984,7 +1000,6 @@
                 </button>
             </div>
 
-            <!-- Tombol Aksi Cepat (+ Stok & + Produk Baru) -->
             <div class="grid grid-cols-2 gap-2">
                 <button type="button" onclick="openModalStokCepat()" class="py-2.5 px-3 rounded-xl bg-app-white border border-app-green text-app-green font-extrabold text-[14px] flex items-center justify-center gap-1.5 active:scale-95">
                     <i data-lucide="package-plus" class="w-4 h-4"></i>
@@ -996,7 +1011,6 @@
                 </button>
             </div>
 
-            <!-- Filter Kategori Produk -->
             <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
                 <button onclick="setFilterProduk('ALL')" data-fprod="ALL" class="fprod-btn px-3 py-1.5 rounded-lg bg-app-grayDark text-app-white font-bold text-[14px] shrink-0">Semua</button>
                 <button onclick="setFilterProduk('SENDIRI')" data-fprod="SENDIRI" class="fprod-btn px-3 py-1.5 rounded-lg bg-app-white border border-app-grayBorder text-app-grayDark font-bold text-[14px] shrink-0">Beli Sendiri</button>
@@ -1004,17 +1018,11 @@
                 <button onclick="setFilterProduk('TIPIS')" data-fprod="TIPIS" class="fprod-btn px-3 py-1.5 rounded-lg bg-app-white border border-app-grayBorder text-app-red font-bold text-[14px] shrink-0">Stok &le; 5</button>
             </div>
 
-            <!-- Grid Kartu Produk 2x2 -->
-            <div id="grid-produk" class="grid grid-cols-2 gap-2.5">
-                <!-- Diisi otomatis dari produkList -->
-            </div>
+            <div id="grid-produk" class="grid grid-cols-2 gap-2.5"></div>
         </section>
 
-        <!-- ===================================================== -->
-        <!-- 2. TAB TRANSAKSI (GRAFIK BALOK + GABUNG PER HARI)     -->
-        <!-- ===================================================== -->
+        <!-- 2. TAB TRANSAKSI -->
         <section id="view-transaksi" class="hidden space-y-3 pt-3 px-3">
-            <!-- Judul Laporan Transaksi -->
             <div class="flex items-center gap-2 px-0.5">
                 <div class="w-8 h-8 rounded-lg bg-app-greenSoft text-app-green flex items-center justify-center shrink-0">
                     <i data-lucide="file-bar-chart-2" class="w-4 h-4"></i>
@@ -1022,7 +1030,6 @@
                 <h2 class="text-[16px] font-extrabold text-app-grayDark">Laporan Transaksi</h2>
             </div>
 
-            <!-- Filter Periode Transaksi -->
             <div class="grid grid-cols-4 gap-1.5 bg-app-white p-1.5 rounded-xl border border-app-grayBorder">
                 <button onclick="setPeriodeTrx('HARI')" data-ptrx="HARI" class="ptrx-btn py-1.5 rounded-lg bg-app-green text-app-white font-bold text-[14px] flex flex-col items-center justify-center gap-0.5">
                     <i data-lucide="calendar" class="w-4 h-4"></i>
@@ -1042,7 +1049,6 @@
                 </button>
             </div>
 
-            <!-- Input Custom Tanggal Transaksi -->
             <div id="trx-custom-box" class="hidden bg-app-white p-3 rounded-xl border border-app-grayBorder grid grid-cols-2 gap-2">
                 <div>
                     <label class="block text-[14px] font-bold text-app-grayText mb-1">Dari Tanggal</label>
@@ -1054,7 +1060,6 @@
                 </div>
             </div>
 
-            <!-- Ringkasan Omzet & Laba -->
             <div class="grid grid-cols-2 gap-2.5">
                 <div class="bg-app-white p-3 rounded-xl border border-app-grayBorder">
                     <span class="text-[14px] font-bold text-app-grayText block">Total Omzet</span>
@@ -1066,7 +1071,6 @@
                 </div>
             </div>
 
-            <!-- Grafik Balok Transaksi -->
             <div class="bg-app-white p-3 rounded-xl border border-app-grayBorder space-y-2">
                 <div class="flex items-center justify-between">
                     <span class="text-[14px] font-extrabold text-app-grayDark">GRAFIK OMZET & LABA</span>
@@ -1075,22 +1079,14 @@
                         <span class="flex items-center gap-1 text-app-green"><span class="w-2.5 h-2.5 rounded-sm bg-app-green inline-block"></span>Laba</span>
                     </div>
                 </div>
-                <div id="chart-transaksi" class="h-36 flex items-end gap-2 pt-3 border-t border-app-grayBorder overflow-x-auto no-scrollbar">
-                    <!-- Grafik balok otomatis -->
-                </div>
+                <div id="chart-transaksi" class="h-36 flex items-end gap-2 pt-3 border-t border-app-grayBorder overflow-x-auto no-scrollbar"></div>
             </div>
 
-            <!-- Daftar Transaksi Digabung Per Tanggal -->
-            <div id="list-transaksi" class="space-y-3">
-                <!-- Diisi otomatis -->
-            </div>
+            <div id="list-transaksi" class="space-y-3"></div>
         </section>
 
-        <!-- ===================================================== -->
-        <!-- 3. TAB KAS (PEMASUKAN & PENGELUARAN + GRAFIK BALOK)   -->
-        <!-- ===================================================== -->
+        <!-- 3. TAB KAS -->
         <section id="view-pengeluaran" class="hidden space-y-3 pt-3 px-3">
-            <!-- Judul Laporan Kas -->
             <div class="flex items-center gap-2 px-0.5">
                 <div class="w-8 h-8 rounded-lg bg-app-greenSoft text-app-green flex items-center justify-center shrink-0">
                     <i data-lucide="file-spreadsheet" class="w-4 h-4"></i>
@@ -1098,7 +1094,6 @@
                 <h2 class="text-[16px] font-extrabold text-app-grayDark">Laporan Kas</h2>
             </div>
 
-            <!-- Filter Periode Kas -->
             <div class="grid grid-cols-4 gap-1.5 bg-app-white p-1.5 rounded-xl border border-app-grayBorder">
                 <button onclick="setPeriodeOut('HARI')" data-pout="HARI" class="pout-btn py-1.5 rounded-lg bg-app-green text-app-white font-bold text-[14px] flex flex-col items-center justify-center gap-0.5">
                     <i data-lucide="calendar" class="w-4 h-4"></i>
@@ -1118,7 +1113,6 @@
                 </button>
             </div>
 
-            <!-- Input Custom Tanggal Kas -->
             <div id="out-custom-box" class="hidden bg-app-white p-3 rounded-xl border border-app-grayBorder grid grid-cols-2 gap-2">
                 <div>
                     <label class="block text-[14px] font-bold text-app-grayText mb-1">Dari Tanggal</label>
@@ -1130,7 +1124,6 @@
                 </div>
             </div>
 
-            <!-- Ringkasan Pemasukan & Pengeluaran -->
             <div class="bg-app-white rounded-xl border border-app-grayBorder overflow-hidden">
                 <div class="grid grid-cols-2 divide-x divide-app-grayBorder">
                     <div class="p-3">
@@ -1148,7 +1141,6 @@
                 </div>
             </div>
 
-            <!-- Tombol Cepat + Pemasukan & + Pengeluaran -->
             <div class="grid grid-cols-2 gap-2">
                 <button type="button" onclick="openModalKas('MASUK')" class="py-2.5 px-3 rounded-xl bg-app-green text-app-white font-extrabold text-[14px] flex items-center justify-center gap-1.5 active:scale-95">
                     <i data-lucide="arrow-down-left" class="w-4 h-4"></i>
@@ -1160,7 +1152,6 @@
                 </button>
             </div>
 
-            <!-- Grafik Balok Kas -->
             <div class="bg-app-white p-3 rounded-xl border border-app-grayBorder space-y-2">
                 <div class="flex items-center justify-between">
                     <span class="text-[14px] font-extrabold text-app-grayDark">GRAFIK KAS MASUK & KELUAR</span>
@@ -1169,30 +1160,20 @@
                         <span class="flex items-center gap-1 text-app-red"><span class="w-2.5 h-2.5 rounded-sm bg-app-red inline-block"></span>Keluar</span>
                     </div>
                 </div>
-                <div id="chart-kas" class="h-36 flex items-end gap-2 pt-3 border-t border-app-grayBorder overflow-x-auto no-scrollbar">
-                    <!-- Grafik balok otomatis -->
-                </div>
+                <div id="chart-kas" class="h-36 flex items-end gap-2 pt-3 border-t border-app-grayBorder overflow-x-auto no-scrollbar"></div>
             </div>
 
-            <!-- Filter Tipe Kas -->
             <div class="flex items-center gap-1.5">
                 <button onclick="setFilterKasTipe('ALL')" data-fkas="ALL" class="fkas-btn px-3 py-1.5 rounded-lg bg-app-grayDark text-app-white font-bold text-[14px]">Semua</button>
                 <button onclick="setFilterKasTipe('MASUK')" data-fkas="MASUK" class="fkas-btn px-3 py-1.5 rounded-lg bg-app-white border border-app-grayBorder text-app-green font-bold text-[14px]">Pemasukan</button>
                 <button onclick="setFilterKasTipe('KELUAR')" data-fkas="KELUAR" class="fkas-btn px-3 py-1.5 rounded-lg bg-app-white border border-app-grayBorder text-app-red font-bold text-[14px]">Pengeluaran</button>
             </div>
 
-            <!-- Daftar Catatan Kas (Satu Baris Tanggal) -->
-            <div id="list-pengeluaran" class="space-y-3">
-                <!-- Diisi otomatis -->
-            </div>
+            <div id="list-pengeluaran" class="space-y-3"></div>
         </section>
 
-        <!-- ===================================================== -->
-        <!-- 4. TAB AKUN (DOMPET KAS, PROFIL TOKO & PRINTER 58MM)  -->
-        <!-- ===================================================== -->
+        <!-- 4. TAB AKUN -->
         <section id="view-akun" class="hidden space-y-3 pt-3 px-3">
-
-            <!-- BAGIAN 1: SALDO DOMPET / REKENING & TITIPAN -->
             <div class="bg-app-white rounded-xl border border-app-grayBorder overflow-hidden">
                 <div class="px-3.5 py-2.5 bg-app-grayBg border-b border-app-grayBorder flex items-center justify-between gap-2">
                     <span class="text-[14px] font-extrabold text-app-grayDark">1. DOMPET & REKENING</span>
@@ -1201,10 +1182,7 @@
                         <span>Tambah</span>
                     </button>
                 </div>
-                <div id="list-dompet-akun" class="divide-y divide-app-grayBorder text-[14px]">
-                    <!-- Diisi otomatis dari dompetList -->
-                </div>
-                <!-- Ringkasan Wajib Setor Titip -->
+                <div id="list-dompet-akun" class="divide-y divide-app-grayBorder text-[14px]"></div>
                 <div class="p-3 bg-app-redSoft/40 border-t border-app-grayBorder space-y-2 text-[14px]">
                     <div>
                         <p class="font-bold text-app-red text-[15px]">Wajib Setor Barang Titip</p>
@@ -1217,7 +1195,6 @@
                 </div>
             </div>
 
-            <!-- BAGIAN 2: IDENTITAS TOKO (NAMA & ALAMAT) -->
             <div class="bg-app-white rounded-xl border border-app-grayBorder overflow-hidden">
                 <div class="px-3.5 py-2.5 bg-app-grayBg border-b border-app-grayBorder flex items-center justify-between gap-2">
                     <span class="text-[14px] font-extrabold text-app-grayDark">2. PROFIL & ALAMAT TOKO</span>
@@ -1245,7 +1222,6 @@
                 </div>
             </div>
 
-            <!-- BAGIAN 3: PENGATURAN PRINT THERMAL BLUETOOTH 58MM -->
             <div class="bg-app-white rounded-xl border border-app-grayBorder overflow-hidden">
                 <div class="px-3.5 py-2.5 bg-app-grayBg border-b border-app-grayBorder flex items-center justify-between gap-2">
                     <span class="text-[14px] font-extrabold text-app-grayDark">3. PRINTER THERMAL 58MM</span>
@@ -1288,7 +1264,6 @@
                 </div>
             </div>
 
-            <!-- BAGIAN 4: KONTROL AKUN ADMIN & KASIR -->
             <div class="bg-app-white rounded-xl border border-app-grayBorder overflow-hidden">
                 <div class="px-3.5 py-2.5 bg-app-grayBg border-b border-app-grayBorder">
                     <span class="text-[14px] font-extrabold text-app-grayDark">4. AKSES ADMIN & KASIR</span>
@@ -1327,7 +1302,6 @@
                 </div>
             </div>
 
-            <!-- BAGIAN 5: EXPORT EXCEL & RESET DATA -->
             <div class="bg-app-white rounded-xl border border-app-grayBorder overflow-hidden">
                 <div class="px-3.5 py-2.5 bg-app-grayBg border-b border-app-grayBorder">
                     <span class="text-[14px] font-extrabold text-app-grayDark">5. DATA & BACKUP EXCEL</span>
@@ -1347,9 +1321,7 @@
 
     </main>
 
-    <!-- ========================================================= -->
-    <!-- BOTTOM NAVIGATION BAR ANDROID (4 MENU UTAMA)              -->
-    <!-- ========================================================= -->
+    <!-- BOTTOM NAVIGATION BAR ANDROID -->
     <nav class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[440px] bg-app-white border-t border-app-grayBorder z-40 grid grid-cols-4 py-1.5 px-1">
         <button onclick="switchTab('produk')" data-nav="produk" class="nav-item flex flex-col items-center justify-center py-1.5 rounded-xl text-app-green bg-app-greenSoft font-bold">
             <i data-lucide="table-2" class="w-5 h-5 mb-0.5"></i>
@@ -1371,9 +1343,7 @@
 
 </div>
 
-<!-- ============================================================= -->
-<!-- MODAL 1: TAMBAH STOK CEPAT                                    -->
-<!-- ============================================================= -->
+<!-- MODAL 1: TAMBAH STOK CEPAT -->
 <div id="modal-stok-cepat" class="fixed inset-0 bg-app-grayDark/60 z-50 hidden items-end sm:items-center justify-center">
     <div class="bg-app-white w-full max-w-[440px] rounded-t-2xl sm:rounded-2xl p-4 space-y-3 border-t border-app-grayBorder">
         <div class="flex items-center justify-between border-b border-app-grayBorder pb-2">
@@ -1384,9 +1354,7 @@
             <div>
                 <label class="block font-bold text-app-grayDark mb-1">Pilih Barang</label>
                 <div class="flex items-center gap-2">
-                    <select id="sc-produk-select" onchange="updateInfoStokCepat()" class="flex-1 min-w-0 border border-app-grayBorder rounded-xl px-2.5 py-2.5 font-semibold bg-app-white text-[14px]">
-                        <!-- Diisi otomatis -->
-                    </select>
+                    <select id="sc-produk-select" onchange="updateInfoStokCepat()" class="flex-1 min-w-0 border border-app-grayBorder rounded-xl px-2.5 py-2.5 font-semibold bg-app-white text-[14px]"></select>
                     <button type="button" onclick="openBarcodeScanner('STOK_CEPAT')" class="px-3 py-2.5 rounded-xl bg-app-grayDark text-app-white font-bold text-[14px] flex items-center gap-1.5 shrink-0 active:scale-95" title="Scan Barcode Barang">
                         <i data-lucide="scan-barcode" class="w-4 h-4 text-app-greenSoft"></i>
                         <span>Scan</span>
@@ -1415,9 +1383,7 @@
     </div>
 </div>
 
-<!-- ============================================================= -->
-<!-- MODAL 2: TAMBAH PRODUK BARU                                   -->
-<!-- ============================================================= -->
+<!-- MODAL 2: TAMBAH PRODUK BARU -->
 <div id="modal-produk-baru" class="fixed inset-0 bg-app-grayDark/60 z-50 hidden items-end sm:items-center justify-center">
     <div class="bg-app-white w-full max-w-[440px] rounded-t-2xl sm:rounded-2xl p-4 space-y-3 max-h-[90vh] overflow-y-auto">
         <div class="flex items-center justify-between border-b border-app-grayBorder pb-2">
@@ -1472,9 +1438,7 @@
     </div>
 </div>
 
-<!-- ============================================================= -->
-<!-- MODAL 3: CATAT PEMASUKAN / PENGELUARAN BARU                   -->
-<!-- ============================================================= -->
+<!-- MODAL 3: CATAT PEMASUKAN / PENGELUARAN BARU -->
 <div id="modal-pengeluaran" class="fixed inset-0 bg-app-grayDark/60 z-50 hidden items-end sm:items-center justify-center">
     <div class="bg-app-white w-full max-w-[440px] rounded-t-2xl sm:rounded-2xl p-4 space-y-3 border-t border-app-grayBorder">
         <div class="flex items-center justify-between border-b border-app-grayBorder pb-2">
@@ -1501,15 +1465,11 @@
             <div class="grid grid-cols-2 gap-2">
                 <div>
                     <label class="block font-bold text-app-grayDark mb-1">Kategori</label>
-                    <select id="out-kat" class="w-full border border-app-grayBorder rounded-xl px-2.5 py-2.5 font-bold bg-app-white text-[14px]">
-                        <!-- Diisi otomatis sesuai Pemasukan / Pengeluaran -->
-                    </select>
+                    <select id="out-kat" class="w-full border border-app-grayBorder rounded-xl px-2.5 py-2.5 font-bold bg-app-white text-[14px]"></select>
                 </div>
                 <div>
                     <label class="block font-bold text-app-grayDark mb-1">Akun Kas</label>
-                    <select id="out-akun" class="w-full border border-app-grayBorder rounded-xl px-2.5 py-2.5 font-bold bg-app-white text-[14px]">
-                        <!-- Diisi otomatis dari dompetList -->
-                    </select>
+                    <select id="out-akun" class="w-full border border-app-grayBorder rounded-xl px-2.5 py-2.5 font-bold bg-app-white text-[14px]"></select>
                 </div>
             </div>
             <div>
@@ -1523,9 +1483,7 @@
     </div>
 </div>
 
-<!-- ============================================================= -->
-<!-- MODAL EDIT TRANSAKSI (DARI IKON PENSIL DI TAB TRANSAKSI)      -->
-<!-- ============================================================= -->
+<!-- MODAL EDIT TRANSAKSI -->
 <div id="modal-edit-transaksi" class="fixed inset-0 bg-app-grayDark/60 z-50 hidden items-end sm:items-center justify-center">
     <div class="bg-app-white w-full max-w-[440px] rounded-t-2xl sm:rounded-2xl p-4 space-y-3 border-t border-app-grayBorder">
         <div class="flex items-center justify-between border-b border-app-grayBorder pb-2">
@@ -1583,9 +1541,7 @@
     </div>
 </div>
 
-<!-- ============================================================= -->
-<!-- MODAL EDIT KAS (DARI IKON PENSIL DI TAB KAS)                  -->
-<!-- ============================================================= -->
+<!-- MODAL EDIT KAS -->
 <div id="modal-edit-kas" class="fixed inset-0 bg-app-grayDark/60 z-50 hidden items-end sm:items-center justify-center">
     <div class="bg-app-white w-full max-w-[440px] rounded-t-2xl sm:rounded-2xl p-4 space-y-3 border-t border-app-grayBorder">
         <div class="flex items-center justify-between border-b border-app-grayBorder pb-2">
@@ -1614,13 +1570,11 @@
             <div class="grid grid-cols-2 gap-2">
                 <div>
                     <label class="block font-bold text-app-grayDark mb-1">Kategori</label>
-                    <select id="ek-kat" class="w-full border border-app-grayBorder rounded-xl px-2.5 py-2.5 font-bold bg-app-white text-[14px]">
-                    </select>
+                    <select id="ek-kat" class="w-full border border-app-grayBorder rounded-xl px-2.5 py-2.5 font-bold bg-app-white text-[14px]"></select>
                 </div>
                 <div>
                     <label class="block font-bold text-app-grayDark mb-1">Akun Kas</label>
-                    <select id="ek-akun" class="w-full border border-app-grayBorder rounded-xl px-2.5 py-2.5 font-bold bg-app-white text-[14px]">
-                    </select>
+                    <select id="ek-akun" class="w-full border border-app-grayBorder rounded-xl px-2.5 py-2.5 font-bold bg-app-white text-[14px]"></select>
                 </div>
             </div>
             <div>
@@ -1639,9 +1593,7 @@
     </div>
 </div>
 
-<!-- ============================================================= -->
-<!-- MODAL 6: TAMBAH DOMPET / REKENING BARU                        -->
-<!-- ============================================================= -->
+<!-- MODAL 6: TAMBAH DOMPET / REKENING BARU -->
 <div id="modal-tambah-dompet" class="fixed inset-0 bg-app-grayDark/60 z-50 hidden items-end sm:items-center justify-center">
     <div class="bg-app-white w-full max-w-[440px] rounded-t-2xl sm:rounded-2xl p-4 space-y-3 border-t border-app-grayBorder">
         <div class="flex items-center justify-between border-b border-app-grayBorder pb-2">
@@ -1668,9 +1620,7 @@
     </div>
 </div>
 
-<!-- ============================================================= -->
-<!-- MODAL 7: UBAH NAMA & ALAMAT TOKO                              -->
-<!-- ============================================================= -->
+<!-- MODAL 7: UBAH NAMA & ALAMAT TOKO -->
 <div id="modal-profil-toko" class="fixed inset-0 bg-app-grayDark/60 z-50 hidden items-end sm:items-center justify-center">
     <div class="bg-app-white w-full max-w-[440px] rounded-t-2xl sm:rounded-2xl p-4 space-y-3 border-t border-app-grayBorder">
         <div class="flex items-center justify-between border-b border-app-grayBorder pb-2">
@@ -1697,20 +1647,15 @@
     </div>
 </div>
 
-<!-- ============================================================= -->
-<!-- MODAL 8: PRATINJAU & TES PRINT STRUK THERMAL 58MM             -->
-<!-- ============================================================= -->
+<!-- MODAL 8: PRATINJAU & TES PRINT STRUK THERMAL 58MM -->
 <div id="modal-struk-58mm" class="fixed inset-0 bg-app-grayDark/75 z-50 hidden items-end sm:items-center justify-center">
     <div class="bg-app-white w-full max-w-[440px] rounded-t-2xl sm:rounded-2xl p-4 space-y-3 border-t border-app-grayBorder">
         <div class="flex items-center justify-between border-b border-app-grayBorder pb-2">
             <h3 class="text-[18px] font-extrabold text-app-grayDark">Pratinjau Struk 58mm</h3>
             <button onclick="closeModal('modal-struk-58mm')" class="text-app-grayText p-1"><i data-lucide="x" class="w-5 h-5"></i></button>
         </div>
-        <!-- Kertas Struk Thermal 58mm Simulasi -->
         <div class="bg-app-grayBg p-3 rounded-xl flex justify-center">
-            <div id="struk-58mm-paper" class="w-[260px] bg-app-white border border-app-grayBorder p-3 font-mono text-[14px] text-app-grayDark space-y-1.5 shadow-sm">
-                <!-- Diisi otomatis dari profilToko -->
-            </div>
+            <div id="struk-58mm-paper" class="w-[260px] bg-app-white border border-app-grayBorder p-3 font-mono text-[14px] text-app-grayDark space-y-1.5 shadow-sm"></div>
         </div>
         <button type="button" onclick="kirimCetakBluetooth()" class="w-full py-3 rounded-xl bg-app-green text-app-white font-extrabold text-[16px] flex items-center justify-center gap-2 active:scale-95">
             <i data-lucide="printer" class="w-5 h-5"></i>
@@ -1719,9 +1664,7 @@
     </div>
 </div>
 
-<!-- ============================================================= -->
-<!-- MODAL 4: EDIT PRODUK LENGKAP (SAAT NAMA PRODUK DIKETUK)       -->
-<!-- ============================================================= -->
+<!-- MODAL 4: EDIT PRODUK LENGKAP -->
 <div id="modal-edit-produk" class="fixed inset-0 bg-app-grayDark/60 z-50 hidden items-end sm:items-center justify-center">
     <div class="bg-app-white w-full max-w-[440px] rounded-t-2xl sm:rounded-2xl p-4 space-y-3 max-h-[90vh] overflow-y-auto">
         <div class="flex items-center justify-between border-b border-app-grayBorder pb-2">
@@ -1782,9 +1725,7 @@
     </div>
 </div>
 
-<!-- ============================================================= -->
-<!-- MODAL 5: SCANNER BARCODE (KAMERA HP + ALAT SCANNER + DEMO)    -->
-<!-- ============================================================= -->
+<!-- MODAL 5: SCANNER BARCODE ADMIN MASTER -->
 <div id="modal-scanner" class="fixed inset-0 bg-app-grayDark/75 z-50 hidden items-end sm:items-center justify-center">
     <div class="bg-app-white w-full max-w-[440px] rounded-t-2xl sm:rounded-2xl p-4 space-y-3 border-t border-app-grayBorder">
         <div class="flex items-center justify-between border-b border-app-grayBorder pb-2">
@@ -1798,7 +1739,6 @@
             <button onclick="closeBarcodeScanner()" class="text-app-grayText p-1"><i data-lucide="x" class="w-5 h-5"></i></button>
         </div>
 
-        <!-- Area Kamera Html5-QRCode -->
         <div class="relative rounded-xl overflow-hidden bg-app-grayDark border border-app-grayBorder min-h-[190px] flex items-center justify-center">
             <div id="qr-reader" class="w-full"></div>
             <div id="scanner-fallback-msg" class="hidden p-4 text-center text-app-white space-y-1">
@@ -1807,7 +1747,6 @@
             </div>
         </div>
 
-        <!-- Input Manual / Alat Barcode Scanner Eksternal -->
         <form onsubmit="submitManualBarcode(event)" class="space-y-1.5">
             <label class="block text-[14px] font-bold text-app-grayDark">Atau Scan via Alat Scanner / Ketik Kode:</label>
             <div class="flex items-center gap-2">
@@ -1818,15 +1757,14 @@
             </div>
         </form>
 
-        <!-- Tombol Cepat Simulasi Scan (Untuk Tes Tanpa Kamera) -->
         <div class="pt-1.5 border-t border-app-grayBorder space-y-1.5">
             <span class="block text-[14px] font-bold text-app-grayText">Simulasi Cepat Hasil Scan:</span>
             <div class="grid grid-cols-3 gap-2">
-                <button type="button" onclick="handleBarcodeResult('BRG-01')" class="py-2 px-2 rounded-xl bg-app-grayBg border border-app-grayBorder text-[14px] font-mono font-bold text-app-grayDark active:scale-95">
-                    BRG-01
+                <button type="button" onclick="handleBarcodeResult('8990000000011')" class="py-2 px-2 rounded-xl bg-app-grayBg border border-app-grayBorder text-[14px] font-mono font-bold text-app-grayDark active:scale-95">
+                    Beras 5kg
                 </button>
-                <button type="button" onclick="handleBarcodeResult('BRG-02')" class="py-2 px-2 rounded-xl bg-app-grayBg border border-app-grayBorder text-[14px] font-mono font-bold text-app-grayDark active:scale-95">
-                    BRG-02
+                <button type="button" onclick="handleBarcodeResult('8990000000028')" class="py-2 px-2 rounded-xl bg-app-grayBg border border-app-grayBorder text-[14px] font-mono font-bold text-app-grayDark active:scale-95">
+                    Minyak 1L
                 </button>
                 <button type="button" onclick="handleBarcodeResult('89999001')" class="py-2 px-2 rounded-xl bg-app-greenSoft border border-app-green text-[14px] font-mono font-bold text-app-green active:scale-95">
                     Baru
@@ -2134,7 +2072,7 @@ let sel = -1, lapOn = false, opsOn = false, modalNotaId = null, flashProdId = nu
 let P = { recv: '', m: 'Tunai', rd: false };
 let M = { s: 0, j: 'Hutang', items: [], tgl: tod() };
 let KT = 'Bayar sales', kTglVal = tod();
-let H5 = null, scanCtx = 'kasir', last = { c: '', t: 0 }, dlgCtx = 'kasir', dlgOpen = false, lastNota = null, rs = 0;
+let H5 = null, scanBusy = false, scanCtx = 'kasir', last = { c: '', t: 0 }, dlgCtx = 'kasir', dlgOpen = false, lastNota = null, rs = 0;
 
 // Ikon SVG & Logo Toko
 const LOGO_SVG = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>';
@@ -2340,7 +2278,7 @@ function rRes() {
         </div>
         <b>${nf(p.p)}</b>
       </button>`).join('')
-    : `<div class="li sm">Tidak ada. ${/^\d{6,}$/.test(q) ? 'Tekan Enter untuk tambah produk dengan barcode ini.' : ''}</div>`;
+    : `<div class="li sm">Tidak ada. ${/^[A-Za-z0-9\-]{4,}$/.test(q) ? 'Tekan Enter untuk tambah produk dengan barcode ini.' : ''}</div>`;
   b.hidden = false;
 }
 $('#q').oninput = rRes;
@@ -2350,7 +2288,7 @@ $('#q').onkeydown = e => {
   if (!q) return;
   const p = findP(q);
   if (p) addP(p);
-  else if (/^\d{6,}$/.test(q)) { playBeep('new'); openProduk(q, 'kasir'); }
+  else if (/^[A-Za-z0-9\-]{4,}$/.test(q)) { playBeep('new'); openProduk(q, 'kasir'); }
   else { toast('Tidak ditemukan'); return; }
   e.target.value = '';
   rRes();
@@ -2531,7 +2469,7 @@ function rKeluar() {
 $('#kTgl').onchange = e => { kTglVal = e.target.value || tod(); };
 $('#kNom').oninput = infoK;
 
-// 7. SCAN BARCODE & TAMPILAN TOTAL QTY SEJAJAR GARIS PEMISAH
+// 7. SCAN BARCODE & TAMPILAN TOTAL QTY SEJAJAR GARIS PEMISAH (DIPERBAIKI)
 function renderScanLast(nama, totalQty, ctx) {
   const ico = ctx === 'kasir' ? ICO_CHECK_SCAN : ICO_BOX;
   const sub = ctx === 'kasir' ? 'Scan Kasir' : 'Barang Masuk Sales';
@@ -2567,7 +2505,9 @@ function openProduk(code, ctx, prod = null) {
 }
 
 function onCode(c, ctx) {
-  const p = S.prods.find(x => (x.b || '').toLowerCase() === c.toLowerCase());
+  const clean = String(c || '').trim();
+  if (!clean) return;
+  const p = S.prods.find(x => (x.b || '').toLowerCase() === clean.toLowerCase());
   if (p) {
     if (ctx === 'kasir') {
       const totQty = addP(p, 1, true);
@@ -2576,18 +2516,20 @@ function onCode(c, ctx) {
         $('#inlineSMsg').textContent = `Masuk Nota: ${p.n} (${totQty}x)`;
       }
       renderScanLast(p.n, totQty, 'kasir');
+      toast(`+1 ${p.n} (${totQty}x)`);
     } else {
       const totQty = addMasuk(p, true);
       playBeep('masuk');
       renderScanLast(p.n, totQty, 'masuk');
+      toast(`+1 ${p.n} (${totQty}x)`);
     }
   } else {
     playBeep('new');
     if (!$('#inlineScan').hidden) {
-      $('#inlineSMsg').textContent = `Barcode ${c} belum terdaftar`;
+      $('#inlineSMsg').textContent = `Barcode ${clean} belum terdaftar`;
     }
-    $('#sLast').innerHTML = `<div class="sm">Barcode <b>${esc(c)}</b> belum terdaftar</div>`;
-    openProduk(c, ctx);
+    $('#sLast').innerHTML = `<div class="sm">Barcode <b>${esc(clean)}</b> belum terdaftar</div>`;
+    openProduk(clean, ctx);
   }
 }
 
@@ -2599,7 +2541,69 @@ function gotCode(c) {
   onCode(c.trim(), scanCtx);
 }
 
+async function stopActiveScanner() {
+  if (H5) {
+    const inst = H5;
+    H5 = null;
+    try { await inst.stop(); } catch (e) {}
+    try { inst.clear(); } catch (e) {}
+  }
+}
+
+async function startHtml5QrSafe(elementId, onSuccess, onFail) {
+  if (typeof Html5Qrcode === 'undefined') {
+    onFail('Library scanner belum termuat');
+    return;
+  }
+  await stopActiveScanner();
+
+  const F = Html5QrcodeSupportedFormats;
+  const formats = [F.EAN_13, F.EAN_8, F.UPC_A, F.UPC_E, F.CODE_128, F.CODE_39, F.CODE_93, F.ITF, F.CODABAR, F.QR_CODE];
+  const config = {
+    fps: 12,
+    qrbox: (vw, vh) => ({
+      width: Math.max(120, Math.min(280, Math.floor(vw * 0.84))),
+      height: Math.max(60, Math.min(130, Math.floor(vh * 0.65)))
+    })
+  };
+
+  // Coba kamera belakang terlebih dahulu, jika gagal otomatis fallback ke kamera apa saja (mis. webcam laptop)
+  try {
+    const scanner = new Html5Qrcode(elementId, {
+      formatsToSupport: formats,
+      useBarCodeDetectorIfSupported: false,
+      verbose: false
+    });
+    H5 = scanner;
+    await scanner.start({ facingMode: 'environment' }, config, onSuccess, () => {});
+    return true;
+  } catch (err1) {
+    await stopActiveScanner();
+    try {
+      const cams = await Html5Qrcode.getCameras();
+      if (cams && cams.length > 0) {
+        const camId = cams[cams.length - 1].id;
+        const scanner2 = new Html5Qrcode(elementId, {
+          formatsToSupport: formats,
+          useBarCodeDetectorIfSupported: false,
+          verbose: false
+        });
+        H5 = scanner2;
+        await scanner2.start(camId, config, onSuccess, () => {});
+        return true;
+      }
+      onFail('Tidak ada kamera terdeteksi di perangkat ini');
+      return false;
+    } catch (err2) {
+      await stopActiveScanner();
+      onFail((err2 && err2.message) || 'Izin kamera diblokir browser');
+      return false;
+    }
+  }
+}
+
 async function openScan(ctx) {
+  if (scanBusy) return;
   if (ctx === 'kasir' && !S.shiftOpen) {
     toast('Buka kasir dan hitung saldo awal terlebih dahulu');
     show('buka');
@@ -2610,77 +2614,74 @@ async function openScan(ctx) {
     await closeScan();
     return;
   }
-  if (H5) {
-    try { await H5.stop(); H5.clear(); } catch (e) {}
-    H5 = null;
-  }
+
+  scanBusy = true;
   scanCtx = ctx;
 
-  if (ctx === 'kasir') {
-    opsOn = false;
-    lapOn = false;
-    $('#inlineScan').hidden = false;
-    $('#inlineSMsg').textContent = 'Membuka kamera...';
-    rMain();
-    if (typeof Html5Qrcode === 'undefined') {
-      $('#inlineSMsg').textContent = 'Kamera tidak tersedia. Ketik barcode di kolom bawah.';
+  try {
+    if (ctx === 'kasir') {
+      opsOn = false;
+      lapOn = false;
+      $('#inlineScan').hidden = false;
+      $('#inlineSMsg').textContent = 'Membuka kamera...';
+      $('#inlineSCode').value = '';
+      rMain();
+
+      const ok = await startHtml5QrSafe(
+        'inlineReader',
+        gotCode,
+        (reason) => {
+          $('#inlineSMsg').textContent = 'Kamera off (' + reason + ') · Pakai input / tes cepat di bawah';
+          $('#inlineReader').innerHTML = `
+            <div style="height:155px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:12px;text-align:center;color:#E2EFDA;gap:4px">
+              <div style="font-weight:700;font-size:13px">Kamera tidak aktif di perangkat/pratinjau ini</div>
+              <div style="font-size:11px;opacity:0.85">Ketik barcode, gunakan scanner USB/Bluetooth, atau klik tombol Tes Cepat di bawah.</div>
+            </div>`;
+        }
+      );
+      if (ok && !$('#inlineScan').hidden) {
+        $('#inlineSMsg').textContent = 'Arahkan barcode ke kamera · Otomatis masuk Nota';
+      }
+      setTimeout(() => { if (!$('#inlineScan').hidden) $('#inlineSCode').focus(); }, 120);
       return;
     }
-    try {
-      const F = Html5QrcodeSupportedFormats;
-      H5 = new Html5Qrcode('inlineReader', {
-        formatsToSupport: [F.EAN_13, F.EAN_8, F.UPC_A, F.UPC_E, F.CODE_128, F.CODE_39, F.CODE_93, F.ITF, F.CODABAR],
-        useBarCodeDetectorIfSupported: true,
-        verbose: false
-      });
-      await H5.start(
-        { facingMode: 'environment' },
-        { fps: 12, qrbox: (w, h) => ({ width: Math.floor(w * 0.88), height: Math.floor(Math.min(h * 0.72, 115)) }) },
-        gotCode,
-        () => {}
-      );
-      $('#inlineSMsg').textContent = 'Arahkan barcode ke kamera · Otomatis masuk Nota';
-    } catch (e) {
-      $('#inlineSMsg').textContent = 'Kamera gagal dibuka. Ketik barcode di bawah.';
-    }
-    return;
-  }
 
-  $('#scan').hidden = false;
-  $('#sLast').innerHTML = '<div class="sm">Belum ada barang dipindai</div>';
-  $('#sMsg').textContent = 'Membuka kamera...';
-  if (typeof Html5Qrcode === 'undefined') {
-    $('#sMsg').textContent = 'Pemindai kamera belum termuat. Ketik barcode atau pakai scanner Bluetooth.';
-    return;
-  }
-  try {
-    const F = Html5QrcodeSupportedFormats;
-    H5 = new Html5Qrcode('reader', {
-      formatsToSupport: [F.EAN_13, F.EAN_8, F.UPC_A, F.UPC_E, F.CODE_128, F.CODE_39, F.CODE_93, F.ITF, F.CODABAR],
-      useBarCodeDetectorIfSupported: true,
-      verbose: false
-    });
-    await H5.start(
-      { facingMode: 'environment' },
-      { fps: 12, aspectRatio: 1, qrbox: (w, h) => ({ width: Math.floor(w * 0.92), height: Math.floor(Math.min(h * 0.5, 180)) }) },
+    $('#scan').hidden = false;
+    $('#sLast').innerHTML = '<div class="sm">Belum ada barang dipindai</div>';
+    $('#sMsg').textContent = 'Membuka kamera...';
+    const ok = await startHtml5QrSafe(
+      'reader',
       gotCode,
-      () => {}
+      (reason) => {
+        $('#sMsg').textContent = 'Kamera tidak bisa dibuka (' + reason + '). Ketik nomor barcode di bawah.';
+      }
     );
-    $('#sMsg').textContent = 'Arahkan barcode batang ke kotak. Jika barang sama dipindai ulang, Total Qty otomatis bertambah.';
-  } catch (e) {
-    $('#sMsg').textContent = 'Kamera tidak bisa dibuka (' + ((e && e.message) || e) + '). Ketik nomor barcode di bawah.';
+    if (ok && !$('#scan').hidden) {
+      $('#sMsg').textContent = 'Arahkan barcode batang ke kotak. Jika barang sama dipindai ulang, Total Qty otomatis bertambah.';
+    }
+  } finally {
+    scanBusy = false;
   }
 }
 
 async function closeScan() {
   $('#scan').hidden = true;
   $('#inlineScan').hidden = true;
-  if (H5) {
-    try { await H5.stop(); H5.clear(); } catch (e) {}
-    H5 = null;
-  }
+  await stopActiveScanner();
   scanCtx === 'kasir' ? rMain() : rMasuk();
 }
+
+$('#inlineSCode').onkeydown = e => {
+  if (e.key !== 'Enter') return;
+  e.preventDefault();
+  A.inlineSOk();
+};
+
+$('#sCode').onkeydown = e => {
+  if (e.key !== 'Enter') return;
+  e.preventDefault();
+  A.sOk();
+};
 
 // =========================================================================
 // LOGIKA & SINKRONISASI ADMIN MASTER
@@ -2748,7 +2749,6 @@ let periodeTrxMode = 'HARI';
 let periodeOutMode = 'HARI';
 let filterKasTipeMode = 'ALL';
 
-// Sinkronisasi dua arah antara S (Kasir) & Admin Master
 function syncToAdminMaster() {
   produkList = S.prods.map(p => ({
     id: p.id,
@@ -2765,7 +2765,6 @@ function syncToAdminMaster() {
   profilToko.alamat = S.storeSub || 'Sahabat UMKM';
   if (dompetList[0]) dompetList[0].saldo = kasNow();
 
-  // Sinkronkan status BLE jika sudah terhubung dari Kasir
   if (isBleConnected()) {
     printerBluetooth.connected = true;
     printerBluetooth.deviceName = BLE.name || 'Printer BLE 58mm';
@@ -2800,9 +2799,10 @@ function syncFromAdminMaster() {
   syncStoreHeader();
 }
 
-function bukaAdminMaster() {
+async function bukaAdminMaster() {
   opsOn = false;
   lapOn = false;
+  if (!$('#inlineScan').hidden) await closeScan();
   syncToAdminMaster();
   $('#kasir-root').hidden = true;
   $('#admin-master-root').hidden = false;
@@ -3860,7 +3860,7 @@ function startCameraScanner() {
     return;
   }
   try {
-    html5QrInstance = new Html5Qrcode('qr-reader');
+    html5QrInstance = new Html5Qrcode('qr-reader', { useBarCodeDetectorIfSupported: false, verbose: false });
     html5QrInstance.start(
       { facingMode: 'environment' },
       { fps: 10, qrbox: { width: 220, height: 110 } },
@@ -3869,7 +3869,18 @@ function startCameraScanner() {
       },
       () => {}
     ).catch(() => {
-      document.getElementById('scanner-fallback-msg').classList.remove('hidden');
+      Html5Qrcode.getCameras().then(cams => {
+        if (cams && cams.length) {
+          html5QrInstance.start(
+            cams[cams.length - 1].id,
+            { fps: 10, qrbox: { width: 220, height: 110 } },
+            (decodedText) => handleBarcodeResult(decodedText),
+            () => {}
+          ).catch(() => document.getElementById('scanner-fallback-msg').classList.remove('hidden'));
+        } else {
+          document.getElementById('scanner-fallback-msg').classList.remove('hidden');
+        }
+      }).catch(() => document.getElementById('scanner-fallback-msg').classList.remove('hidden'));
     });
   } catch (err) {
     document.getElementById('scanner-fallback-msg').classList.remove('hidden');
@@ -4056,9 +4067,18 @@ const A = {
   scanK: () => openScan('kasir'),
   scanM: () => openScan('masuk'),
   closeScan,
+  inlineSOk: () => {
+    const c = $('#inlineSCode').value.trim();
+    if (!c) { $('#inlineSCode').focus(); return; }
+    $('#inlineSCode').value = '';
+    onCode(c, 'kasir');
+  },
+  simScan: v => {
+    if (v) onCode(v, 'kasir');
+  },
   sOk: () => { const c = $('#sCode').value.trim(); if (c) { $('#sCode').value = ''; onCode(c, scanCtx); } },
 
-  // Pembayaran (Terhubung otomatis ke Laporan Transaksi Admin Master)
+  // Pembayaran
   bayar: () => { P = { recv: '', m: 'Tunai', rd: false }; show('bayar'); },
   metode: v => { P.m = v; P.recv = v === 'Transfer' ? String(due()) : ''; rBayar(); },
   round: () => { P.rd = !P.rd; rBayar(); },
@@ -4083,7 +4103,6 @@ const A = {
     const n = { id: notaCode, d: tod(), t: hm(), items: S.cart.map(c => ({ n: c.n, p: c.p, q: c.q })), total: d, recv: r, kemb: r - d, m: P.m, rd: cartTotal() - d };
     S.notas.push(n);
 
-    // Masukkan ke Laporan Transaksi Admin Master
     transaksiList.unshift({
       id: Date.now(),
       nota: 'NT-' + notaCode,
@@ -4124,85 +4143,90 @@ const A = {
     if (!q) return;
     const p = findP(q);
     if (p) { addMasuk(p); $('#mCode').value = ''; }
-    else if (/^\d{6,}$/.test(q)) { playBeep('new'); openProduk(q, 'masuk'); $('#mCode').value = ''; }
+    else if (/^[A-Za-z0-9\-]{4,}$/.test(q)) { playBeep('new'); openProduk(q, 'masuk'); $('#mCode').value = ''; }
     else toast('Tidak ditemukan. Ketik nomor barcode untuk tambah produk.');
   },
   pajang: () => sendMasuk('STOK SALES TERPISAH', true),
   kirim: () => sendMasuk('MENUNGGU ADMIN', false),
 
-  // Pengeluaran Kas (Terhubung ke Laporan Kas Admin Master)
+  // Pengeluaran Kas
   kat: v => { KT = v; rKeluar(); },
   kSimpan: () => {
     const n = rawNum($('#kNom').value);
     if (!(n > 0)) { toast('Isi nominal'); return; }
     if (n > 500000) { toast('Di atas batas kasir Rp 500.000, lewat Admin'); return; }
-    const toVal = $('#kTo').value;
-    const catVal = $('#kCat').value;
-    const tglVal = kTglVal || tod();
-    S.keluar.push({ k: KT, to: toVal, n, cat: catVal, d: tglVal, t: hm() });
+    if (n > kasNow()) { toast('Kas laci kurang dari nominal pengeluaran'); return; }
+    const tglPilih = $('#kTgl').value || tod();
+    const tujuan = $('#kTo').value;
+    const catatan = $('#kCat').value.trim();
+
+    S.keluar.push({ k: KT, to: tujuan, n, cat: catatan, d: tglPilih, t: hm() });
     pengeluaranList.unshift({
       id: Date.now(),
       tipe: 'KELUAR',
-      tanggal: tglVal,
-      ket: `${KT} - ${toVal}${catVal ? ' (' + catVal + ')' : ''}`,
+      tanggal: tglPilih,
+      ket: catatan ? `${KT} - ${tujuan} (${catatan})` : `${KT} - ${tujuan}`,
       kategori: KT,
       akun: 'Kas Laci',
       nominal: n
     });
+
     $('#kNom').value = '';
     $('#kCat').value = '';
     save();
-    toast('Pengeluaran ' + rp(n) + ' tersimpan');
+    playBeep('masuk');
+    toast('Pengeluaran kas disimpan');
     show('main');
   },
 
-  // Dialog Produk Kasir
-  dCancel: () => { dlgOpen = false; $('#dlg').hidden = true; },
+  // Tambah Produk Baru dari Kasir
+  dCancel: () => { $('#dlg').hidden = true; dlgOpen = false; },
   dSave: () => {
-    const n = $('#dNama').value.trim(), p = rawNum($('#dHarga').value), b = $('#dCode').value.trim(), st = Math.max(0, +$('#dStok').value || 0);
-    if (!n || !(p > 0)) { toast('Isi nama dan harga jual'); return; }
-    const pr = { id: ++S.id, n, b, p, modal: Math.round(p * 0.85), s: st, sSales: 0, nw: 1, exp: '' };
-    S.prods.push(pr);
-    save();
-    dlgOpen = false;
-    $('#dlg').hidden = true;
-    playBeep('new');
-    if (dlgCtx === 'masuk') {
-      const totQty = addMasuk(pr, true);
-      if (!$('#scan').hidden) renderScanLast(pr.n, totQty, 'masuk');
-    } else if (dlgCtx === 'kasir') {
-      const totQty = addP(pr, 1, true);
-      if (!$('#scan').hidden) renderScanLast(pr.n, totQty, 'kasir');
+    const nama = $('#dNama').value.trim();
+    const p = rawNum($('#dHarga').value);
+    const code = $('#dCode').value.trim();
+    if (!nama || !(p > 0)) { toast('Isi nama barang dan harga jual'); return; }
+
+    let x = S.prods.find(item => code && (item.b || '').toLowerCase() === code.toLowerCase());
+    if (!x) {
+      x = { id: ++S.id, n: nama, b: code, p, modal: Math.round(p * 0.85), s: 0, sSales: 0, nw: 1, exp: '' };
+      S.prods.push(x);
+    } else {
+      x.n = nama;
+      x.p = p;
     }
-    toast('Produk baru disimpan: ' + n);
+
+    $('#dlg').hidden = true;
+    dlgOpen = false;
+    save();
+    if (dlgCtx === 'kasir') {
+      const totQty = addP(x, 1, true);
+      playBeep('kasir');
+      if (!$('#inlineScan').hidden) {
+        $('#inlineSMsg').textContent = `Masuk Nota: ${x.n} (${totQty}x)`;
+      }
+      renderScanLast(x.n, totQty, 'kasir');
+      toast('Produk baru ditambahkan & masuk nota');
+    } else if (dlgCtx === 'masuk') {
+      const totQty = addMasuk(x, true);
+      playBeep('masuk');
+      renderScanLast(x.n, totQty, 'masuk');
+      toast('Produk baru ditambahkan ke barang masuk');
+    }
   }
 };
 
-document.addEventListener('click', e => {
+$('#kasir-root').onclick = e => {
   const b = e.target.closest('[data-a]');
   if (b && A[b.dataset.a]) A[b.dataset.a](b.dataset.v, b);
-});
-document.addEventListener('keydown', e => {
-  if (e.key !== 'Enter') return;
-  if (e.target.id === 'bNama') $('#bHarga').focus();
-  else if (e.target.id === 'bHarga') A.bebas();
-});
+};
 
+// Inisialisasi Awal
 window.addEventListener('DOMContentLoaded', () => {
-  document.getElementById('trx-start').value = getWIBDate(-7);
-  document.getElementById('trx-end').value = TODAY;
-  document.getElementById('out-start').value = getWIBDate(-7);
-  document.getElementById('out-end').value = TODAY;
-
   syncToAdminMaster();
-  renderTabelProduk();
-  renderTabelTransaksi();
-  renderTabelPengeluaran();
-  renderAkunTab();
   if (window.lucide) lucide.createIcons();
+  show(S.shiftOpen ? 'main' : 'buka');
 });
-
-show(S.shiftOpen ? 'main' : 'buka');
 </script>
 </body>
 </html>
